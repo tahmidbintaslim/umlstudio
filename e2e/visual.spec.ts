@@ -1,5 +1,7 @@
 // Visual regression: compares key screens with committed baselines in e2e/__screenshots__.
-// After an intended UI change: npx playwright test visual --update-snapshots
+// Baselines come from CI's Playwright container (the reference renderer). After an intended UI change,
+// update them with: npx playwright test visual --update-snapshots, or copy "*-actual.png" from the
+// failed CI run's playwright-results artifact.
 import { expect, test } from "@playwright/test";
 import { expectRendered, freshEditor, pickTemplate } from "./helpers";
 
