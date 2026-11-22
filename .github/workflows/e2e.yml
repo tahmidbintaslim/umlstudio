@@ -1,14 +1,14 @@
 name: E2E
-# Full browser suite (public, editor, signed-in, visual) against each successful production deploy.
+# Full browser suite (public, editor, signed-in, visual) against production after each push to main.
 # Signed-in tests use the Clerk dev test user (code 424242), so no secrets are needed.
 on:
-  deployment_status:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       url: { description: "Site URL", default: "https://umlstudio.vercel.app" }
 jobs:
   e2e:
-    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
     runs-on: ubuntu-latest
     # Same browser build as @playwright/test, preinstalled, so screenshots match the baselines.
     container: mcr.microsoft.com/playwright:v1.63.0-noble
@@ -17,7 +17,14 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      # Per-deployment URLs sit behind Vercel deployment protection, so test the public domain.
+      # Vercel deploys on push; wait (up to 15 min) until the site serves this commit.
+      - if: github.event_name == 'push'
+        run: |
+          for i in $(seq 1 90); do
+            node -e "fetch('https://umlstudio.vercel.app/',{method:'HEAD'}).then(r=>process.exit(r.headers.get('x-commit')===process.env.GITHUB_SHA?0:1),()=>process.exit(1))" && exit 0
+            sleep 10
+          done
+          echo "Deploy of $GITHUB_SHA did not go live in time"; exit 1
       - run: npx playwright test
         env:
           CI: "true"

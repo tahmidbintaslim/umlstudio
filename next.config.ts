@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
         { key: "X-Frame-Options", value: "DENY" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        // Lets CI wait until a push is live before running E2E (the repo is public, so this reveals nothing).
+        { key: "X-Commit", value: process.env.VERCEL_GIT_COMMIT_SHA || "local" },
       ],
     }];
   },
