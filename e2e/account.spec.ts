@@ -22,6 +22,11 @@ async function signIn(page: Page) {
 test("save, publish, review with AI, delete", async ({ page }) => {
   test.setTimeout(180_000);
   await signIn(page);
+  // Remove diagrams left by an earlier failed run (only this test user's "E2E" titles).
+  await page.evaluate(async () => {
+    const rows: { id: string; title: string }[] = await (await fetch("/api/diagrams")).json();
+    await Promise.all(rows.filter((r) => r.title.startsWith("E2E ")).map((r) => fetch(`/api/diagrams/${r.id}`, { method: "DELETE" })));
+  });
   await freshEditor(page);
   await pickTemplate(page, "Class");
   await expectRendered(page);
@@ -29,7 +34,8 @@ test("save, publish, review with AI, delete", async ({ page }) => {
   const title = `E2E ${Date.now()}`;
   await page.getByLabel(/Diagram title/i).fill(title);
   await page.getByRole("button", { name: "Save", exact: true }).click();
-  await expect(page.getByText("Saved", { exact: true })).toBeVisible();
+  // Free-tier Neon sleeps when idle; the first query can take several seconds.
+  await expect(page.getByText("Saved", { exact: true })).toBeVisible({ timeout: 20_000 });
 
   // Library: publish to the gallery queue, then withdraw.
   await page.getByLabel("My diagrams").click();
@@ -45,8 +51,8 @@ test("save, publish, review with AI, delete", async ({ page }) => {
   await page.getByRole("button", { name: "AI", exact: true }).click();
   await page.getByRole("tab", { name: "Review" }).click();
   await page.getByRole("button", { name: "Review my diagram" }).click();
-  await expect(page.getByText("Feedback")).toBeVisible({ timeout: 60_000 });
-  await expect(page.getByRole("button", { name: /Fix these issues with AI/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Fix these issues with AI/ })).toBeVisible({ timeout: 90_000 });
+  await expect(page.getByText("Feedback", { exact: true })).toBeVisible();
   await page.keyboard.press("Escape");
 
   // Clean up: delete the saved diagram.
