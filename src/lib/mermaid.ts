@@ -1,8 +1,17 @@
+import { usesElk } from "./style";
+
+let elkLoaded = false;
+
 // Client-only Mermaid rendering. Returns standalone SVG text that displays correctly inside <img>.
 export async function renderMermaid(src: string): Promise<string> {
   const mermaid = (await import("mermaid")).default;
+  // ELK (cleaner layout for big graphs) is ~1 MB, so it loads only when a diagram asks for it.
+  if (!elkLoaded && usesElk(src)) {
+    mermaid.registerLayoutLoaders((await import("@mermaid-js/layout-elk")).default);
+    elkLoaded = true;
+  }
   // htmlLabels off: <foreignObject> labels don't render reliably when the SVG is shown as an image.
-  mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default", htmlLabels: false, flowchart: { htmlLabels: false } });
+  mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default", handDrawnSeed: 1, htmlLabels: false, flowchart: { htmlLabels: false } });
   await mermaid.parse(src); // throws a readable syntax error before render touches the DOM
   const { svg } = await mermaid.render(`m${Math.random().toString(36).slice(2)}`, src);
   const el = new DOMParser().parseFromString(svg, "image/svg+xml").documentElement;

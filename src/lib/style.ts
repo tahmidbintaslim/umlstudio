@@ -16,15 +16,24 @@ export function setPlantUmlTheme(src: string, theme: string | null): string {
   return PU_START.test(clean) ? clean.replace(PU_START, `$1${line}`) : line + clean;
 }
 
-const MM_INIT = /^[ \t]*%%\{\s*init[\s\S]*?\}%%[ \t]*\n?/m;
+const MM_INIT = /^[ \t]*%%\{\s*init\s*:\s*([\s\S]*?)\}%%[ \t]*\n?/m;
 
-// "hand-drawn" is Mermaid's sketch look; anything else is a built-in theme.
-export function setMermaidTheme(src: string, theme: string): string {
-  const clean = src.replace(MM_INIT, "");
-  if (theme === "default") return clean;
-  const cfg = theme === "hand-drawn" ? { look: "handDrawn" } : { theme };
-  return `%%{init: ${JSON.stringify(cfg)}}%%\n${clean}`;
+// Merge keys into the %%{init}%% directive (null removes a key), so theme, look and layout combine.
+export function setMermaidConfig(src: string, patch: Record<string, string | null>): string {
+  const m = MM_INIT.exec(src);
+  let cfg: Record<string, unknown> = {};
+  try { if (m) cfg = JSON.parse(m[1].replace(/'/g, '"')); } catch {} // hand-written, non-JSON init: start over
+  for (const [k, v] of Object.entries(patch)) if (v === null) delete cfg[k]; else cfg[k] = v;
+  const clean = m ? src.replace(m[0], "") : src;
+  return Object.keys(cfg).length ? `%%{init: ${JSON.stringify(cfg)}}%%\n${clean}` : clean;
 }
+
+// "hand-drawn" is Mermaid's sketch look and combines with a theme; "default" clears both.
+export const setMermaidTheme = (src: string, theme: string) =>
+  setMermaidConfig(src, theme === "hand-drawn" ? { look: "handDrawn" } : theme === "default" ? { theme: null, look: null } : { theme });
+
+export const usesElk = (src: string) => /["']?layout["']?\s*:\s*["']?elk/.test(src);
+export const toggleElk = (src: string) => setMermaidConfig(src, { layout: usesElk(src) ? null : "elk" });
 
 // Swap vertical/horizontal layout. Returns null when the language/diagram has no direction to swap.
 export function toggleDirection(src: string, lang: Lang): string | null {
@@ -57,3 +66,20 @@ export function errorLine(msg?: string): number | null {
   const m = msg && (/line (\d+)/i.exec(msg) || /-:(\d+):\d+/.exec(msg));
   return m ? Number(m[1]) : null;
 }
+
+const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// Where a label clicked in the preview lives in the source: first whole-word match of the text
+// (or of its first line, for wrapped labels). Returns null when the text isn't in the code verbatim.
+export function findLabel(src: string, text: string): { from: number; to: number } | null {
+  for (const t of [text.trim(), text.trim().split(/\n/)[0].trim()]) {
+    if (!t) continue;
+    const m = new RegExp(`(^|[^\\w])(${esc(t)})(?![\\w])`).exec(src);
+    if (m) return { from: m.index + m[1].length, to: m.index + m[1].length + t.length };
+  }
+  return null;
+}
+
+// Rename every whole-word occurrence, keeping ids and references consistent.
+export const renameLabel = (src: string, from: string, to: string) =>
+  src.replace(new RegExp(`(^|[^\\w])${esc(from)}(?![\\w])`, "g"), (_, pre) => pre + to);

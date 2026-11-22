@@ -1,0 +1,68 @@
+// Signed-out flows: pages, every template, whiteboard, access control and headers.
+import { expect, test } from "@playwright/test";
+import { EXAMPLES } from "../src/lib/examples";
+import { collectErrors, expectNewRender, expectRendered, freshEditor, pickTemplate } from "./helpers";
+
+test("public pages respond", async ({ request }) => {
+  for (const path of ["/", "/app", "/board", "/diagrams", "/diagrams/er-diagram", "/gallery", "/sign-in", "/sign-up", "/robots.txt", "/sitemap.xml"])
+    expect((await request.get(path)).status(), path).toBe(200);
+});
+
+test("security headers are set", async ({ request }) => {
+  const h = (await request.get("/")).headers();
+  expect(h["x-content-type-options"]).toBe("nosniff");
+  expect(h["x-frame-options"]).toBe("DENY");
+  expect(h["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+});
+
+test("admin and private APIs are closed to signed-out users", async ({ request }) => {
+  expect((await request.get("/api/admin")).status()).toBe(404);
+  expect((await request.post("/api/admin", { data: { id: "x", action: "approve" } })).status()).toBe(404);
+  expect((await request.get("/api/diagrams")).status()).toBe(401);
+  expect((await request.patch("/api/diagrams/00000000-0000-0000-0000-000000000000", { data: { publish: true } })).status()).toBe(401);
+  expect((await request.post("/api/ai", { data: { mode: "create", prompt: "x" } })).status()).toBe(401);
+});
+
+test("every template renders", async ({ page }) => {
+  test.setTimeout(240_000);
+  const errors = collectErrors(page);
+  await freshEditor(page);
+  for (const [i, ex] of EXAMPLES.entries()) {
+    await test.step(ex.name, async () => {
+      // The editor opens on the first template, so picking it doesn't re-render.
+      if (i === 0) await pickTemplate(page, ex.name).then(() => expectRendered(page));
+      else await expectNewRender(page, () => pickTemplate(page, ex.name));
+    });
+  }
+  expect(errors).toEqual([]);
+});
+
+test("AI asks signed-out users to sign in", async ({ page }) => {
+  await page.goto("/app?ai=1");
+  await expect(page.getByRole("button", { name: "Sign in to use AI" })).toBeVisible();
+});
+
+test("Mermaid diagram converts to whiteboard shapes", async ({ page }) => {
+  const errors = collectErrors(page);
+  await freshEditor(page);
+  await page.evaluate(() => localStorage.removeItem("umlstudio:board"));
+  await pickTemplate(page, "Flowchart");
+  await expectRendered(page);
+  await page.getByRole("button", { name: /Edit on whiteboard/ }).click();
+  await page.waitForURL("**/board**");
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("umlstudio:board") || "{}").elements?.length ?? 0), { timeout: 20_000 }).toBeGreaterThan(5);
+  expect(errors).toEqual([]);
+});
+
+test("share link restores the diagram", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await freshEditor(page);
+  await pickTemplate(page, "Class");
+  await page.getByLabel("Share").click();
+  await page.getByRole("button", { name: "Copy share link" }).click();
+  const url = await page.evaluate(() => navigator.clipboard.readText());
+  expect(url).toContain("/app#");
+  const other = await context.newPage();
+  await other.goto(url);
+  await expect(other.locator(".cm-content")).toContainText("class");
+});

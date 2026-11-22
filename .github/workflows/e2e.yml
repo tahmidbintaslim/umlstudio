@@ -1,0 +1,27 @@
+name: E2E
+# Full browser suite (public, editor, signed-in, visual) against each successful production deploy.
+# Signed-in tests use the Clerk dev test user (code 424242), so no secrets are needed.
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      url: { description: "Site URL", default: "https://umlstudio.vercel.app" }
+jobs:
+  e2e:
+    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    # Same browser build as @playwright/test, preinstalled, so screenshots match the baselines.
+    container: mcr.microsoft.com/playwright:v1.63.0-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      # Per-deployment URLs sit behind Vercel deployment protection, so test the public domain.
+      - run: npx playwright test
+        env:
+          CI: "true"
+          BASE_URL: ${{ github.event.inputs.url || 'https://umlstudio.vercel.app' }}
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: playwright-results, path: test-results, retention-days: 7 }

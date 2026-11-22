@@ -29,6 +29,9 @@ UML Studio puts **diagrams-as-code, AI and export in one free, open-source place
 - **Looks good by default.** One-click themes (including a hand-drawn look) and a layout-direction switch for graphs that grow too wide.
 - **Errors you can act on.** The failing line is highlighted in the editor, and "Fix with AI" repairs it.
 - **AI review for students.** Teacher-style feedback on UML notation (composition vs aggregation, multiplicities, keys), then one click to apply the fixes.
+- **Click the diagram to edit the code.** Click a label to jump to it in the code; double-click to rename it everywhere.
+- **Cheat sheet built in.** Snippets for messages, relations, multiplicities, notes and more, inserted at the cursor.
+- **Smart layout.** One click switches big Mermaid graphs to the ELK layout engine.
 - **Crisp exports.** SVG, PNG at 2× or 4×, transparent PNG, or copy the image straight to the clipboard.
 - **Embed anywhere.** Copy a Markdown or HTML image embed for READMEs, Notion and docs; it re-renders from the code.
 - **Community gallery.** Publish a diagram, and once reviewed anyone can open it as a template.
@@ -97,6 +100,23 @@ Analytics are free and first-party: each page view is stored in your own Postgre
 `/admin` shows visitors, page views, top pages, referrers, countries, sign-ups, saved diagrams and AI usage. Access is controlled by Clerk:
 1. In Clerk → **Sessions → Customize session token**, add `{"metadata": "{{user.public_metadata}}"}`.
 2. In Clerk → **Users**, open your user and set public metadata to `{"role": "admin"}`.
+
+## Testing
+
+```bash
+npm test                      # unit tests (language detection, styling, SEO pages)
+npm run build && npm start    # then, in another terminal:
+npx playwright test           # E2E + visual tests against http://localhost:3000
+BASE_URL=https://umlstudio.vercel.app npx playwright test   # or against a deploy
+npx playwright test visual --update-snapshots              # after an intended UI change
+```
+
+- `e2e/public.spec.ts`: pages, every template, whiteboard, access control, security headers
+- `e2e/editor.spec.ts`: themes, layout, error markers, snippets, click-to-code, exports
+- `e2e/account.spec.ts`: sign-in, save, publish, AI review, delete. It signs in with a Clerk development test user (`+clerk_test` email, code `424242`), so it needs no secrets but does need a dev Clerk instance and a database.
+- `e2e/visual.spec.ts`: screenshot comparisons with the baselines in `e2e/__screenshots__`
+
+CI runs lint, `npm audit`, type checks, unit tests and a production build on every push, and the full browser suite after each production deploy.
 
 ## Deploy
 

@@ -18,7 +18,9 @@ import { decodeUml, encodeUml, renderUrl, type Format } from "@/lib/plantuml";
 import { detectKind, detectLang } from "@/lib/lang";
 import { renderMermaid, svgToPng } from "@/lib/mermaid";
 import { krokiUrl, renderKroki } from "@/lib/kroki";
-import { MERMAID_THEMES, PLANTUML_THEMES, errorLine, setMermaidTheme, setPlantUmlTheme, toggleDirection } from "@/lib/style";
+import { MERMAID_THEMES, PLANTUML_THEMES, errorLine, findLabel, renameLabel, setMermaidTheme, setPlantUmlTheme, toggleDirection, toggleElk, usesElk } from "@/lib/style";
+import { labelAt } from "@/lib/hit-test";
+import { SNIPPETS } from "@/lib/snippets";
 import { GithubStar } from "./github-star";
 import { LogoMark } from "./logo";
 import { AiPanel, askAi } from "./ai-panel";
@@ -67,6 +69,35 @@ export function EditorApp() {
   ], [lang, errLine]);
   const viewport = useRef<HTMLDivElement>(null);
   const fitted = useRef(false);
+  const editor = useRef<EditorView | null>(null);
+
+  const insertSnippet = (code: string) => {
+    const v = editor.current;
+    if (!v) return;
+    const { head } = v.state.selection.main;
+    // Start on a fresh line so snippets never splice into the middle of a statement.
+    const at = v.state.doc.lineAt(head).to;
+    v.dispatch({ changes: { from: at, insert: "\n" + code }, selection: { anchor: at + 1 + code.length }, scrollIntoView: true });
+    v.focus();
+  };
+
+  // Click a label in the preview to select it in the code; double-click to rename it everywhere.
+  const pickLabel = async (e: React.MouseEvent<HTMLImageElement>, rename: boolean) => {
+    if (source === null) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const svg = await currentSvg();
+    const label = svg && labelAt(svg, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+    if (!label) return;
+    if (rename) {
+      const next = prompt(`Rename “${label}” to:`, label)?.trim();
+      if (next && next !== label) setSource(renameLabel(source, label, next));
+      return;
+    }
+    const pos = findLabel(source, label);
+    if (!pos || !editor.current) return void toast(`“${label}” isn't written that way in the code`);
+    editor.current.dispatch({ selection: { anchor: pos.from, head: pos.to }, scrollIntoView: true });
+    editor.current.focus();
+  };
 
   // Load: share link (#encoded) > local draft > first example. Browser-only sources, so this runs on mount.
   useEffect(() => {
@@ -286,6 +317,17 @@ export function EditorApp() {
             </div>
           ))}
         </Menu>
+        {source !== null && SNIPPETS[lang].length > 0 && (
+          <Menu label="Snippets" ariaLabel="Syntax snippets">
+            <p className="px-3 pb-1 pt-2 text-[11px] font-medium uppercase tracking-wide text-fg/40">{LANG_NAME[lang]} cheat sheet · inserts below the cursor</p>
+            {SNIPPETS[lang].map(([label, code]) => (
+              <MenuItem key={label} onClick={() => insertSnippet(code)}>
+                <span className="block">{label}</span>
+                <code className="block truncate font-mono text-[11px] text-fg/50">{code.trim().split("\n")[0]}</code>
+              </MenuItem>
+            ))}
+          </Menu>
+        )}
         <button onClick={() => openAi()}
           className="flex h-8 items-center gap-1.5 rounded-md border border-accent/30 bg-accent/10 px-3 text-sm font-medium text-accent hover:bg-accent/20">
           <Sparkles size={14} /> <span className="hidden sm:inline">AI</span>
@@ -342,6 +384,7 @@ export function EditorApp() {
               value={source}
               onChange={setSource}
               extensions={editorExt}
+              onCreateEditor={(v) => { editor.current = v; }}
               theme={dark ? "dark" : "light"}
               height="100%"
               className="h-full text-[13px]"
@@ -361,7 +404,11 @@ export function EditorApp() {
                   {lang === "plantuml" ? <>
                     <MenuItem onClick={() => setSource(setPlantUmlTheme(source, null))}>Default</MenuItem>
                     {PLANTUML_THEMES.map((t) => <MenuItem key={t} onClick={() => setSource(setPlantUmlTheme(source, t))}>{t.replace("-outline", " (outline)").replace(/^./, (c) => c.toUpperCase())}</MenuItem>)}
-                  </> : MERMAID_THEMES.map((t) => <MenuItem key={t} onClick={() => setSource(setMermaidTheme(source, t))}>{t === "hand-drawn" ? "Hand-drawn" : t.replace(/^./, (c) => c.toUpperCase())}</MenuItem>)}
+                  </> : <>
+                    {MERMAID_THEMES.map((t) => <MenuItem key={t} onClick={() => setSource(setMermaidTheme(source, t))}>{t === "hand-drawn" ? "Hand-drawn" : t.replace(/^./, (c) => c.toUpperCase())}</MenuItem>)}
+                    <div className="my-1 border-t border-line" />
+                    <MenuItem onClick={() => { setSource(toggleElk(source)); fitted.current = false; }}>{usesElk(source) ? "✓ " : ""}Smart layout (ELK, for big graphs)</MenuItem>
+                  </>}
                 </Menu>
               </div>
             )}
@@ -440,6 +487,9 @@ export function EditorApp() {
                   style={natural.w ? { width: natural.w * zoom, maxWidth: "none" } : undefined}
                   className="mx-auto inline-block rounded-xl bg-white shadow-sm ring-1 ring-line"
                   draggable={false}
+                  title="Click a label to find it in the code · double-click to rename it"
+                  onClick={(e) => { if (e.detail === 1) pickLabel(e, false); }}
+                  onDoubleClick={(e) => pickLabel(e, true)}
                 />
               ) : preview?.error ? (
                 <div role="alert" className="mx-auto mt-24 max-w-md rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm">
