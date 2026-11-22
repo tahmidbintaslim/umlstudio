@@ -37,6 +37,8 @@ const COMPARE: [string, string, string, string, string][] = [
   ["AWS / Azure / GCP / C4 icons", "some", "yes", "some", "yes"],
   ["AI: text → diagram", "often paid", "often paid", "often paid", "free"],
   ["AI: photo or sketch → diagram", "rare", "rare", "rare", "free"],
+  ["AI review of your UML (notation mistakes)", "no", "no", "no", "free"],
+  ["Unlimited diagrams on the free plan", "often 3 boards", "often 3 docs", "yes", "yes"],
   ["Free and open source", "some", "some", "some", "yes"],
 ];
 
@@ -78,7 +80,8 @@ export default function Landing() {
                 <Sparkles size={16} className="text-accent" /> Try the AI
               </Link>
             </div>
-            <p className="mt-3 text-sm text-fg/50">No sign-up needed to start. Sign in to use AI and save diagrams.</p>
+            <p className="mt-3 text-sm text-fg/50">No sign-up needed to start. No 3-document limit, no shape caps, no watermark.</p>
+            <Link href="/app?ai=code" className="mt-2 inline-block text-sm text-accent hover:underline">Have code or a SQL schema? Turn it into a class or ER diagram →</Link>
 
             <div className="mx-auto mt-14 max-w-5xl overflow-hidden rounded-2xl border border-line shadow-2xl shadow-black/10">
               <Image src="/screenshot-dark.png" alt="UML Studio editor with PlantUML code next to a rendered sequence diagram" width={2880} height={1640} priority className="hidden dark:block" />

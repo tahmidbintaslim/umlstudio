@@ -1,16 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import CodeMirror from "@uiw/react-codemirror";
+import CodeMirror, { Decoration, EditorView } from "@uiw/react-codemirror";
 import { Group, Panel, Separator } from "react-resizable-panels";
 import { useTheme } from "next-themes";
 import { useAuth, Show, SignInButton, UserButton } from "@clerk/nextjs";
 import { toast } from "sonner";
 import {
   Check, ChevronDown, Cloud, Download, FolderOpen, Link2, Loader2, Maximize, Moon,
-  PenTool, Sparkles, Sun, Trash2, TriangleAlert, Wand2, ZoomIn, ZoomOut,
+  ArrowRightLeft, Palette, PenTool, Sparkles, Sun, Trash2, TriangleAlert, Wand2, ZoomIn, ZoomOut,
 } from "lucide-react";
 import { plantuml } from "@/lib/plantuml-lang";
 import { EXAMPLES } from "@/lib/examples";
@@ -18,6 +18,7 @@ import { decodeUml, encodeUml, renderUrl, type Format } from "@/lib/plantuml";
 import { detectKind, detectLang } from "@/lib/lang";
 import { renderMermaid, svgToPng } from "@/lib/mermaid";
 import { krokiUrl, renderKroki } from "@/lib/kroki";
+import { MERMAID_THEMES, PLANTUML_THEMES, errorLine, setMermaidTheme, setPlantUmlTheme, toggleDirection } from "@/lib/style";
 import { GithubStar } from "./github-star";
 import { LogoMark } from "./logo";
 import { AiPanel, askAi } from "./ai-panel";
@@ -25,6 +26,7 @@ import { AiPanel, askAi } from "./ai-panel";
 const DRAFT_KEY = "umlstudio:draft";
 const isCloud = (src: string) => src.includes("!include <");
 const isDot = (src: string) => src.startsWith("@startdot");
+const CODE_PROMPT = "Class diagram (or ER diagram for SQL) from this code. Drop or paste your files below:\n";
 const LANG_NAME = { plantuml: "PlantUML", mermaid: "Mermaid", d2: "D2", bpmn: "BPMN" } as const;
 const SOURCE_EXT = { plantuml: "puml", mermaid: "mmd", d2: "d2", bpmn: "bpmn" } as const;
 const TEMPLATE_GROUPS: [string, (src: string) => boolean][] = [
@@ -52,15 +54,25 @@ export function EditorApp() {
   const [saving, setSaving] = useState(false);
   const [libraryOpen, setLibraryOpen] = useState(false);
   const [aiOpen, setAiOpen] = useState(false);
+  const [aiInit, setAiInit] = useState<{ mode?: "create" | "edit" | "review"; prompt?: string }>({});
+  const openAi = (init: typeof aiInit = {}) => { setAiInit(init); setAiOpen(true); };
   const [fixing, setFixing] = useState(false);
   const lang = detectLang(source ?? "");
   const vertical = useMediaQuery("(max-width: 768px)");
+  const errLine = preview?.error ? errorLine(preview.message) : null;
+  const editorExt = useMemo(() => [
+    ...(lang === "plantuml" ? [plantuml] : []),
+    ...(errLine ? [EditorView.decorations.of((v) => errLine > v.state.doc.lines ? Decoration.none
+      : Decoration.set([Decoration.line({ class: "cm-error-line" }).range(v.state.doc.line(errLine).from)]))] : []),
+  ], [lang, errLine]);
   const viewport = useRef<HTMLDivElement>(null);
   const fitted = useRef(false);
 
   // Load: share link (#encoded) > local draft > first example. Browser-only sources, so this runs on mount.
   useEffect(() => {
-    if (new URLSearchParams(location.search).has("ai")) setAiOpen(true); // deep link from the landing page
+    // Deep links from the landing page: ?ai=1 (describe) or ?ai=code (diagram from source code/SQL).
+    const ai = new URLSearchParams(location.search).get("ai");
+    if (ai) { setAiInit(ai === "code" ? { prompt: CODE_PROMPT } : {}); setAiOpen(true); }
     const hash = location.hash.slice(1);
     if (hash) {
       try { setSource(decodeUml(hash)); return; } catch { toast.error("Share link is invalid"); }
@@ -103,8 +115,11 @@ export function EditorApp() {
         const error = !res.ok;
         if (format === "txt") setPreview({ text: await res.text(), error });
         else {
-          const url = URL.createObjectURL(await res.blob());
-          setPreview((p) => { if (p?.url) URL.revokeObjectURL(p.url); return { url, error }; });
+          const blob = await res.blob();
+          // The error image ends with "[From string (line N) ]"; surface it for the editor marker and Fix with AI.
+          const line = error && format === "svg" ? /\(line (\d+)\)/.exec(await blob.text())?.[1] : undefined;
+          const url = URL.createObjectURL(blob);
+          setPreview((p) => { if (p?.url) URL.revokeObjectURL(p.url); return { url, error, message: line ? `Syntax error on line ${line}` : undefined }; });
         }
       } catch (e) {
         if ((e as Error).name !== "AbortError") setPreview({ error: true, text: "Could not reach the PlantUML server." });
@@ -121,14 +136,32 @@ export function EditorApp() {
     setZoom(Math.min(1, (el.clientWidth - 48) / natural.w, (el.clientHeight - 88) / natural.h));
   }, [natural]);
 
-  const download = async (kind: Format | "source") => {
+  // SVG text of the current diagram: kept from the client render, or fetched from the PlantUML server.
+  const currentSvg = async () => source === null ? null
+    : lang !== "plantuml" ? preview?.svg ?? null
+    : await fetch(renderUrl(source, "svg")).then((r) => (r.ok ? r.text() : null)).catch(() => null);
+  const png = async (scale = 2, bg: string | null = "#fff") => {
+    const svg = await currentSvg();
+    // PlantUML paints its background via a root style; drop it for transparent exports.
+    return svg ? svgToPng(bg ? svg : svg.replace(/(<svg[^>]*?)background:[^;"]*;?/, "$1"), scale, bg) : null;
+  };
+
+  const copyImage = async () => {
+    try {
+      // Pass the promise straight to ClipboardItem so Safari keeps the user gesture.
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": png().then((b) => b ?? Promise.reject()) })]);
+      toast.success("Image copied", { description: "Paste it into slides, docs or chat." });
+    } catch { toast.error("Your browser blocked copying images. Use Download instead."); }
+  };
+
+  const download = async (kind: Format | "source" | "png4" | "pngT") => {
     if (source === null) return;
     const name = (title || "diagram").replace(/[^\w-]+/g, "_");
-    const ext = kind === "source" ? SOURCE_EXT[lang] : kind;
+    const ext = kind === "source" ? SOURCE_EXT[lang] : kind.startsWith("png") ? "png" : kind;
     const blob = kind === "source" ? new Blob([source], { type: "text/plain" })
-      : lang !== "plantuml"
-        ? (preview?.svg ? (kind === "png" ? await svgToPng(preview.svg) : new Blob([preview.svg], { type: "image/svg+xml" })) : null)
-        : await fetch(renderUrl(source, kind)).then((r) => r.blob()).catch(() => null);
+      : kind === "png" ? await png() : kind === "png4" ? await png(4) : kind === "pngT" ? await png(2, null)
+      : kind === "svg" ? await currentSvg().then((t) => t && new Blob([t], { type: "image/svg+xml" }))
+      : await fetch(renderUrl(source, kind)).then((r) => r.blob()).catch(() => null);
     if (!blob) return toast.error("Download failed");
     const a = Object.assign(document.createElement("a"), {
       href: URL.createObjectURL(blob), download: `${name}.${ext}`,
@@ -243,6 +276,7 @@ export function EditorApp() {
           className="hidden w-48 min-w-0 rounded-md sm:block bg-transparent px-2 py-1 text-sm outline-none hover:bg-muted focus:bg-muted focus:ring-2 focus:ring-accent/40 "
         />
         <Menu label="Templates">
+          <MenuItem onClick={() => openAi({ prompt: CODE_PROMPT })}><span className="flex items-center gap-1.5 font-medium text-accent"><Sparkles size={13} /> From my code or SQL…</span></MenuItem>
           {TEMPLATE_GROUPS.map(([label, match]) => (
             <div key={label}>
               <p className="px-3 pb-1 pt-2 text-[11px] font-medium uppercase tracking-wide text-fg/40">{label}</p>
@@ -252,7 +286,7 @@ export function EditorApp() {
             </div>
           ))}
         </Menu>
-        <button onClick={() => setAiOpen(true)}
+        <button onClick={() => openAi()}
           className="flex h-8 items-center gap-1.5 rounded-md border border-accent/30 bg-accent/10 px-3 text-sm font-medium text-accent hover:bg-accent/20">
           <Sparkles size={14} /> <span className="hidden sm:inline">AI</span>
         </button>
@@ -269,6 +303,9 @@ export function EditorApp() {
           <Menu label={<Download size={16} />} ariaLabel="Download" align="right">
             <MenuItem onClick={() => download("svg")}>SVG image</MenuItem>
             <MenuItem onClick={() => download("png")}>PNG image</MenuItem>
+            <MenuItem onClick={() => download("png4")}>PNG, high resolution (4×)</MenuItem>
+            <MenuItem onClick={() => download("pngT")}>PNG, transparent background</MenuItem>
+            <MenuItem onClick={copyImage}>Copy image to clipboard</MenuItem>
             {lang === "plantuml" && <MenuItem onClick={() => download("txt")}>ASCII art</MenuItem>}
             <MenuItem onClick={() => download("source")}>{`${LANG_NAME[lang]} source (.${SOURCE_EXT[lang]})`}</MenuItem>
           </Menu>
@@ -304,7 +341,7 @@ export function EditorApp() {
             <CodeMirror
               value={source}
               onChange={setSource}
-              extensions={lang === "plantuml" ? [plantuml] : []}
+              extensions={editorExt}
               theme={dark ? "dark" : "light"}
               height="100%"
               className="h-full text-[13px]"
@@ -318,6 +355,22 @@ export function EditorApp() {
           {/* Preview toolbar */}
           <div className="absolute inset-x-0 top-0 z-10 flex items-center gap-2 p-3">
             <span className="rounded-md border border-line bg-bg/80 px-2 py-1 text-xs font-medium text-fg/70 backdrop-blur">{LANG_NAME[lang]}</span>
+            {(lang === "plantuml" || lang === "mermaid") && source !== null && !source.startsWith("@startdot") && (
+              <div className="rounded-md border border-line bg-bg/80 text-xs backdrop-blur">
+                <Menu label={<span className="flex items-center gap-1 text-xs"><Palette size={12} /> Style</span>} ariaLabel="Diagram style">
+                  {lang === "plantuml" ? <>
+                    <MenuItem onClick={() => setSource(setPlantUmlTheme(source, null))}>Default</MenuItem>
+                    {PLANTUML_THEMES.map((t) => <MenuItem key={t} onClick={() => setSource(setPlantUmlTheme(source, t))}>{t.replace("-outline", " (outline)").replace(/^./, (c) => c.toUpperCase())}</MenuItem>)}
+                  </> : MERMAID_THEMES.map((t) => <MenuItem key={t} onClick={() => setSource(setMermaidTheme(source, t))}>{t === "hand-drawn" ? "Hand-drawn" : t.replace(/^./, (c) => c.toUpperCase())}</MenuItem>)}
+                </Menu>
+              </div>
+            )}
+            {source !== null && toggleDirection(source, lang) !== null && (
+              <button onClick={() => { setSource(toggleDirection(source, lang)!); fitted.current = false; }} title="Swap layout direction (top-down / left-right)" aria-label="Swap layout direction"
+                className="flex h-[26px] items-center rounded-md border border-line bg-bg/80 px-1.5 text-fg/70 backdrop-blur hover:text-fg">
+                <ArrowRightLeft size={12} />
+              </button>
+            )}
             {lang === "plantuml" && <div role="tablist" aria-label="Preview format" className="flex rounded-lg border border-line bg-bg/80 p-0.5 text-xs backdrop-blur">
               {(["svg", "png", "txt"] as Format[]).map((f) => (
                 <button
@@ -331,7 +384,7 @@ export function EditorApp() {
             {loading && <Loader2 size={14} className="animate-spin text-fg/50" aria-label="Rendering" />}
             {preview?.error && !loading && (
               <span className="flex items-center gap-1 rounded-md bg-amber-500/15 px-2 py-1 text-xs text-amber-600 dark:text-amber-400">
-                <TriangleAlert size={12} /> Syntax error
+                <TriangleAlert size={12} /> Syntax error{errLine ? ` · line ${errLine}` : ""}
               </span>
             )}
             {preview?.error && !loading && (
@@ -388,6 +441,12 @@ export function EditorApp() {
                   className="mx-auto inline-block rounded-xl bg-white shadow-sm ring-1 ring-line"
                   draggable={false}
                 />
+              ) : preview?.error ? (
+                <div role="alert" className="mx-auto mt-24 max-w-md rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm">
+                  <p className="font-medium text-amber-700 dark:text-amber-400">This diagram has a syntax error{errLine ? ` on line ${errLine}` : ""}.</p>
+                  {preview.message && <pre className="mt-2 whitespace-pre-wrap font-mono text-xs text-fg/70">{preview.message.slice(0, 400)}</pre>}
+                  <p className="mt-2 text-fg/60">Fix the highlighted line, or press “Fix with AI”.</p>
+                </div>
               ) : (
                 <Loader2 className="mx-auto mt-24 animate-spin text-fg/40" />
               )}
@@ -397,7 +456,8 @@ export function EditorApp() {
       </Group>
 
       {aiOpen && (
-        <AiPanel signedIn={!!isSignedIn} lang={lang} source={source ?? ""} onClose={() => setAiOpen(false)} onResult={applyAi} />
+        <AiPanel signedIn={!!isSignedIn} lang={lang} source={source ?? ""} onClose={() => setAiOpen(false)} onResult={applyAi}
+          initialMode={aiInit.mode} initialPrompt={aiInit.prompt} />
       )}
 
       {libraryOpen && (

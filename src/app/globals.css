@@ -46,3 +46,4 @@ body {
 .cm-editor .cm-gutters { background: var(--bg) !important; border-right: 1px solid var(--line); }
 .cm-editor .cm-content, .cm-editor .cm-gutters { font-family: var(--font-geist-mono), ui-monospace, monospace; }
 .cm-editor.cm-focused { outline: none; }
+.cm-editor .cm-error-line { background: rgb(239 68 68 / 0.14); box-shadow: inset 2px 0 0 rgb(239 68 68); }

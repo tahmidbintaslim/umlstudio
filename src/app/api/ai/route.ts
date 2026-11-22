@@ -22,6 +22,12 @@ You write diagram source code. Rules:
 - When given an image (whiteboard photo, screenshot, hand sketch, existing diagram), faithfully reproduce its structure, labels and relationships.
 - When given source material (SQL schema, OpenAPI spec, source code), derive the diagram from it: tables/keys/relations, endpoints/flows, classes/fields/methods/relations.`;
 
+// Review mode answers in prose, so it gets its own instructions instead of the code-only rules.
+const REVIEW_SYSTEM = `You review technical diagrams like a strict but friendly teacher of software engineering.
+Reply in plain text: up to 8 short bullet points starting with "- ", most important first. Each names one concrete problem and its fix.
+Look for: wrong UML notation (association vs aggregation vs composition, inheritance vs realization arrows, missing multiplicities, wrong message arrows), missing or redundant elements, unclear names, ER keys and cardinalities, readability and layout.
+If the diagram is good, say so in one bullet and suggest at most two improvements. No code, no headings, no preamble.`;
+
 type Body = { mode?: string; lang?: string; prompt?: string; source?: string; error?: string; image?: string };
 
 export async function POST(req: Request) {
@@ -33,7 +39,7 @@ export async function POST(req: Request) {
   const lang = ({ mermaid: "Mermaid", d2: "D2", bpmn: "BPMN 2.0 XML" } as Record<string, string>)[b?.lang ?? ""] ?? "PlantUML";
   const prompt = typeof b?.prompt === "string" ? b.prompt.trim().slice(0, 30_000) : "";
   const source = typeof b?.source === "string" ? b.source : "";
-  if (!mode || !["create", "edit", "fix"].includes(mode) || source.length > MAX_AI_SOURCE)
+  if (!mode || !["create", "edit", "fix", "review"].includes(mode) || source.length > MAX_AI_SOURCE)
     return Response.json({ error: "Invalid request" }, { status: 400 });
 
   // Image arrives as a data URL from the browser; validate type and size before forwarding.
@@ -55,13 +61,14 @@ export async function POST(req: Request) {
 
   const task =
     mode === "create" ? `Create a ${lang} diagram.${prompt ? `\n\nRequest:\n${prompt}` : ""}${image ? "\n\nUse the attached image as the source." : ""}`
+    : mode === "review" ? `Review this ${lang} diagram.${prompt ? `\n\nContext from the author:\n${prompt}` : ""}\n\nSource:\n${source}`
     : mode === "edit" ? `Modify this ${lang} diagram as requested and return the full updated source.\n\nRequest:\n${prompt || "Improve it."}\n\nCurrent source:\n${source}`
     : `This ${lang} diagram fails to render. Fix it with minimal changes and return the full corrected source.${b?.error ? `\n\nRenderer error:\n${String(b.error).slice(0, 1000)}` : ""}\n\nSource:\n${source}`;
 
   try {
     const { text } = await generateText({
       model: MODEL,
-      system: SYSTEM,
+      system: mode === "review" ? REVIEW_SYSTEM : SYSTEM,
       maxOutputTokens: 4000,
       messages: [{
         role: "user",
@@ -69,7 +76,7 @@ export async function POST(req: Request) {
       }],
     });
     if (sql) await sql`insert into ai_usage (user_id, mode) values (${userId}, ${mode})`;
-    return Response.json({ code: stripFences(text) });
+    return Response.json({ code: mode === "review" ? text.trim() : stripFences(text) });
   } catch (e) {
     console.error("AI generation failed", e);
     return Response.json({ error: "AI is unavailable right now. Please try again." }, { status: 502 });

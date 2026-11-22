@@ -26,6 +26,10 @@ UML Studio puts **diagrams-as-code, AI and export in one free, open-source place
 - **Cloud architecture.** Official AWS, Azure, GCP and Kubernetes icons, plus C4 models.
 - **Fix with AI.** Syntax error? One click repairs it.
 - **Every diagram language, one editor.** PlantUML, Mermaid, Graphviz, D2 and BPMN, detected automatically, with 27 templates.
+- **Looks good by default.** One-click themes (including a hand-drawn look) and a layout-direction switch for graphs that grow too wide.
+- **Errors you can act on.** The failing line is highlighted in the editor, and "Fix with AI" repairs it.
+- **AI review for students.** Teacher-style feedback on UML notation (composition vs aggregation, multiplicities, keys), then one click to apply the fixes.
+- **Crisp exports.** SVG, PNG at 2× or 4×, transparent PNG, or copy the image straight to the clipboard.
 - **Embed anywhere.** Copy a Markdown or HTML image embed for READMEs, Notion and docs; it re-renders from the code.
 - **Community gallery.** Publish a diagram, and once reviewed anyone can open it as a template.
 - **Live preview** as you type, resizable split view, zoom and fit, dark mode, mobile layout.

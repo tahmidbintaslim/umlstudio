@@ -5,7 +5,7 @@ import { SignInButton } from "@clerk/nextjs";
 import { ImagePlus, Loader2, Sparkles, X } from "lucide-react";
 import type { Lang } from "@/lib/lang";
 
-export type AiRequest = { mode: "create" | "edit" | "fix"; lang: Lang; prompt?: string; source?: string; error?: string; image?: string };
+export type AiRequest = { mode: "create" | "edit" | "fix" | "review"; lang: Lang; prompt?: string; source?: string; error?: string; image?: string };
 
 // Shared by the panel and the editor's "Fix with AI" button.
 export async function askAi(body: AiRequest): Promise<string> {
@@ -40,12 +40,15 @@ async function toDataUrl(file: File): Promise<string> {
 }
 
 // whiteboard: create-only Mermaid output (the only language the canvas converter understands).
-export function AiPanel({ signedIn, lang, source, onClose, onResult, whiteboard = false }: {
+// initialMode/initialPrompt: deep links such as "Diagram from my code" or "Review".
+export function AiPanel({ signedIn, lang, source, onClose, onResult, whiteboard = false, initialMode = "create", initialPrompt = "" }: {
   signedIn: boolean; lang: Lang; source: string; onClose: () => void; onResult: (code: string) => void; whiteboard?: boolean;
+  initialMode?: "create" | "edit" | "review"; initialPrompt?: string;
 }) {
-  const [mode, setMode] = useState<"create" | "edit">("create");
+  const [mode, setMode] = useState(initialMode);
   const [target, setTarget] = useState<Lang>(whiteboard ? "mermaid" : lang);
-  const [prompt, setPrompt] = useState("");
+  const [prompt, setPrompt] = useState(initialPrompt);
+  const [review, setReview] = useState<string | null>(null);
   const [image, setImage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -74,6 +77,7 @@ export function AiPanel({ signedIn, lang, source, onClose, onResult, whiteboard 
   const submit = async () => {
     setBusy(true); setError(null);
     try {
+      if (mode === "review") return setReview(await askAi({ mode, lang, prompt, source }));
       const code = await askAi(mode === "create"
         ? { mode, lang: target, prompt, image: image ?? undefined }
         : { mode, lang, prompt, source, image: image ?? undefined });
@@ -86,7 +90,10 @@ export function AiPanel({ signedIn, lang, source, onClose, onResult, whiteboard 
     }
   };
 
-  const canSubmit = !busy && (prompt.trim() || image);
+  // Turn the review into an edit request, so one click applies the suggestions.
+  const fixReview = () => { setMode("edit"); setPrompt(`Fix these review findings:\n${review}`); setReview(null); };
+
+  const canSubmit = !busy && (mode === "review" ? !!source.trim() : prompt.trim() || image);
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-sm" onClick={() => !busy && onClose()}>
@@ -111,11 +118,11 @@ export function AiPanel({ signedIn, lang, source, onClose, onResult, whiteboard 
           </div>
         ) : (
           <div className="flex flex-1 flex-col gap-4 overflow-y-auto p-4">
-            {!whiteboard && <div role="tablist" className="grid grid-cols-2 rounded-lg border border-line p-0.5 text-sm">
-              {(["create", "edit"] as const).map((m) => (
-                <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)}
+            {!whiteboard && <div role="tablist" className="grid grid-cols-3 rounded-lg border border-line p-0.5 text-sm">
+              {(["create", "edit", "review"] as const).map((m) => (
+                <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setReview(null); }}
                   className={`rounded-md py-1.5 ${mode === m ? "bg-muted font-medium" : "text-fg/60 hover:text-fg"}`}>
-                  {m === "create" ? "New diagram" : "Edit current"}
+                  {m === "create" ? "New diagram" : m === "edit" ? "Edit current" : "Review"}
                 </button>
               ))}
             </div>}
@@ -132,7 +139,19 @@ export function AiPanel({ signedIn, lang, source, onClose, onResult, whiteboard 
               </label>
             )}
 
-            <textarea
+            {mode === "review" && (review ? (
+              <div className="rounded-lg border border-line p-3 text-sm">
+                <p className="mb-2 font-medium">Feedback</p>
+                <div className="whitespace-pre-wrap text-fg/80">{review}</div>
+                <button onClick={fixReview} className="mt-3 flex h-8 items-center gap-1.5 rounded-md border border-accent/30 bg-accent/10 px-3 text-xs font-medium text-accent hover:bg-accent/15">
+                  <Sparkles size={12} /> Fix these issues with AI
+                </button>
+              </div>
+            ) : (
+              <p className="text-sm text-fg/70">Get teacher-style feedback on your current diagram: wrong UML notation, missing multiplicities or keys, unclear names and layout.</p>
+            ))}
+
+            {mode !== "review" && <textarea
               autoFocus value={prompt} onChange={(e) => setPrompt(e.target.value)} rows={5}
               onKeyDown={(e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter" && canSubmit) submit(); }}
               placeholder={mode === "create"
@@ -140,10 +159,10 @@ export function AiPanel({ signedIn, lang, source, onClose, onResult, whiteboard 
                 : "What should change? e.g. “Add a Redis cache between the API and the database”"}
               aria-label="Describe the diagram"
               className="w-full resize-none rounded-lg border border-line bg-bg p-3 text-sm outline-none focus:ring-2 focus:ring-accent/40"
-            />
+            />}
 
             {/* Image input: click, drop, or paste anywhere in the panel */}
-            <div
+            {mode !== "review" && <div
               onDragOver={(e) => e.preventDefault()}
               onDrop={(e) => { e.preventDefault(); attach(e.dataTransfer.files[0]); }}
               className="rounded-lg border border-dashed border-line p-3 text-sm"
@@ -162,7 +181,7 @@ export function AiPanel({ signedIn, lang, source, onClose, onResult, whiteboard 
                 </button>
               )}
               <input ref={fileInput} type="file" accept="image/*,.sql,.json,.yaml,.yml,.prisma,.graphql,.ts,.tsx,.js,.py,.java,.go,.cs,.rb,.php,.kt,.txt,.md" hidden onChange={(e) => attach(e.target.files?.[0])} />
-            </div>
+            </div>}
 
             {mode === "create" && !prompt && !image && (
               <div className="flex flex-wrap gap-1.5">
@@ -176,7 +195,7 @@ export function AiPanel({ signedIn, lang, source, onClose, onResult, whiteboard 
 
             <button onClick={submit} disabled={!canSubmit}
               className="mt-auto flex h-10 items-center justify-center gap-2 rounded-lg bg-accent text-sm font-medium text-white hover:bg-accent/90 disabled:opacity-50">
-              {busy ? <><Loader2 size={16} className="animate-spin" /> Drawing…</> : <><Sparkles size={16} /> {whiteboard ? "Draw on whiteboard" : mode === "create" ? "Generate diagram" : "Apply changes"}</>}
+              {busy ? <><Loader2 size={16} className="animate-spin" /> {mode === "review" ? "Reviewing…" : "Drawing…"}</> : <><Sparkles size={16} /> {whiteboard ? "Draw on whiteboard" : mode === "create" ? "Generate diagram" : mode === "edit" ? "Apply changes" : review ? "Review again" : "Review my diagram"}</>}
             </button>
             <p className="text-center text-xs text-fg/40">Ctrl/⌘ + Enter · AI can make mistakes, so review the result</p>
           </div>

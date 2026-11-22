@@ -16,16 +16,16 @@ export async function renderMermaid(src: string): Promise<string> {
   return new XMLSerializer().serializeToString(el);
 }
 
-// Rasterise an SVG string to PNG at 2x for crisp exports.
-export async function svgToPng(svg: string): Promise<Blob | null> {
+// Rasterise an SVG string to PNG. bg null = transparent. Scale is capped to stay within browser canvas limits.
+export async function svgToPng(svg: string, scale = 2, bg: string | null = "#fff"): Promise<Blob | null> {
   const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
   try {
     const img = new Image();
     await new Promise((ok, fail) => { img.onload = ok; img.onerror = fail; img.src = url; });
-    const c = Object.assign(document.createElement("canvas"), { width: img.naturalWidth * 2, height: img.naturalHeight * 2 });
+    const k = Math.min(scale, 16384 / Math.max(img.naturalWidth, img.naturalHeight, 1));
+    const c = Object.assign(document.createElement("canvas"), { width: Math.round(img.naturalWidth * k), height: Math.round(img.naturalHeight * k) });
     const ctx = c.getContext("2d")!;
-    ctx.fillStyle = "#fff";
-    ctx.fillRect(0, 0, c.width, c.height);
+    if (bg) { ctx.fillStyle = bg; ctx.fillRect(0, 0, c.width, c.height); }
     ctx.drawImage(img, 0, 0, c.width, c.height);
     return await new Promise((ok) => c.toBlob(ok, "image/png"));
   } finally {
