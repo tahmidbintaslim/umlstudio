@@ -1,0 +1,17 @@
+{
+  "name": "umlstudio",
+  "version": "0.1.0",
+  "description": "Render PlantUML, Mermaid, D2, BPMN and Graphviz files to SVG/PNG from the terminal, with a link to edit each one in UML Studio",
+  "keywords": ["plantuml", "mermaid", "d2", "bpmn", "graphviz", "uml", "diagram", "diagrams-as-code", "cli", "svg"],
+  "homepage": "https://umlstudio.vercel.app",
+  "repository": { "type": "git", "url": "git+https://github.com/tahmidbintaslim/umlstudio.git", "directory": "cli" },
+  "bugs": "https://github.com/tahmidbintaslim/umlstudio/issues",
+  "license": "MIT",
+  "author": "Tahmid Bin Taslim Rafi",
+  "type": "module",
+  "bin": { "umlstudio": "bin/umlstudio.js" },
+  "exports": "./lib/core.js",
+  "files": ["bin", "lib", "README.md"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node test.mjs" }
+}

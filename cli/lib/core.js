@@ -1,0 +1,56 @@
+// Shared logic: language detection (mirrors src/lib/lang.ts), share-link encoding, Kroki rendering.
+import { deflateRawSync } from "node:zlib";
+
+export const APP_URL = "https://umlstudio.vercel.app";
+
+const MERMAID_START =
+  /^\s*(?:%%[^\n]*\n\s*)*(?:---[\s\S]*?---\s*)?(?:graph|flowchart|sequenceDiagram|classDiagram|stateDiagram(?:-v2)?|erDiagram|journey|gantt|pie|quadrantChart|requirementDiagram|gitGraph|C4Context|C4Container|C4Component|C4Dynamic|C4Deployment|mindmap|timeline|sankey-beta|xychart-beta|block-beta|packet-beta|kanban|architecture-beta|radar-beta|treemap-beta)\b/;
+const D2_START = /^\s*(?:#\s*d2\b|direction\s*:)/i;
+const BPMN_START = /^\s*(?:<\?xml[^>]*>\s*)?(?:<!--[\s\S]*?-->\s*)*<(?:[\w-]+:)?definitions\b/;
+const EXCALIDRAW = /^\s*\{\s*"type"\s*:\s*"excalidraw"/;
+
+// Extension wins when it is unambiguous; otherwise detect from the text like the web app does.
+export function detect(src, file = "") {
+  const ext = file.toLowerCase().split(".").pop();
+  if (ext === "mmd" || ext === "mermaid") return "mermaid";
+  if (ext === "d2") return "d2";
+  if (ext === "bpmn") return "bpmn";
+  if (ext === "excalidraw" || EXCALIDRAW.test(src)) return "excalidraw";
+  if (ext === "dot" || ext === "gv") return "graphviz";
+  return MERMAID_START.test(src) ? "mermaid" : D2_START.test(src) ? "d2" : BPMN_START.test(src) ? "bpmn" : "plantuml";
+}
+
+// PlantUML's text encoding (deflate + custom base64), which UML Studio share links use for every language.
+const ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_";
+export function encode(src) {
+  const bytes = deflateRawSync(Buffer.from(src, "utf8"), { level: 9 });
+  let out = "";
+  for (let i = 0; i < bytes.length; i += 3) {
+    const [b1, b2 = 0, b3 = 0] = [bytes[i], bytes[i + 1], bytes[i + 2]];
+    const n = (b1 << 16) | (b2 << 8) | b3;
+    out += ALPHABET[(n >> 18) & 63] + ALPHABET[(n >> 12) & 63] + ALPHABET[(n >> 6) & 63] + ALPHABET[n & 63];
+  }
+  return out;
+}
+
+export const editLink = (src) => `${APP_URL}/app#${encode(src)}`;
+
+// D2, BPMN and Excalidraw only render to SVG on Kroki.
+export const SVG_ONLY = new Set(["d2", "bpmn", "excalidraw"]);
+
+// PlantUML renders on the PlantUML server (same output as the web app); everything else on Kroki.
+export async function render(src, lang, format = "svg", { server = "https://kroki.io", plantumlServer = "https://www.plantuml.com/plantuml" } = {}) {
+  if (format === "png" && SVG_ONLY.has(lang)) throw new Error(`${lang} can only be rendered as SVG`);
+  const res = lang === "plantuml"
+    ? await fetch(`${plantumlServer.replace(/\/$/, "")}/${format}/${encode(src)}`)
+    : await fetch(`${server.replace(/\/$/, "")}/${lang}/${format}`, { method: "POST", body: src, headers: { "Content-Type": "text/plain" } });
+  // The PlantUML server can answer a broken diagram with an error *image* (even status 200);
+  // its headers carry the message and line.
+  const pu = res.headers.get("x-plantuml-diagram-error");
+  if (pu) {
+    const line = res.headers.get("x-plantuml-diagram-error-line");
+    throw new Error(`${pu}${line ? ` (line ${line})` : ""}`);
+  }
+  if (!res.ok) throw new Error((await res.text()).trim().slice(0, 500) || `render failed (${res.status})`);
+  return Buffer.from(await res.arrayBuffer());
+}

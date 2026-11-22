@@ -1,10 +1,17 @@
 import { auth } from "@clerk/nextjs/server";
 import { generateText } from "ai";
+import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { sql } from "@/lib/db";
 
-// gpt-5-mini: available on the AI Gateway free tier, reads images, and produced valid diagrams
-// in testing. Set AI_MODEL (e.g. anthropic/claude-sonnet-5.5) after adding gateway credits.
-const MODEL = process.env.AI_MODEL || "openai/gpt-5-mini";
+// Gemini (free API tier) when GEMINI_API_KEY is set, then the AI Gateway model as fallback
+// (gpt-5-mini: on the gateway free tier, reads images). Override with GEMINI_MODEL / AI_MODEL.
+// flash-lite: in testing every output rendered, text answers came back in ~1 s, and it stayed
+// available while the full flash models returned "high demand" on the free tier.
+const gemini = process.env.GEMINI_API_KEY ? createGoogleGenerativeAI({ apiKey: process.env.GEMINI_API_KEY }) : null;
+const MODELS = [
+  ...(gemini ? [gemini(process.env.GEMINI_MODEL || "gemini-3.5-flash-lite")] : []),
+  process.env.AI_MODEL || "openai/gpt-5-mini",
+];
 const DAILY_LIMIT = 25; // per user, rolling 24h — caps the AI bill
 const MAX_IMAGE = 5 * 1024 * 1024;
 const MAX_AI_SOURCE = 100_000; // chars of diagram code sent to the model
@@ -65,22 +72,29 @@ export async function POST(req: Request) {
     : mode === "edit" ? `Modify this ${lang} diagram as requested and return the full updated source.\n\nRequest:\n${prompt || "Improve it."}\n\nCurrent source:\n${source}`
     : `This ${lang} diagram fails to render. Fix it with minimal changes and return the full corrected source.${b?.error ? `\n\nRenderer error:\n${String(b.error).slice(0, 1000)}` : ""}\n\nSource:\n${source}`;
 
-  try {
-    const { text } = await generateText({
-      model: MODEL,
-      system: mode === "review" ? REVIEW_SYSTEM : SYSTEM,
-      maxOutputTokens: 4000,
-      messages: [{
-        role: "user",
-        content: image ? [{ type: "file", mediaType: image.mediaType, data: image.data }, { type: "text", text: task }] : task,
-      }],
-    });
-    if (sql) await sql`insert into ai_usage (user_id, mode) values (${userId}, ${mode})`;
-    return Response.json({ code: mode === "review" ? text.trim() : stripFences(text) });
-  } catch (e) {
-    console.error("AI generation failed", e);
-    return Response.json({ error: "AI is unavailable right now. Please try again." }, { status: 502 });
+  // Try each model in order; a rate limit or outage on one falls through to the next.
+  for (const model of MODELS) {
+    try {
+      const { text } = await generateText({
+        model,
+        system: mode === "review" ? REVIEW_SYSTEM : SYSTEM,
+        maxOutputTokens: 8000,
+        maxRetries: 1, // fail over to the next model fast instead of retrying a busy one
+        // Gemini "thinks" by default; low keeps answers fast and leaves the token budget for the diagram.
+        providerOptions: { google: { thinkingConfig: { thinkingLevel: "low" } } },
+        messages: [{
+          role: "user",
+          content: image ? [{ type: "file", mediaType: image.mediaType, data: image.data }, { type: "text", text: task }] : task,
+        }],
+      });
+      if (!text.trim()) throw new Error("empty response");
+      if (sql) await sql`insert into ai_usage (user_id, mode) values (${userId}, ${mode})`;
+      return Response.json({ code: mode === "review" ? text.trim() : stripFences(text) });
+    } catch (e) {
+      console.error(`AI generation failed (${typeof model === "string" ? model : model.modelId})`, e);
+    }
   }
+  return Response.json({ error: "AI is unavailable right now. Please try again." }, { status: 502 });
 }
 
 // Models sometimes wrap code in ``` fences despite instructions.

@@ -25,7 +25,7 @@ UML Studio puts **diagrams-as-code, AI and export in one free, open-source place
 - **Code ⇄ canvas.** Convert any Mermaid diagram into editable whiteboard shapes (powered by [Excalidraw](https://github.com/excalidraw/excalidraw)), and let AI draw straight onto the board.
 - **Cloud architecture.** Official AWS, Azure, GCP and Kubernetes icons, plus C4 models.
 - **Fix with AI.** Syntax error? One click repairs it.
-- **Every diagram language, one editor.** PlantUML, Mermaid, Graphviz, D2 and BPMN, detected automatically, with 27 templates.
+- **Every diagram language, one editor.** PlantUML, Mermaid, Graphviz, D2 and BPMN, detected automatically, with 26 templates.
 - **Looks good by default.** One-click themes (including a hand-drawn look) and a layout-direction switch for graphs that grow too wide.
 - **Errors you can act on.** The failing line is highlighted in the editor, and "Fix with AI" repairs it.
 - **AI review for students.** Teacher-style feedback on UML notation (composition vs aggregation, multiplicities, keys), then one click to apply the fixes.
@@ -80,6 +80,8 @@ Open http://localhost:3000.
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` / `CLERK_SECRET_KEY` | yes | From the [Clerk dashboard](https://dashboard.clerk.com) |
 | `AI_GATEWAY_API_KEY` | local only | AI features use [Vercel AI Gateway](https://vercel.com/ai-gateway). On Vercel it authenticates automatically; locally create a key in the Vercel dashboard. |
 | `AI_MODEL` | no | Gateway model id. Default `openai/gpt-5-mini` works on the free tier; with paid credits try `anthropic/claude-sonnet-5.5`. |
+| `GEMINI_API_KEY` | no | Google AI Studio key. When set, AI uses Gemini first (free tier) and the AI Gateway as fallback |
+| `GEMINI_MODEL` | no | Gemini model (default `gemini-3.5-flash-lite`) |
 | `DATABASE_URL` | no | Postgres for cloud save. Run [`schema.sql`](schema.sql) once. Without it, the editor, drafts and share links still work. |
 | `NEXT_PUBLIC_PLANTUML_SERVER` | no | Your own PlantUML server (default: public plantuml.com) |
 | `NEXT_PUBLIC_KROKI_SERVER` | no | Your own Kroki server for D2/BPMN (default: public kroki.io) |
@@ -100,6 +102,17 @@ Analytics are free and first-party: each page view is stored in your own Postgre
 `/admin` shows visitors, page views, top pages, referrers, countries, sign-ups, saved diagrams and AI usage. Access is controlled by Clerk:
 1. In Clerk → **Sessions → Customize session token**, add `{"metadata": "{{user.public_metadata}}"}`.
 2. In Clerk → **Users**, open your user and set public metadata to `{"role": "admin"}`.
+
+## Command line
+
+Render diagram files from the terminal or CI, with a link to edit each one here:
+
+```bash
+npx umlstudio docs/*.puml            # → SVGs next to the files
+npx umlstudio flow.mmd -f png -o img
+```
+
+See [`cli/README.md`](cli/README.md).
 
 ## Testing
 

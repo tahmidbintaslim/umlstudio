@@ -198,6 +198,7 @@ export function AiPanel({ signedIn, lang, source, onClose, onResult, whiteboard 
               {busy ? <><Loader2 size={16} className="animate-spin" /> {mode === "review" ? "Reviewing…" : "Drawing…"}</> : <><Sparkles size={16} /> {whiteboard ? "Draw on whiteboard" : mode === "create" ? "Generate diagram" : mode === "edit" ? "Apply changes" : review ? "Review again" : "Review my diagram"}</>}
             </button>
             <p className="text-center text-xs text-fg/40">Ctrl/⌘ + Enter · AI can make mistakes, so review the result</p>
+            <p className="text-center text-[11px] text-fg/40">Requests go to Google Gemini&apos;s free tier, which may use them to improve Google&apos;s products. Don&apos;t include passwords or secrets.</p>
           </div>
         )}
       </aside>

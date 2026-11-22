@@ -9,10 +9,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types src/lib/lang.test.mjs && node --experimental-strip-types src/lib/diagram-pages.test.mjs && node --experimental-strip-types src/lib/style.test.mjs",
+    "test": "node --experimental-strip-types src/lib/lang.test.mjs && node --experimental-strip-types src/lib/diagram-pages.test.mjs && node --experimental-strip-types src/lib/style.test.mjs && node --experimental-strip-types cli/test.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@ai-sdk/google": "^4.0.124",
     "@clerk/nextjs": "^7.10.2",
     "@codemirror/language": "^6.13.1",
     "@excalidraw/excalidraw": "^0.18.1",
