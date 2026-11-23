@@ -134,7 +134,7 @@ Ideas and votes welcome in [issues](https://github.com/tahmidbintaslim/umlstudio
 - [x] Themes, layout switch, ELK, snippets, click-to-code
 - [x] Cloud save, share links, exports, embeds, community gallery
 - [x] Command-line renderer
-- [ ] Publish the CLI to npm
+- [x] CLI published to npm ([`umlstudio`](https://www.npmjs.com/package/umlstudio))
 - [ ] Explain-this-diagram
 - [ ] Real-time collaboration and comments
 - [ ] VS Code extension
