@@ -2,66 +2,53 @@
 
 # UML Studio
 
-**Free, open-source diagram studio with AI. PlantUML, Mermaid, text-to-diagram and photo-to-diagram.**
-Write code, describe it in plain English, or snap a whiteboard photo, and get a clean, editable diagram.
+**The free, open-source diagram studio for students and developers.**
+PlantUML, Mermaid, Graphviz, D2 and BPMN with live preview, a hand-drawn whiteboard, and AI that turns a sentence, a photo or a SQL schema into an editable diagram.
 
-**[▶ Try it live](https://umlstudio.vercel.app)** · [Diagram types](https://umlstudio.vercel.app/diagrams) · [Whiteboard](https://umlstudio.vercel.app/board)
+**[▶ Try it live](https://umlstudio.vercel.app)** · [Diagram types](https://umlstudio.vercel.app/diagrams) · [Whiteboard](https://umlstudio.vercel.app/board) · [Gallery](https://umlstudio.vercel.app/gallery)
 
+[![CI](https://github.com/tahmidbintaslim/umlstudio/actions/workflows/ci.yml/badge.svg)](https://github.com/tahmidbintaslim/umlstudio/actions/workflows/ci.yml)
+[![E2E](https://github.com/tahmidbintaslim/umlstudio/actions/workflows/e2e.yml/badge.svg)](https://github.com/tahmidbintaslim/umlstudio/actions/workflows/e2e.yml)
 [![MIT License](https://img.shields.io/badge/license-MIT-6366f1.svg)](LICENSE)
-[![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![GitHub stars](https://img.shields.io/github/stars/tahmidbintaslim/umlstudio?style=social)](https://github.com/tahmidbintaslim/umlstudio)
 
-<img alt="UML Studio demo: typing PlantUML with live preview, an AWS template with official icons, and a Mermaid flowchart turned into editable whiteboard shapes" src="docs/demo.gif" width="900">
+<img alt="UML Studio demo: typing a PlantUML class diagram with live preview, switching to a sketchy theme, inserting a snippet, clicking a label to find it in the code, then a hand-drawn Mermaid flowchart turned into editable whiteboard shapes" src="docs/demo.gif" width="900">
 
 </div>
 
 ## Why UML Studio?
 
-Students and developers juggle draw.io, Excalidraw, Miro, Mermaid Live and PlantText, and each covers only part of the job.
-UML Studio puts **diagrams-as-code, AI and export in one free, open-source place.**
+Students and developers bounce between PlantText, Mermaid Live, draw.io, Excalidraw and Miro, and the free plans often stop at 3 documents.
+UML Studio puts diagrams-as-code, a whiteboard and AI in one place: **free, no document limits, no watermark, open source.**
 
-- **Four ways in.** Write PlantUML or Mermaid, **sketch** on a hand-drawn style whiteboard, **describe** the diagram in plain English, or **upload a photo** of a whiteboard, hand sketch or screenshot. AI turns it into a clean, editable diagram.
-- **Code ⇄ canvas.** Convert any Mermaid diagram into editable whiteboard shapes (powered by [Excalidraw](https://github.com/excalidraw/excalidraw)), and let AI draw straight onto the board.
-- **Cloud architecture.** Official AWS, Azure, GCP and Kubernetes icons, plus C4 models.
-- **Fix with AI.** Syntax error? One click repairs it.
-- **Every diagram language, one editor.** PlantUML, Mermaid, Graphviz, D2 and BPMN, detected automatically, with 26 templates.
-- **Looks good by default.** One-click themes (including a hand-drawn look) and a layout-direction switch for graphs that grow too wide.
-- **Errors you can act on.** The failing line is highlighted in the editor, and "Fix with AI" repairs it.
-- **AI review for students.** Teacher-style feedback on UML notation (composition vs aggregation, multiplicities, keys), then one click to apply the fixes.
-- **Click the diagram to edit the code.** Click a label to jump to it in the code; double-click to rename it everywhere.
-- **Cheat sheet built in.** Snippets for messages, relations, multiplicities, notes and more, inserted at the cursor.
-- **Smart layout.** One click switches big Mermaid graphs to the ELK layout engine.
-- **Crisp exports.** SVG, PNG at 2× or 4×, transparent PNG, or copy the image straight to the clipboard.
-- **Embed anywhere.** Copy a Markdown or HTML image embed for READMEs, Notion and docs; it re-renders from the code.
-- **Community gallery.** Publish a diagram, and once reviewed anyone can open it as a template.
-- **Live preview** as you type, resizable split view, zoom and fit, dark mode, mobile layout.
-- **Export** SVG, PNG, ASCII art, `.puml` / `.mmd`.
-- **Share links** that hold the whole diagram in the URL, with nothing stored server-side.
-- **Cloud library.** Sign in (GitHub, Google or email) and save every diagram.
-- **Safe preview.** Diagrams render as images, so markup inside an SVG can't run script.
-- **MIT licensed** and self-hostable, including your own PlantUML server.
+### Write
+- **Five languages, one editor:** PlantUML, Mermaid, Graphviz, D2 and BPMN, detected automatically, with live preview and 26 templates.
+- **Cloud architecture:** official AWS, Azure, GCP and Kubernetes icons, plus C4 models.
+- **Built-in cheat sheet:** snippets for messages, relations, multiplicities, notes and more, inserted at the cursor.
+- **Click the diagram to edit the code:** click a label to jump to it; double-click to rename it everywhere.
+- **Errors you can act on:** the failing line is highlighted, and **Fix with AI** repairs it.
+- **Looks good by default:** one-click themes (including a hand-drawn look), a layout-direction switch, and the ELK layout engine for big Mermaid graphs.
 
-## Roadmap
+### Draw
+- **Hand-drawn whiteboard** ([Excalidraw](https://github.com/excalidraw/excalidraw)) for brainstorming and system design.
+- **Code ⇄ canvas:** turn any diagram into editable shapes, and turn a sketch back into code.
 
-Ideas and votes welcome in [issues](https://github.com/tahmidbintaslim/umlstudio/issues).
+### Ask AI
+- **Text, photo, SQL, OpenAPI or source code → diagram.** Snap the lecture whiteboard or paste a schema.
+- **Edit by instruction** ("add a Redis cache between the API and the database").
+- **Review my diagram:** teacher-style feedback on UML notation (composition vs aggregation, multiplicities, keys), then one click to apply it.
 
-- [x] PlantUML + Mermaid editor with live preview
-- [x] AI: text → diagram, image → diagram, fix errors, edit by instruction
-- [x] Cloud save, share links, exports
-- [x] Whiteboard with code → canvas conversion and AI drawing
-- [x] AWS / Azure / GCP / Kubernetes / C4 templates
-- [x] Graphviz/DOT and C4
-- [x] Whiteboard → code and PlantUML → whiteboard (AI)
-- [x] Diagram from a SQL schema, OpenAPI spec or source code (AI)
-- [x] More languages: D2, BPMN (via Kroki)
-- [x] Embeddable diagrams (Markdown/HTML image links)
-- [x] Community gallery with moderation
-- [ ] Explain-this-diagram
-- [ ] Real-time collaboration and comments
-- [ ] VS Code extension
+### Share and export
+- **Share links** hold the whole diagram in the URL; nothing is stored unless you save.
+- **Exports:** SVG, PNG at 2× or 4×, transparent PNG, ASCII art, source files, or copy the image to the clipboard.
+- **Embeds:** Markdown/HTML image links for READMEs, Notion and docs that re-render from the code.
+- **Cloud library and community gallery:** sign in (GitHub, Google or email) to save diagrams and publish them as templates.
+- **Command line:** `npx umlstudio docs/*.puml` renders files to SVG/PNG in CI ([`cli/`](cli/README.md)).
 
 ## Quick start
+
+Requires Node 22+.
 
 ```bash
 git clone https://github.com/tahmidbintaslim/umlstudio.git
@@ -71,65 +58,86 @@ cp .env.example .env.local   # add your Clerk keys
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000. Only the Clerk keys are required; everything else is optional.
 
 ### Environment variables
 
 | Variable | Required | Description |
 |---|---|---|
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` / `CLERK_SECRET_KEY` | yes | From the [Clerk dashboard](https://dashboard.clerk.com) |
-| `AI_GATEWAY_API_KEY` | local only | AI features use [Vercel AI Gateway](https://vercel.com/ai-gateway). On Vercel it authenticates automatically; locally create a key in the Vercel dashboard. |
-| `AI_MODEL` | no | Gateway model id. Default `openai/gpt-5-mini` works on the free tier; with paid credits try `anthropic/claude-sonnet-5.5`. |
-| `GEMINI_API_KEY` | no | Google AI Studio key. When set, AI uses Gemini first (free tier) and the AI Gateway as fallback |
+| `GEMINI_API_KEY` | for AI | Free key from [Google AI Studio](https://aistudio.google.com). AI uses Gemini first, then the AI Gateway as fallback. |
 | `GEMINI_MODEL` | no | Gemini model (default `gemini-3.5-flash-lite`) |
-| `DATABASE_URL` | no | Postgres for cloud save. Run [`schema.sql`](schema.sql) once. Without it, the editor, drafts and share links still work. |
+| `AI_GATEWAY_API_KEY` | local only | Fallback AI via [Vercel AI Gateway](https://vercel.com/ai-gateway). On Vercel it authenticates automatically. |
+| `AI_MODEL` | no | Gateway model id (default `openai/gpt-5-mini`, free tier) |
+| `DATABASE_URL` | no | Postgres for cloud save, gallery and analytics. Run [`schema.sql`](schema.sql) once. Without it, the editor, drafts and share links still work. |
+| `ANALYTICS_SALT` | no | Any random string; salts the cookieless visitor hash |
 | `NEXT_PUBLIC_PLANTUML_SERVER` | no | Your own PlantUML server (default: public plantuml.com) |
 | `NEXT_PUBLIC_KROKI_SERVER` | no | Your own Kroki server for D2/BPMN (default: public kroki.io) |
 | `NEXT_PUBLIC_SENTRY_DSN` | no | Sentry DSN for error monitoring (off when empty) |
 | `NEXT_PUBLIC_GITHUB_REPO` | no | `owner/repo` for the star button |
 
-### Self-host the renderer (optional)
+### Self-host the renderers (optional)
 
 ```bash
-docker run -d -p 8080:8080 plantuml/plantuml-server:jetty
-# then: NEXT_PUBLIC_PLANTUML_SERVER=http://localhost:8080
+docker run -d -p 8080:8080 plantuml/plantuml-server:jetty   # NEXT_PUBLIC_PLANTUML_SERVER=http://localhost:8080
+docker run -d -p 8000:8000 yuzutech/kroki                   # NEXT_PUBLIC_KROKI_SERVER=http://localhost:8000
 ```
 
 ### Analytics and the admin dashboard
 
-Analytics are free and first-party: each page view is stored in your own Postgres (`page_views` table) with a daily-rotating, cookieless visitor hash, with no third-party script and no IPs stored. Set `ANALYTICS_SALT` to any random string.
+Analytics are free and first-party: page views go to your own Postgres with a daily-rotating, cookieless visitor hash. No third-party script, no cookies, no IPs stored.
 
-`/admin` shows visitors, page views, top pages, referrers, countries, sign-ups, saved diagrams and AI usage. Access is controlled by Clerk:
+`/admin` shows visitors, page views, top pages, referrers, countries, sign-ups, saved diagrams, AI usage and the gallery review queue. To get access:
 1. In Clerk → **Sessions → Customize session token**, add `{"metadata": "{{user.public_metadata}}"}`.
 2. In Clerk → **Users**, open your user and set public metadata to `{"role": "admin"}`.
 
-## Command line
+## Privacy
 
-Render diagram files from the terminal or CI, with a link to edit each one here:
+- Diagrams you don't save stay in your browser (local draft and share-link URL fragment).
+- Rendering sends diagram source to the PlantUML/Kroki servers (public ones by default; self-host them for private work). Mermaid renders in your browser.
+- AI requests go to Google Gemini's free tier, which may use them to improve Google's products. Don't put secrets in prompts.
 
-```bash
-npx umlstudio docs/*.puml            # → SVGs next to the files
-npx umlstudio flow.mmd -f png -o img
+## Project structure
+
 ```
-
-See [`cli/README.md`](cli/README.md).
+src/app/            pages (landing, /app editor, /board, /diagrams, /gallery, /admin) and API routes
+src/components/     editor, whiteboard, AI panel, gallery, admin dashboard
+src/lib/            language detection, renderers, themes/layout, snippets, templates
+cli/                the `umlstudio` command-line renderer (published separately)
+e2e/                Playwright end-to-end and visual tests
+schema.sql          Postgres tables
+```
 
 ## Testing
 
 ```bash
-npm test                      # unit tests (language detection, styling, SEO pages)
+npm test                      # unit tests: language detection, styling, SEO pages, CLI
 npm run build && npm start    # then, in another terminal:
 npx playwright test           # E2E + visual tests against http://localhost:3000
 BASE_URL=https://umlstudio.vercel.app npx playwright test   # or against a deploy
-npx playwright test visual --update-snapshots              # after an intended UI change
 ```
 
 - `e2e/public.spec.ts`: pages, every template, whiteboard, access control, security headers
 - `e2e/editor.spec.ts`: themes, layout, error markers, snippets, click-to-code, exports
 - `e2e/account.spec.ts`: sign-in, save, publish, AI review, delete. It signs in with a Clerk development test user (`+clerk_test` email, code `424242`), so it needs no secrets but does need a dev Clerk instance and a database.
-- `e2e/visual.spec.ts`: screenshot comparisons with the baselines in `e2e/__screenshots__`
+- `e2e/visual.spec.ts`: screenshot comparisons with `e2e/__screenshots__`. Baselines come from CI's Playwright container; after an intended UI change, run `npx playwright test visual --update-snapshots` or copy `*-actual.png` from the failed run's artifact.
 
-CI runs lint, `npm audit`, type checks, unit tests and a production build on every push, and the full browser suite after each production deploy.
+CI runs lint, `npm audit`, type checks, unit tests and a production build on every push, then the full browser suite against production once the push is live.
+
+## Roadmap
+
+Ideas and votes welcome in [issues](https://github.com/tahmidbintaslim/umlstudio/issues); [good first issues](https://github.com/tahmidbintaslim/umlstudio/labels/good%20first%20issue) are a great place to start.
+
+- [x] PlantUML, Mermaid, Graphviz, D2 and BPMN with live preview
+- [x] AI: text, image, SQL, OpenAPI or code → diagram; edit, fix and review
+- [x] Whiteboard with code ⇄ canvas conversion
+- [x] Themes, layout switch, ELK, snippets, click-to-code
+- [x] Cloud save, share links, exports, embeds, community gallery
+- [x] Command-line renderer
+- [ ] Publish the CLI to npm
+- [ ] Explain-this-diagram
+- [ ] Real-time collaboration and comments
+- [ ] VS Code extension
 
 ## Deploy
 
@@ -139,15 +147,15 @@ Or any Node host: import the repo, add the environment variables, done.
 
 ## Tech stack
 
-[Next.js 16](https://nextjs.org) (App Router) · [AI SDK](https://ai-sdk.dev) + Vercel AI Gateway · [Mermaid](https://mermaid.js.org) · [Excalidraw](https://github.com/excalidraw/excalidraw) · [React 19](https://react.dev) · [Tailwind CSS 4](https://tailwindcss.com) · [Clerk](https://clerk.com) · [CodeMirror 6](https://codemirror.net) · [postgres.js](https://github.com/porsager/postgres) · [PlantUML](https://plantuml.com)
+[Next.js 16](https://nextjs.org) · [React 19](https://react.dev) · [Tailwind CSS 4](https://tailwindcss.com) · [Clerk](https://clerk.com) · [AI SDK](https://ai-sdk.dev) with [Gemini](https://ai.google.dev) and [Vercel AI Gateway](https://vercel.com/ai-gateway) · [CodeMirror 6](https://codemirror.net) · [Mermaid](https://mermaid.js.org) · [PlantUML](https://plantuml.com) · [Kroki](https://kroki.io) · [Excalidraw](https://github.com/excalidraw/excalidraw) · [Postgres](https://neon.tech) via [postgres.js](https://github.com/porsager/postgres) · [Sentry](https://sentry.io) · [Playwright](https://playwright.dev)
 
 ## Contributing
 
-Contributions are very welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+Contributions are very welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Support the project
 
-If UML Studio saves you time, please **⭐ star the repo** — it helps others find it.
+If UML Studio saves you time, please **⭐ star the repo**. It helps other students and developers find it.
 
 ## License
 

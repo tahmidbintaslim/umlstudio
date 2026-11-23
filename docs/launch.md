@@ -21,8 +21,10 @@ Links: app <https://umlstudio.vercel.app> · repo <https://github.com/tahmidbint
 > - A hand-drawn whiteboard (Excalidraw under the hood). Any Mermaid diagram converts into editable shapes, and AI can turn a sketch back into code
 > - AI that drafts a diagram from a sentence, a whiteboard photo, a SQL schema, an OpenAPI spec or source code, and fixes syntax errors in one click
 > - Share links hold the whole diagram in the URL, so nothing is stored server-side unless you sign in to save
+> - Click a label in the diagram to jump to it in the code, one-click themes (including hand-drawn), and an AI review that points out UML notation mistakes
+> - A tiny CLI (`npx umlstudio docs/*.puml`) renders diagram files in CI
 >
-> Stack: Next.js 16, Clerk, Postgres (Neon), AI SDK. Rendering uses the public PlantUML server by default; you can point it at your own. MIT licensed.
+> Stack: Next.js 16, Clerk, Postgres (Neon), AI SDK with Gemini. Rendering uses the public PlantUML server by default; you can point it at your own. MIT licensed.
 >
 > No account needed to use the editor or whiteboard; AI needs a free account (rate-limited, since I'm paying for it). Feedback very welcome, especially on what's missing compared to the tools you use today.
 

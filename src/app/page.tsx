@@ -69,7 +69,7 @@ export default function Landing() {
               <span className="text-accent">speed of thought</span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg text-fg/70">
-              Write PlantUML or Mermaid, describe what you need in plain English, or snap a photo of a whiteboard.
+              Write PlantUML, Mermaid, D2 or Graphviz, describe what you need in plain English, or snap a photo of a whiteboard.
               UML Studio turns it into a clean, editable diagram. Free for students and developers.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">

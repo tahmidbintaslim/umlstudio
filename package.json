@@ -1,8 +1,8 @@
 {
   "name": "umlstudio",
-  "description": "Free, open-source diagram studio with AI: PlantUML, Mermaid, text-to-diagram and photo-to-diagram",
+  "description": "Free, open-source diagram studio: PlantUML, Mermaid, Graphviz, D2 and BPMN editor with a whiteboard and AI",
   "license": "MIT",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.124",
-    "@clerk/nextjs": "^7.10.2",
+    "@clerk/nextjs": "^7.10.4",
     "@codemirror/language": "^6.13.1",
     "@excalidraw/excalidraw": "^0.18.1",
     "@excalidraw/mermaid-to-excalidraw": "^3.6.0",
@@ -22,28 +22,28 @@
     "@mermaid-js/layout-elk": "^1.0.2",
     "@sentry/nextjs": "^11.16.0",
     "@uiw/react-codemirror": "^4.25.12",
-    "ai": "^7.0.176",
-    "lucide-react": "^1.74.0",
+    "ai": "^7.0.177",
+    "lucide-react": "^1.76.0",
     "mermaid": "^12.3.0",
     "next": "16.4.6",
     "next-themes": "^0.4.6",
     "plantuml-encoder": "^1.4.0",
     "postgres": "^4.1.1",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "react-resizable-panels": "^4.24.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-resizable-panels": "^4.24.1",
     "sonner": "^2.0.8"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@tailwindcss/turbopack": "^4.3.5",
+    "@types/node": "^26.6.6",
     "@types/plantuml-encoder": "^1.4.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^9",
+    "eslint": "^9.39.5",
     "eslint-config-next": "16.4.6",
-    "tailwindcss": "4.3.3",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5"
   },
   "overrides": {
@@ -54,5 +54,13 @@
     "nanoid@^4": "^5.1.16",
     "lodash-es": "^4.18.1",
     "katex": "^0.18.10"
+  },
+  "homepage": "https://umlstudio.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tahmidbintaslim/umlstudio.git"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

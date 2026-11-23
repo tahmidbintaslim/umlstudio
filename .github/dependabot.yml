@@ -6,6 +6,15 @@ updates:
     open-pull-requests-limit: 5
     groups:
       minor-and-patch: { update-types: [minor, patch] }
+    ignore:
+      # Playwright pins the browser used for the visual baselines and the CI container tag; upgrade both together by hand.
+      - dependency-name: "@playwright/test"
+      # TypeScript 7 (the native compiler) doesn't build this project yet.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # ESLint 10 is ahead of eslint-config-next's plugins (import, jsx-a11y, react); wait for Next to support it.
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
