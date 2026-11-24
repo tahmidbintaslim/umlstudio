@@ -26,6 +26,7 @@ import { LogoMark } from "./logo";
 import { AiPanel, askAi } from "./ai-panel";
 
 const DRAFT_KEY = "umlstudio:draft";
+const FORMAT_KEY = "umlstudio:format";
 const isCloud = (src: string) => src.includes("!include <");
 const isDot = (src: string) => src.startsWith("@startdot");
 const CODE_PROMPT = "Class diagram (or ER diagram for SQL) from this code. Drop or paste your files below:\n";
@@ -116,11 +117,24 @@ export function EditorApp() {
     setTitle("User Authentication");
   }, []);
 
+  // Restore the preview format chosen on the last visit.
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(FORMAT_KEY);
+      if (saved === "svg" || saved === "png" || saved === "txt") setFormat(saved);
+    } catch {}
+  }, []);
+
   // Autosave draft locally.
   useEffect(() => {
     if (source === null) return;
     try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ source, title, cloudId })); } catch {}
   }, [source, title, cloudId]);
+
+  // Save the preview format whenever it changes.
+  useEffect(() => {
+    try { localStorage.setItem(FORMAT_KEY, format); } catch {}
+  }, [format]);
 
   // Debounced render. Fetch (not <img src>) so we can detect errors and reuse the blob for download.
   useEffect(() => {
@@ -377,8 +391,8 @@ export function EditorApp() {
       </header>
 
       {/* Workspace */}
-      <Group orientation={vertical ? "vertical" : "horizontal"} className="min-h-0 flex-1">
-        <Panel defaultSize="45" minSize="20" className="min-h-0">
+      <Group orientation={vertical ? "vertical" : "horizontal"} autoSaveId="editor-split" className="min-h-0 flex-1">
+        <Panel id="editor" defaultSize="45" minSize="20" className="min-h-0">
           {source !== null && (
             <CodeMirror
               value={source}
@@ -394,7 +408,7 @@ export function EditorApp() {
           )}
         </Panel>
         <Separator className="relative w-px bg-line outline-none transition-colors hover:bg-accent data-[separator=active]:bg-accent aria-[orientation=horizontal]:h-px aria-[orientation=horizontal]:w-full" />
-        <Panel minSize="20" className="relative min-h-0">
+        <Panel id="preview" minSize="20" className="relative min-h-0">
           {/* Preview toolbar */}
           <div className="absolute inset-x-0 top-0 z-10 flex items-center gap-2 p-3">
             <span className="rounded-md border border-line bg-bg/80 px-2 py-1 text-xs font-medium text-fg/70 backdrop-blur">{LANG_NAME[lang]}</span>
