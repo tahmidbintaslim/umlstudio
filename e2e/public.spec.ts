@@ -15,6 +15,29 @@ test("security headers are set", async ({ request }) => {
   expect(h["referrer-policy"]).toBe("strict-origin-when-cross-origin");
 });
 
+test("unknown pages show the 404 page", async ({ page }) => {
+  const res = await page.goto("/no-such-page");
+  expect(res?.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "This page doesn't exist" })).toBeVisible();
+  await page.getByRole("link", { name: "Browse diagram types" }).click();
+  await page.waitForURL("**/diagrams");
+});
+
+test("phone menu opens, navigates and closes", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: "Open menu" });
+  await toggle.click();
+  const menu = page.getByRole("navigation", { name: "Main" });
+  await expect(menu).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await toggle.click();
+  await menu.getByRole("link", { name: "Gallery" }).click();
+  await page.waitForURL("**/gallery");
+  await expect(page.getByRole("navigation", { name: "Main" })).toBeHidden();
+});
+
 test("admin and private APIs are closed to signed-out users", async ({ request }) => {
   expect((await request.get("/api/admin")).status()).toBe(404);
   expect((await request.post("/api/admin", { data: { id: "x", action: "approve" } })).status()).toBe(404);
