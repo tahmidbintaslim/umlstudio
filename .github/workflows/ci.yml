@@ -13,5 +13,7 @@ jobs:
       - run: npx next typegen && npx tsc --noEmit
       - name: Unit tests
         run: npm test
+      - name: Verify CLI package contents without publishing
+        run: node cli/check-package.mjs
       # Full production build; needs no secrets (auth, DB and AI are runtime-only).
       - run: npm run build
