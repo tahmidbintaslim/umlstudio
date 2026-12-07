@@ -1,5 +1,5 @@
 // Shared logic: language detection (mirrors src/lib/lang.ts), share-link encoding, Kroki rendering.
-import { deflateRawSync } from "node:zlib";
+import { deflateRawSync, deflateSync } from "node:zlib";
 
 export const APP_URL = "https://umlstudio.vercel.app";
 
@@ -35,15 +35,32 @@ export function encode(src) {
 
 export const editLink = (src) => `${APP_URL}/app#${encode(src)}`;
 
+const KROKI = "https://kroki.io";
+const PLANTUML = "https://www.plantuml.com/plantuml";
+// Public Kroki's Mermaid renderer is slow and its PNG output often fails, so Mermaid goes to mermaid.ink
+// unless a self-hosted Kroki is configured (keeping private diagrams on the user's own server).
+const viaMermaidInk = (lang, server) => lang === "mermaid" && server.replace(/\/$/, "") === KROKI;
+
+// Public GET URL of the rendered image, for Markdown embeds.
+export function imageUrl(src, lang, format = "svg", { server = KROKI, plantumlServer = PLANTUML } = {}) {
+  if (lang === "plantuml") return `${plantumlServer.replace(/\/$/, "")}/${format}/${encode(src)}`;
+  if (viaMermaidInk(lang, server)) {
+    const code = "pako:" + deflateSync(Buffer.from(JSON.stringify({ code: src }), "utf8"), { level: 9 }).toString("base64url");
+    return format === "png" ? `https://mermaid.ink/img/${code}?type=png` : `https://mermaid.ink/svg/${code}`;
+  }
+  // Kroki's GET format: zlib deflate + base64url.
+  return `${server.replace(/\/$/, "")}/${lang}/${format}/${deflateSync(Buffer.from(src, "utf8"), { level: 9 }).toString("base64url")}`;
+}
+
 // D2, BPMN and Excalidraw only render to SVG on Kroki.
 export const SVG_ONLY = new Set(["d2", "bpmn", "excalidraw"]);
 
-// PlantUML renders on the PlantUML server (same output as the web app); everything else on Kroki.
-export async function render(src, lang, format = "svg", { server = "https://kroki.io", plantumlServer = "https://www.plantuml.com/plantuml" } = {}) {
+// PlantUML renders on the PlantUML server (same output as the web app), Mermaid on mermaid.ink, everything else on Kroki.
+export async function render(src, lang, format = "svg", { server = KROKI, plantumlServer = PLANTUML } = {}) {
   if (format === "png" && SVG_ONLY.has(lang)) throw new Error(`${lang} can only be rendered as SVG`);
-  const res = lang === "plantuml"
-    ? await fetch(`${plantumlServer.replace(/\/$/, "")}/${format}/${encode(src)}`)
-    : await fetch(`${server.replace(/\/$/, "")}/${lang}/${format}`, { method: "POST", body: src, headers: { "Content-Type": "text/plain" } });
+  const res = lang === "plantuml" || viaMermaidInk(lang, server)
+    ? await fetch(imageUrl(src, lang, format, { server, plantumlServer }), { signal: AbortSignal.timeout(30_000) })
+    : await fetch(`${server.replace(/\/$/, "")}/${lang}/${format}`, { method: "POST", body: src, headers: { "Content-Type": "text/plain" }, signal: AbortSignal.timeout(30_000) });
   // The PlantUML server can answer a broken diagram with an error *image* (even status 200);
   // its headers carry the message and line.
   const pu = res.headers.get("x-plantuml-diagram-error");

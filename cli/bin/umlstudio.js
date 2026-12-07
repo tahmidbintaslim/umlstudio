@@ -14,7 +14,7 @@ Options:
   -f, --format <svg|png>  Output format (default: svg)
   -o, --out <dir>         Output directory (default: next to each input)
   -l, --link              Only print the "edit in UML Studio" link, don't render
-      --server <url>      Kroki server for Mermaid/D2/BPMN/Graphviz (default: https://kroki.io)
+      --server <url>      Kroki server for D2/BPMN/Graphviz, and Mermaid when set (default: https://kroki.io; Mermaid uses mermaid.ink)
       --plantuml-server <url>  PlantUML server (default: https://www.plantuml.com/plantuml)
   -h, --help              Show this help
 

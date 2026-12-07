@@ -1,0 +1,18 @@
+# UML Studio
+
+> Free, open-source diagram studio: PlantUML, Mermaid, Graphviz, D2 and BPMN editor with live preview, a hand-drawn whiteboard and AI.
+
+## For AI agents
+- MCP server (streamable HTTP, no auth): https://umlstudio.vercel.app/mcp
+  - render_diagram(source, language?, format?): renders diagram code; returns the image, a public image URL and an "Edit in UML Studio" link; errors include the line to fix.
+  - get_diagram_examples(language): working templates and syntax snippets for plantuml, mermaid, graphviz, d2 or bpmn.
+- CLI: `npx umlstudio <files>` renders .puml/.mmd/.dot/.d2/.bpmn files to SVG/PNG.
+- Open any diagram in the editor: https://umlstudio.vercel.app/app (share links carry the diagram, PlantUML-encoded, in the URL fragment).
+- Agent skill: https://github.com/tahmidbintaslim/umlstudio/blob/main/integrations/claude-plugin/skills/umlstudio/SKILL.md
+
+## Pages
+- [Editor](https://umlstudio.vercel.app/app)
+- [Diagram types and syntax guides](https://umlstudio.vercel.app/diagrams)
+- [Whiteboard](https://umlstudio.vercel.app/board)
+- [Community gallery](https://umlstudio.vercel.app/gallery)
+- [Source code](https://github.com/tahmidbintaslim/umlstudio)

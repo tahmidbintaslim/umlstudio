@@ -1,0 +1,11 @@
+{
+  "name": "umlstudio",
+  "owner": { "name": "Tahmid Bin Taslim Rafi" },
+  "plugins": [
+    {
+      "name": "umlstudio",
+      "source": "./integrations/claude-plugin",
+      "description": "Diagrams as code: render PlantUML, Mermaid, Graphviz, D2 and BPMN with UML Studio"
+    }
+  ]
+}

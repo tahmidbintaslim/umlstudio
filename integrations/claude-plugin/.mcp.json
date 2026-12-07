@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "umlstudio": { "type": "http", "url": "https://umlstudio.vercel.app/mcp" }
+  }
+}
