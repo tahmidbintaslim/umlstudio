@@ -1,19 +1,15 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Logo } from "./logo";
-import { GithubStar } from "./github-star";
 import { NavAuth } from "./nav-auth";
 
 import { MobileNav } from "./mobile-nav";
-
-const REPO = "https://github.com/tahmidbintaslim/umlstudio";
 
 const NAV = [
   { href: "/diagrams", label: "Diagram types" },
   { href: "/board", label: "Whiteboard" },
   { href: "/gallery", label: "Gallery" },
   { href: "/#compare", label: "Compare" },
-  { href: REPO, label: "GitHub", external: true },
 ];
 
 // Shared header/footer for marketing pages (landing, diagram-type pages).
@@ -23,17 +19,12 @@ export function SiteHeader() {
       <nav className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4">
         <Link href="/" aria-label="UML Studio home"><Logo /></Link>
         <div className="hidden items-center gap-5 text-sm text-fg/70 md:flex">
-          {NAV.map(({ href, label, external }) =>
-            external ? (
-              <a key={href} href={href} className="hover:text-fg">{label}</a>
-            ) : (
-              <Link key={href} href={href} className="hover:text-fg">{label}</Link>
-            ),
-          )}
+          {NAV.map(({ href, label }) => (
+            <Link key={href} href={href} className="hover:text-fg">{label}</Link>
+          ))}
         </div>
         <div className="ml-auto flex items-center gap-2">
           <MobileNav links={NAV} />
-          <GithubStar />
           <NavAuth />
           <Link href="/app" className="flex h-9 items-center gap-1.5 rounded-md bg-accent px-4 text-sm font-medium text-white hover:bg-accent/90">
             Open editor <ArrowRight size={14} />
@@ -54,10 +45,8 @@ export function SiteFooter() {
           <Link href="/board" className="hover:text-fg">Whiteboard</Link>
           <Link href="/diagrams" className="hover:text-fg">Diagram types</Link>
           <Link href="/gallery" className="hover:text-fg">Gallery</Link>
-          <a href={REPO} className="hover:text-fg">GitHub</a>
-          <a href={`${REPO}/issues/new/choose`} className="hover:text-fg">Feedback</a>
         </div>
-        <p>MIT licensed · © 2026 Tahmid Bin Taslim Rafi</p>
+        <p>© 2026 Tahmid Bin Taslim Rafi</p>
       </div>
     </footer>
   );
