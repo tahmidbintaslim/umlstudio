@@ -46,6 +46,23 @@ UML Studio puts diagrams-as-code, a whiteboard and AI in one place: **free, no d
 - **Cloud library and community gallery:** sign in (GitHub, Google or email) to save diagrams and publish them as templates.
 - **Command line:** `npx umlstudio docs/*.puml` renders files to SVG/PNG in CI ([`cli/`](cli/README.md)).
 
+### Use it from AI tools (MCP)
+UML Studio runs a free, public **MCP server** at `https://umlstudio.vercel.app/mcp` (no sign-in, no API key). AI assistants write the diagram code, render it, fix any syntax errors, and give you the image plus an **Edit in UML Studio** link.
+
+| Tool | How to add it |
+|---|---|
+| **Claude** (claude.ai, Desktop) | Settings → Connectors → Add custom connector → URL `https://umlstudio.vercel.app/mcp` |
+| **Claude Code** | `/plugin marketplace add tahmidbintaslim/umlstudio` then `/plugin install umlstudio@umlstudio` (MCP server + diagram skill), or `claude mcp add --transport http umlstudio https://umlstudio.vercel.app/mcp` |
+| **ChatGPT** | Settings → Apps & Connectors → Advanced → Developer mode, then Create → URL `https://umlstudio.vercel.app/mcp`, authentication: none |
+| **Cursor** | Settings → MCP → Add: `{ "mcpServers": { "umlstudio": { "url": "https://umlstudio.vercel.app/mcp" } } }` |
+| **VS Code (Copilot)** | `code --add-mcp '{"name":"umlstudio","type":"http","url":"https://umlstudio.vercel.app/mcp"}'` |
+| **Codex CLI** | `codex mcp add umlstudio --url https://umlstudio.vercel.app/mcp` |
+| **Gemini CLI, Windsurf, others** | Add a remote (streamable HTTP) MCP server with the URL above |
+
+Tools: `render_diagram` (PlantUML, Mermaid, Graphviz, D2, BPMN → image, image URL and edit link; errors come back with the line to fix) and `get_diagram_examples` (working templates and syntax snippets per language). Try: *"Draw the architecture of this repo as a C4 diagram with UML Studio."*
+
+The agent skill for other agents lives in [`integrations/claude-plugin/skills/umlstudio/SKILL.md`](integrations/claude-plugin/skills/umlstudio/SKILL.md).
+
 ## Quick start
 
 Requires Node 22+.
@@ -95,15 +112,17 @@ Analytics are free and first-party: page views go to your own Postgres with a da
 
 - Diagrams you don't save stay in your browser (local draft and share-link URL fragment).
 - Rendering sends diagram source to the PlantUML/Kroki servers (public ones by default; self-host them for private work). Mermaid renders in your browser.
+- The MCP server and CLI render Mermaid with [mermaid.ink](https://mermaid.ink) unless you point them at your own Kroki server. The MCP server stores nothing.
 - AI requests go to Google Gemini's free tier, which may use them to improve Google's products. Don't put secrets in prompts.
 
 ## Project structure
 
 ```
-src/app/            pages (landing, /app editor, /board, /diagrams, /gallery, /admin) and API routes
+src/app/            pages (landing, /app editor, /board, /diagrams, /gallery, /admin), API routes and the /mcp server
 src/components/     editor, whiteboard, AI panel, gallery, admin dashboard
 src/lib/            language detection, renderers, themes/layout, snippets, templates
-cli/                the `umlstudio` command-line renderer (published separately)
+cli/                the `umlstudio` command-line renderer (published to npm)
+integrations/       Claude Code plugin: MCP server config and the diagram skill
 e2e/                Playwright end-to-end and visual tests
 schema.sql          Postgres tables
 ```
@@ -135,6 +154,7 @@ Ideas and votes welcome in [issues](https://github.com/tahmidbintaslim/umlstudio
 - [x] Cloud save, share links, exports, embeds, community gallery
 - [x] Command-line renderer
 - [x] CLI published to npm ([`umlstudio`](https://www.npmjs.com/package/umlstudio))
+- [x] Hosted MCP server and Claude plugin/skill for AI assistants
 - [ ] Explain-this-diagram
 - [ ] Real-time collaboration and comments
 - [ ] VS Code extension

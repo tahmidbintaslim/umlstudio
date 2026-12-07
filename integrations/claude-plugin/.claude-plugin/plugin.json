@@ -1,0 +1,10 @@
+{
+  "name": "umlstudio",
+  "description": "Draw UML, architecture, ER, sequence, flowchart and BPMN diagrams as code (PlantUML, Mermaid, Graphviz, D2, BPMN) and render them with UML Studio",
+  "version": "1.0.0",
+  "author": { "name": "Tahmid Bin Taslim Rafi" },
+  "homepage": "https://umlstudio.vercel.app",
+  "repository": "https://github.com/tahmidbintaslim/umlstudio",
+  "license": "MIT",
+  "keywords": ["diagrams", "uml", "plantuml", "mermaid", "architecture"]
+}

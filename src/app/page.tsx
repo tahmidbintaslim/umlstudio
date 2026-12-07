@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import {
-  ArrowRight, Camera, Check, CloudCog, Code2, Download, FolderOpen, GraduationCap, Link2, Minus,
+  ArrowRight, Bot, Camera, Check, CloudCog, Code2, Download, FolderOpen, GraduationCap, Link2, Minus,
   PenTool, Sparkles, Terminal, Users, Wand2, Workflow,
 } from "lucide-react";
 import { LegacyHashRedirect } from "@/components/legacy-hash-redirect";
@@ -23,7 +23,7 @@ const FEATURES = [
   { icon: Download, title: "Export anywhere", body: "SVG, PNG, ASCII art and source files for reports, slides, READMEs and Notion." },
   { icon: Link2, title: "Share by link", body: "The whole diagram lives in the URL. No account needed to view." },
   { icon: FolderOpen, title: "Cloud library", body: "Sign in to save every diagram and pick up on any device." },
-
+  { icon: Bot, title: "Works in your AI assistant", body: "Add umlstudio.vercel.app/mcp to ChatGPT, Claude, Cursor or VS Code and ask for a diagram right in the chat." },
   { icon: Terminal, title: "Open source, self-hostable", body: "MIT licensed. Run it with your own PlantUML server for private diagrams." },
 ];
 
