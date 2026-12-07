@@ -2,12 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowRight, Camera, Check, CloudCog, Code2, Download, FolderOpen, GraduationCap, Link2, Minus,
-  PenTool, Sparkles, Terminal, Users, Wand2, Workflow,
+  PenTool, Sparkles, Users, Wand2, Workflow,
 } from "lucide-react";
 import { LegacyHashRedirect } from "@/components/legacy-hash-redirect";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
-
-const REPO = "https://github.com/tahmidbintaslim/umlstudio";
 
 const WAYS = [
   { icon: Code2, title: "Write code", body: "PlantUML, Mermaid, Graphviz, D2 or BPMN with live preview and 26 templates. Diagrams live in text, so they diff, review and version like code." },
@@ -21,10 +19,10 @@ const FEATURES = [
   { icon: CloudCog, title: "Cloud architecture", body: "Official AWS, Azure, GCP and Kubernetes icons, plus C4 models for system design." },
   { icon: Wand2, title: "Fix with AI", body: "Syntax error? One click and AI repairs the code with minimal changes." },
   { icon: Download, title: "Export anywhere", body: "SVG, PNG, ASCII art and source files for reports, slides, READMEs and Notion." },
-  { icon: Link2, title: "Share by link", body: "The whole diagram lives in the URL. No account needed to view." },
+  { icon: Link2, title: "Share by link", body: "The share link includes editable diagram source, not the title. No account needed to view." },
   { icon: FolderOpen, title: "Cloud library", body: "Sign in to save every diagram and pick up on any device." },
 
-  { icon: Terminal, title: "Open source, self-hostable", body: "MIT licensed. Run it with your own PlantUML server for private diagrams." },
+  { icon: Code2, title: "Start without an account", body: "Open the editor, preview a diagram and export its source. Sign in for AI and cloud saving." },
 ];
 
 // Honest category comparison (whiteboards: Excalidraw, Miro, FigJam; drag-and-drop: draw.io, Lucidchart, Visio;
@@ -39,7 +37,6 @@ const COMPARE: [string, string, string, string, string][] = [
   ["AI: photo or sketch → diagram", "rare", "rare", "rare", "free"],
   ["AI review of your UML (notation mistakes)", "no", "no", "no", "free"],
   ["Unlimited diagrams on the free plan", "often 3 boards", "often 3 docs", "yes", "yes"],
-  ["Free and open source", "some", "some", "some", "yes"],
 ];
 
 const AUDIENCE = [
@@ -60,10 +57,10 @@ export default function Landing() {
         <section className="relative overflow-hidden">
           <div className="dot-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" aria-hidden />
           <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-20 text-center sm:pt-28">
-            <a href={REPO} className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-bg px-3 py-1 text-xs text-fg/70 hover:text-fg">
+            <Link href="/app?ai=1" className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-bg px-3 py-1 text-xs text-fg/70 hover:text-fg">
               <span className="rounded-full bg-accent/15 px-2 py-0.5 font-medium text-accent">New</span>
-              AI turns photos & text into diagrams
-            </a>
+              AI turns photos & text into diagrams · sign-in required
+            </Link>
             <h1 className="mx-auto max-w-4xl text-balance text-4xl font-semibold tracking-tight sm:text-6xl">
               Technical diagrams at the{" "}
               <span className="text-accent">speed of thought</span>
@@ -141,7 +138,7 @@ export default function Landing() {
             <h2 className="text-center text-3xl font-semibold tracking-tight">One tool instead of five tabs</h2>
             <p className="mx-auto mt-3 max-w-2xl text-center text-fg/60">
               Whiteboards are great for sketching, drag-and-drop tools for polished charts, code editors for versioned docs.
-              UML Studio does all three, with AI, in one free and open-source place.
+              UML Studio does all three in one editor. Start without an account, or sign in to use AI.
             </p>
             <div className="mt-10 overflow-x-auto rounded-2xl border border-line bg-bg">
               <table className="w-full min-w-[680px] text-sm">
@@ -176,12 +173,12 @@ export default function Landing() {
         {/* CTA */}
         <section className="mx-auto max-w-6xl px-4 py-24 text-center">
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Your next diagram is one sentence away</h2>
-          <p className="mx-auto mt-3 max-w-xl text-fg/60">Free and open source, built in public. If it saves you time, a GitHub star helps other students and developers find it.</p>
+          <p className="mx-auto mt-3 max-w-xl text-fg/60">Start with editable diagram source you can copy into a pull request or documentation. No account needed for the editor.</p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link href="/app" className="flex h-11 items-center gap-2 rounded-lg bg-accent px-6 font-medium text-white hover:bg-accent/90">
               Open the editor <ArrowRight size={16} />
             </Link>
-            <a href={REPO} className="flex h-11 items-center gap-2 rounded-lg border border-line px-6 font-medium hover:bg-muted">Star on GitHub</a>
+            <Link href="/diagrams" className="flex h-11 items-center gap-2 rounded-lg border border-line px-6 font-medium hover:bg-muted">Explore diagram types</Link>
           </div>
         </section>
       </main>
