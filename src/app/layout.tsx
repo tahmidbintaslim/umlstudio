@@ -10,13 +10,13 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 const description =
-  "Free diagram studio for students and developers. Write PlantUML, Mermaid, D2 or Graphviz, sketch on a whiteboard, or let AI draw from a sentence, a photo or a SQL schema. UML, ER, architecture, flowcharts and more.";
+  "Free, open-source diagram studio for students and developers. Write PlantUML, Mermaid, D2 or Graphviz, sketch on a whiteboard, or let AI draw from a sentence, a photo or a SQL schema. UML, ER, architecture, flowcharts and more.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://umlstudio.vercel.app"),
   title: { default: "UML Studio · AI diagrams from text, code or a photo", template: "%s" },
   description,
-  keywords: ["PlantUML", "Mermaid", "UML", "ER diagram", "architecture diagram", "AI diagram generator", "text to diagram", "image to diagram", "sequence diagram"],
+  keywords: ["PlantUML", "Mermaid", "UML", "ER diagram", "architecture diagram", "AI diagram generator", "text to diagram", "image to diagram", "sequence diagram", "open source"],
   openGraph: { title: "UML Studio", description, url: "/", siteName: "UML Studio", type: "website" },
   twitter: { card: "summary_large_image", title: "UML Studio", description },
 };
