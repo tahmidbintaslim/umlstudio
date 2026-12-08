@@ -21,7 +21,7 @@ const FEATURES = [
   { icon: CloudCog, title: "Cloud architecture", body: "Official AWS, Azure, GCP and Kubernetes icons, plus C4 models for system design." },
   { icon: Wand2, title: "Fix with AI", body: "Syntax error? One click and AI repairs the code with minimal changes." },
   { icon: Download, title: "Export anywhere", body: "SVG, PNG, ASCII art and source files for reports, slides, READMEs and Notion." },
-  { icon: Link2, title: "Share by link", body: "The whole diagram lives in the URL. No account needed to view." },
+  { icon: Link2, title: "Share by link", body: "Share links restore editable source, not the diagram title. No account needed to view." },
   { icon: FolderOpen, title: "Cloud library", body: "Sign in to save every diagram and pick up on any device." },
   { icon: Bot, title: "Works in your AI assistant", body: "Add umlstudio.vercel.app/mcp to ChatGPT, Claude, Cursor or VS Code and ask for a diagram right in the chat." },
   { icon: Terminal, title: "Open source, self-hostable", body: "MIT licensed. Run it with your own PlantUML server for private diagrams." },
@@ -77,7 +77,7 @@ export default function Landing() {
                 Start drawing, it&apos;s free <ArrowRight size={16} />
               </Link>
               <Link href="/app?ai=1" className="flex h-11 items-center gap-2 rounded-lg border border-line bg-bg px-6 font-medium hover:bg-muted">
-                <Sparkles size={16} className="text-accent" /> Try the AI
+                <Sparkles size={16} className="text-accent" /> Try AI (sign-in required)
               </Link>
             </div>
             <p className="mt-3 text-sm text-fg/50">No sign-up needed to start. No 3-document limit, no shape caps, no watermark.</p>

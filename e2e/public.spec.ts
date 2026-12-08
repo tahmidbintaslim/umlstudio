@@ -60,8 +60,13 @@ test("every template renders", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("AI asks signed-out users to sign in", async ({ page }) => {
-  await page.goto("/app?ai=1");
+test("signed-out landing page keeps GitHub links and explains that AI requires an account", async ({ page }) => {
+  await page.goto("/");
+  const repo = "https://github.com/tahmidbintaslim/umlstudio";
+  await expect(page.getByRole("link", { name: "Star on GitHub" })).toHaveAttribute("href", repo);
+  await expect(page.getByRole("link", { name: "Feedback" })).toHaveAttribute("href", `${repo}/issues/new/choose`);
+  await page.getByRole("link", { name: "Try AI (sign-in required)" }).click();
+  await expect(page).toHaveURL(/\/app\?ai=1$/);
   await expect(page.getByRole("button", { name: "Sign in to use AI" })).toBeVisible();
 });
 
