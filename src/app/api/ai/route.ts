@@ -7,7 +7,18 @@ import { sql } from "@/lib/db";
 // (gpt-5-mini: on the gateway free tier, reads images). Override with GEMINI_MODEL / AI_MODEL.
 // flash-lite: in testing every output rendered, text answers came back in ~1 s, and it stayed
 // available while the full flash models returned "high demand" on the free tier.
-const gemini = process.env.GEMINI_API_KEY ? createGoogleGenerativeAI({ apiKey: process.env.GEMINI_API_KEY }) : null;
+// Cloudflare AI Gateway (opt-in): with CF_AIG_BASE (https://gateway.ai.cloudflare.com/v1/<account>/<gateway>)
+// and CF_AIG_TOKEN both set, Gemini calls go through the gateway for logs, caching and rate limits.
+// The Gemini key stays this app's own. Unset: calls go straight to Google as before.
+const CF_AIG_BASE = process.env.CF_AIG_BASE?.trim().replace(/\/+$/, "");
+const CF_AIG_TOKEN = process.env.CF_AIG_TOKEN?.trim();
+const geminiViaGateway =
+  CF_AIG_BASE?.startsWith("https://") && CF_AIG_TOKEN
+    ? { baseURL: `${CF_AIG_BASE}/google-ai-studio/v1beta`, headers: { "cf-aig-authorization": `Bearer ${CF_AIG_TOKEN}` } }
+    : {};
+const gemini = process.env.GEMINI_API_KEY
+  ? createGoogleGenerativeAI({ apiKey: process.env.GEMINI_API_KEY, ...geminiViaGateway })
+  : null;
 const MODELS = [
   ...(gemini ? [gemini(process.env.GEMINI_MODEL || "gemini-3.5-flash-lite")] : []),
   process.env.AI_MODEL || "openai/gpt-5-mini",
