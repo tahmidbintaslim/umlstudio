@@ -44,3 +44,5 @@ The language is detected from the file extension (`.puml`, `.mmd`, `.d2`, `.bpmn
 Diagram source is sent to the rendering servers (public [PlantUML](https://plantuml.com), [mermaid.ink](https://mermaid.ink) and [Kroki](https://kroki.io) servers by default). For private diagrams, point `--server` / `--plantuml-server` (or `KROKI_SERVER` / `PLANTUML_SERVER`) at your own instances; with your own Kroki server, Mermaid renders there too. Edit links contain the diagram in the URL fragment, which browsers don't send to servers.
 
 MIT © Tahmid Bin Taslim Rafi
+
+Renderer endpoints must use HTTPS, except explicit loopback HTTP endpoints (`localhost`, `127.0.0.1`, `[::1]`). Redirects are rejected to avoid sending diagram source to an unexpected endpoint. Configure the final renderer URL directly.
