@@ -9,7 +9,7 @@ Nothing here has been posted or sent. Every post below is a draft for you to edi
 
 ## Before launch
 
-- **Launch order:** Cueframe is Friday, Dec 18; Sorbet UI and Tapas UI share Saturday, Dec 19; UML Studio follows on Sunday, Dec 20; go-anything goes live Tuesday, Dec 22.
+- **Launch order:** Cueframe on Friday, Dec 18; Sorbet UI on Saturday, Dec 19; UML Studio on Sunday, Dec 20; go-anything on Tuesday, Dec 22; Tapas UI on Wednesday, Dec 23.
 - **CLI mention:** the Product Hunt description says npx umlstudio renders diagrams in CI, but the website doesn't mention the CLI. Adding one line on the site helps people who click through. Added in umlstudio pull request 26 (Dec 14), which waits for you to merge.
 - **X handle:** none on the Product Hunt listing.
 
@@ -17,7 +17,7 @@ Nothing here has been posted or sent. Every post below is a draft for you to edi
 
 ### Saturday, Dec 19
 
-- Sorbet UI and Tapas UI go live today. Keep UML Studio prep private, or use a brief separate teaser later if needed; don't announce it as live yet.
+- Sorbet UI goes live today. Keep UML Studio prep private, or use a brief separate teaser later if needed; don't announce it as live yet.
 - List classmates, teachers, student groups and developers who draw diagrams for work.
 
 ### Sunday, Dec 20
@@ -32,7 +32,7 @@ Nothing here has been posted or sent. Every post below is a draft for you to edi
 ### Monday, Dec 21
 
 - **7 AM to 9 AM:** catch up on comments.
-- **After 2:59 PM:** Once the Product Hunt day closes, share the UML Studio thank-you. Save any launch-week recap until after go-anything launches on Tuesday, Dec 22.
+- **After 2:59 PM:** Once the Product Hunt day closes, share the UML Studio thank-you. Save any launch-week recap until after Tapas UI launches on Wednesday, Dec 23.
 
 ### After launch
 
