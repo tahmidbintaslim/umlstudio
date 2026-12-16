@@ -9,7 +9,7 @@ Nothing here has been posted or sent. Every post below is a draft for you to edi
 
 ## Before launch
 
-- **Launch order:** Cueframe on Friday, Dec 18; Sorbet UI on Saturday, Dec 19; UML Studio on Sunday, Dec 20; go-anything on Tuesday, Dec 22; Tapas UI on Wednesday, Dec 23.
+- **Launch order:** Cueframe on Friday, Dec 18; UML Studio on Sunday, Dec 20; Sorbet UI on Monday, Dec 21; go-anything on Tuesday, Dec 22; Tapas UI on Wednesday, Dec 23.
 - **CLI mention:** the Product Hunt description says npx umlstudio renders diagrams in CI, but the website doesn't mention the CLI. Adding one line on the site helps people who click through. Added in umlstudio pull request 26 (Dec 14), which waits for you to merge.
 - **X handle:** none on the Product Hunt listing.
 
@@ -17,7 +17,7 @@ Nothing here has been posted or sent. Every post below is a draft for you to edi
 
 ### Saturday, Dec 19
 
-- Sorbet UI goes live today. Keep UML Studio prep private, or use a brief separate teaser later if needed; don't announce it as live yet.
+- Prepare the UML Studio drafts and assets. The launch is Sunday; don't announce it as live yet.
 - List classmates, teachers, student groups and developers who draw diagrams for work.
 
 ### Sunday, Dec 20
@@ -32,7 +32,7 @@ Nothing here has been posted or sent. Every post below is a draft for you to edi
 ### Monday, Dec 21
 
 - **7 AM to 9 AM:** catch up on comments.
-- **After 2:59 PM:** Once the Product Hunt day closes, share the UML Studio thank-you. Save any launch-week recap until after Tapas UI launches on Wednesday, Dec 23.
+- **6 PM:** Share the UML Studio thank-you after its Product Hunt day closes, leaving the 3:05 PM slot for Sorbet UI. Save the full launch-week recap until after Tapas UI launches on Wednesday, Dec 23.
 
 ### After launch
 
@@ -74,7 +74,7 @@ Title: I built a free, open-source diagram studio for PlantUML, Mermaid, D2 and 
 
 Body: Free plans on diagram tools kept capping me at 3 documents, so I built UML Studio. It does diagrams as code with live preview, AI from text, photos or SQL, a hand-drawn whiteboard, and a hosted MCP server for ChatGPT, Claude or Cursor. MIT, no sign-up to start. Feedback welcome: github.com/tahmidbintaslim/umlstudio
 
-### Thank-you post (Monday, Dec 21 after 2:59 PM)
+### Thank-you post (Monday, Dec 21 at 6 PM)
 
 Thanks to everyone who tried UML Studio on Product Hunt, left a comment or opened an issue. I'm working through the feedback now. [One thing you learned from the feedback.]
 
