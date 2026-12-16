@@ -3,24 +3,24 @@
 > Product Hunt launch kit: plan, social posts and marketing copy. Copied on Dec 15, 2026 from the working doc (https://claude.ai/artifact/YVBEgfnTuXg3JNPKP9vKFP), which may be newer. Drafts only: nothing here has been posted.
 > This repo also has `docs/launch.md` with earlier launch copy; this kit is the Product Hunt plan for December.
 
-Dec 13, 2026 · Product Hunt launch: Wednesday, Dec 23, live 3:01 PM Bangkok (00:01 PT). The Product Hunt day ends Thursday, Dec 24 at 2:59 PM Bangkok.
+Schedule verified Dec 16, 2026 · Product Hunt launch: Sunday, Dec 20 at 3:01 PM Bangkok (8:01 AM UTC / 12:01 AM Pacific). The Product Hunt day ends Monday, Dec 21 at 2:59 PM Bangkok.
 
 Nothing here has been posted or sent. Every post below is a draft for you to edit.
 
 ## Before launch
 
-- **Holiday timing:** Dec 23 is the day before Christmas Eve, so US traffic is light. Students and developers in Asia are your strongest audience that day.
+- **Launch order:** Cueframe is Friday, Dec 18; Sorbet UI and Tapas UI share Saturday, Dec 19; UML Studio follows on Sunday, Dec 20; go-anything goes live Tuesday, Dec 22.
 - **CLI mention:** the Product Hunt description says npx umlstudio renders diagrams in CI, but the website doesn't mention the CLI. Adding one line on the site helps people who click through. Added in umlstudio pull request 26 (Dec 14), which waits for you to merge.
 - **X handle:** none on the Product Hunt listing.
 
 ## Launch-day plan (Bangkok time)
 
-### Tuesday, Dec 22
+### Saturday, Dec 19
 
-- You're busy with go-anything, so keep this to a short teaser line at the end of the go-anything LinkedIn post, or skip it.
+- Sorbet UI and Tapas UI go live today. Keep UML Studio prep private, or use a brief separate teaser later if needed; don't announce it as live yet.
 - List classmates, teachers, student groups and developers who draw diagrams for work.
 
-### Wednesday, Dec 23
+### Sunday, Dec 20
 
 - **2:45 PM:** posts ready.
 - **3:01 PM, live:** check the page, pinned comment and links. Test the MCP server link once.
@@ -29,10 +29,10 @@ Nothing here has been posted or sent. Every post below is a draft for you to edi
 - **8 PM to 9 PM:** X follow-up, US messages, optional Reddit post.
 - **11 PM to 12:30 AM:** reply to comments.
 
-### Thursday, Dec 24
+### Monday, Dec 21
 
 - **7 AM to 9 AM:** catch up on comments.
-- **Evening:** one thank-you post covering both go-anything and UML Studio, wrapping up your launch week.
+- **After 2:59 PM:** Once the Product Hunt day closes, share the UML Studio thank-you. Save any launch-week recap until after go-anything launches on Tuesday, Dec 22.
 
 ### After launch
 
@@ -40,7 +40,7 @@ Nothing here has been posted or sent. Every post below is a draft for you to edi
 
 ## Social posts
 
-### LinkedIn launch post (Wednesday, 3:05 PM)
+### LinkedIn launch post (Sunday, Dec 20 at 3:05 PM)
 
 UML Studio is live on Product Hunt today.
 
@@ -54,7 +54,7 @@ No sign-up to start, no document limits, no watermark. What should I build next?
 
 Image: the AI photo-to-diagram GIF from the Product Hunt gallery.
 
-### X thread (Wednesday, 3:05 PM)
+### X thread (Sunday, Dec 20 at 3:05 PM)
 
 1. UML Studio is live on Product Hunt: a free diagram studio with AI, a whiteboard and an MCP server. \[Product Hunt link\] (attach the GIF)
 2. Write PlantUML, Mermaid, Graphviz, D2 or BPMN with live preview and 26 templates.
@@ -74,9 +74,9 @@ Title: I built a free, open-source diagram studio for PlantUML, Mermaid, D2 and 
 
 Body: Free plans on diagram tools kept capping me at 3 documents, so I built UML Studio. It does diagrams as code with live preview, AI from text, photos or SQL, a hand-drawn whiteboard, and a hosted MCP server for ChatGPT, Claude or Cursor. MIT, no sign-up to start. Feedback welcome: github.com/tahmidbintaslim/umlstudio
 
-### Thank-you post (Thursday evening, covers the week)
+### Thank-you post (Monday, Dec 21 after 2:59 PM)
 
-That's my launch week wrapped: Sorbet UI, Tapas UI, go-anything and UML Studio, all free and open source. Thank you to everyone who tried them, commented or opened an issue. I'm turning your feedback into the next releases.
+Thanks to everyone who tried UML Studio on Product Hunt, left a comment or opened an issue. I'm working through the feedback now. [One thing you learned from the feedback.]
 
 ### Replies you may need
 
