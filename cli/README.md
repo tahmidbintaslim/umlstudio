@@ -1,6 +1,6 @@
 # umlstudio
 
-Render **PlantUML, Mermaid, D2, BPMN, Graphviz and Excalidraw** files to SVG or PNG from the terminal, and get a link to edit each diagram in [UML Studio](https://umlstudio.vercel.app), the free, open-source diagram editor with AI.
+Render **PlantUML, Mermaid, D2, BPMN, Graphviz and Excalidraw** files to SVG or PNG from the terminal, and get a link to edit each diagram in [UML Studio](https://umlstudio.tahmid.space), the free, open-source diagram editor with AI.
 
 ```bash
 npx umlstudio docs/*.puml
@@ -8,7 +8,7 @@ npx umlstudio docs/*.puml
 
 ```
 ✓ docs/login.puml → docs/login.svg
-  edit: https://umlstudio.vercel.app/app#SyfFKj2rKt3CoKnELR1Io4ZDoSa70000
+  edit: https://umlstudio.tahmid.space/app#SyfFKj2rKt3CoKnELR1Io4ZDoSa70000
 ```
 
 No install, no Java, no headless browser, and no dependencies. Needs Node 18+.
@@ -35,7 +35,7 @@ npx umlstudio --link design.puml                  # share/edit link only
 
 The language is detected from the file extension (`.puml`, `.mmd`, `.d2`, `.bpmn`, `.dot`, `.excalidraw`) or from the content. D2, BPMN and Excalidraw render to SVG only.
 
-**In AI tools:** the same renderer runs as a hosted MCP server, so ChatGPT, Claude, Cursor, VS Code and other assistants can draw diagrams for you: add `https://umlstudio.vercel.app/mcp` as a remote MCP server ([setup for each tool](https://github.com/tahmidbintaslim/umlstudio#use-it-from-ai-tools-mcp)).
+**In AI tools:** the same renderer runs as a hosted MCP server, so ChatGPT, Claude, Cursor, VS Code and other assistants can draw diagrams for you: add `https://umlstudio.tahmid.space/mcp` as a remote MCP server ([setup for each tool](https://github.com/tahmidbintaslim/umlstudio#use-it-from-ai-tools-mcp)).
 
 **In CI:** render diagrams on every push and fail the build when one has a syntax error (exit code 1, with the error message and line).
 

@@ -1,7 +1,7 @@
 // Shared logic: language detection (mirrors src/lib/lang.ts), share-link encoding, Kroki rendering.
 import { deflateRawSync, deflateSync } from "node:zlib";
 
-export const APP_URL = "https://umlstudio.vercel.app";
+export const APP_URL = "https://umlstudio.tahmid.space";
 
 const MERMAID_START =
   /^\s*(?:%%[^\n]*\n\s*)*(?:---[\s\S]*?---\s*)?(?:graph|flowchart|sequenceDiagram|classDiagram|stateDiagram(?:-v2)?|erDiagram|journey|gantt|pie|quadrantChart|requirementDiagram|gitGraph|C4Context|C4Container|C4Component|C4Dynamic|C4Deployment|mindmap|timeline|sankey-beta|xychart-beta|block-beta|packet-beta|kanban|architecture-beta|radar-beta|treemap-beta)\b/;

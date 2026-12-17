@@ -16,6 +16,6 @@ description: Draw diagrams as code and render them with UML Studio. Use when the
 4. Show the image, then give the **Edit in UML Studio** link so the user can tweak it in the browser (themes, hand-drawn look, whiteboard, PNG/SVG export).
 5. To embed the diagram in Markdown (a README, docs or an issue), use the returned image URL: `![Diagram](<image URL>)`. For files in a repository, save the source next to the docs (`.puml`, `.mmd`, `.dot`, `.d2`, `.bpmn`); `npx umlstudio <files>` renders them to SVG/PNG.
 
-Without the MCP tools (no network access to the server), write the source and give the user the editor link: https://umlstudio.vercel.app/app, or run `npx umlstudio file.puml` when a shell is available.
+Without the MCP tools (no network access to the server), write the source and give the user the editor link: https://umlstudio.tahmid.space/app, or run `npx umlstudio file.puml` when a shell is available.
 
 Keep diagrams focused: one idea per diagram, 5–15 elements, labeled arrows, and real names from the user's system.
