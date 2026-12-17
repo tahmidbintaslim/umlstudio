@@ -20,7 +20,7 @@ const FEATURES = [
   { icon: Workflow, title: "25+ diagram types", body: "Sequence, class, activity, use case, state, component, ER, flowchart, mind map, Gantt, Git graph, timeline…" },
   { icon: CloudCog, title: "Cloud architecture", body: "Official AWS, Azure, GCP and Kubernetes icons, plus C4 models for system design." },
   { icon: Wand2, title: "Fix with AI", body: "Syntax error? One click and AI repairs the code with minimal changes." },
-  { icon: Download, title: "Export anywhere", body: "SVG, PNG, ASCII art and source files for reports, slides, READMEs and Notion." },
+  { icon: Download, title: "Export anywhere", body: "SVG, PNG, ASCII art and source files for slides, READMEs and Notion. In CI, render them with npx umlstudio." },
   { icon: Link2, title: "Share by link", body: "The whole diagram lives in the URL. No account needed to view." },
   { icon: FolderOpen, title: "Cloud library", body: "Sign in to save every diagram and pick up on any device." },
   { icon: Bot, title: "Works in your AI assistant", body: "Add umlstudio.tahmid.space/mcp to ChatGPT, Claude, Cursor or VS Code and ask for a diagram right in the chat." },
