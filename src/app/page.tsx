@@ -62,25 +62,25 @@ export default function Landing() {
           <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-20 text-center sm:pt-28">
             <a href={REPO} className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-bg px-3 py-1 text-xs text-fg/70 hover:text-fg">
               <span className="rounded-full bg-accent/15 px-2 py-0.5 font-medium text-accent">New</span>
-              AI turns photos & text into diagrams
+              Hosted MCP server for ChatGPT and Claude
             </a>
             <h1 className="mx-auto max-w-4xl text-balance text-4xl font-semibold tracking-tight sm:text-6xl">
-              Technical diagrams at the{" "}
-              <span className="text-accent">speed of thought</span>
+              Diagrams for ChatGPT and Claude,{" "}
+              <span className="text-accent">editable afterwards</span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg text-fg/70">
-              Write PlantUML, Mermaid, D2 or Graphviz, describe what you need in plain English, or snap a photo of a whiteboard.
-              UML Studio turns it into a clean, editable diagram. Free for students and developers.
+              Add the hosted MCP server to ChatGPT, Claude or Claude Code and ask for a diagram in the chat.
+              You get the image and an Edit in UML Studio link that opens it in the editor. Free and open source, no sign-in needed.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link href="/app" className="flex h-11 items-center gap-2 rounded-lg bg-accent px-6 font-medium text-white shadow-lg shadow-accent/25 hover:bg-accent/90">
-                Start drawing, it&apos;s free <ArrowRight size={16} />
+                Open the editor, it&apos;s free <ArrowRight size={16} />
               </Link>
-              <Link href="/app?ai=1" className="flex h-11 items-center gap-2 rounded-lg border border-line bg-bg px-6 font-medium hover:bg-muted">
-                <Sparkles size={16} className="text-accent" /> Try the AI
-              </Link>
+              <a href={`${REPO}#use-it-from-ai-tools-mcp`} className="flex h-11 items-center gap-2 rounded-lg border border-line bg-bg px-6 font-medium hover:bg-muted">
+                <Bot size={16} className="text-accent" /> Connect ChatGPT or Claude
+              </a>
             </div>
-            <p className="mt-3 text-sm text-fg/50">No sign-up needed to start. No 3-document limit, no shape caps, no watermark.</p>
+            <p className="mt-3 text-sm text-fg/50">No sign-up needed to start. You can also write PlantUML, Mermaid, D2 or Graphviz yourself, or use the built-in AI.</p>
             <Link href="/app?ai=code" className="mt-2 inline-block text-sm text-accent hover:underline">Have code or a SQL schema? Turn it into a class or ER diagram →</Link>
 
             <div className="mx-auto mt-14 max-w-5xl overflow-hidden rounded-2xl border border-line shadow-2xl shadow-black/10">

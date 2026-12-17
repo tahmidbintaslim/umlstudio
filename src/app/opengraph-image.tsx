@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "UML Studio: AI diagrams from text, code or a photo";
+export const alt = "UML Studio: diagrams for ChatGPT and Claude through a hosted MCP server, editable afterwards";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -19,10 +19,10 @@ export default function OgImage() {
           <span style={{ fontSize: 44, fontWeight: 700 }}>UML Studio</span>
         </div>
         <div style={{ marginTop: 48, fontSize: 68, fontWeight: 700, lineHeight: 1.1, display: "flex", flexWrap: "wrap" }}>
-          Technical diagrams at the&nbsp;<span style={{ color: "#818cf8" }}>speed of thought</span>
+          Diagrams for ChatGPT and Claude,&nbsp;<span style={{ color: "#818cf8" }}>editable afterwards</span>
         </div>
         <div style={{ marginTop: 32, fontSize: 30, color: "#a1a1aa" }}>
-          PlantUML · Mermaid · AI from text or a photo · Free & open source
+          Hosted MCP server · PlantUML · Mermaid · D2 · Graphviz · Free & open source
         </div>
       </div>
     ),
