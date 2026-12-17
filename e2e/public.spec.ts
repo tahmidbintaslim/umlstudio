@@ -98,7 +98,7 @@ test("MCP server renders a diagram for AI tools", async ({ request }) => {
     }).then(async (r) => JSON.parse((await r.text()).match(/^data: (.*)$/m)![1]));
   expect((await call(1, "tools/list")).result.tools.map((t: { name: string }) => t.name)).toEqual(["render_diagram", "get_diagram_examples"]);
   const ok = await call(2, "tools/call", { name: "render_diagram", arguments: { source: "@startuml\nA -> B : hi\n@enduml" } });
-  expect(ok.result.content[0].text).toContain("https://umlstudio.vercel.app/app#");
+  expect(ok.result.content[0].text).toContain("https://umlstudio.tahmid.space/app#");
   expect(ok.result.content[1]).toMatchObject({ type: "image", mimeType: "image/png" });
   const bad = await call(3, "tools/call", { name: "render_diagram", arguments: { source: "sequenceDiagram\n A->>" } });
   expect(bad.result.isError).toBe(true);

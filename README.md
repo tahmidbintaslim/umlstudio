@@ -5,7 +5,7 @@
 **The free, open-source diagram studio for students and developers.**
 PlantUML, Mermaid, Graphviz, D2 and BPMN with live preview, a hand-drawn whiteboard, and AI that turns a sentence, a photo or a SQL schema into an editable diagram.
 
-**[▶ Try it live](https://umlstudio.vercel.app)** · [Diagram types](https://umlstudio.vercel.app/diagrams) · [Whiteboard](https://umlstudio.vercel.app/board) · [Gallery](https://umlstudio.vercel.app/gallery)
+**[▶ Try it live](https://umlstudio.tahmid.space)** · [Diagram types](https://umlstudio.tahmid.space/diagrams) · [Whiteboard](https://umlstudio.tahmid.space/board) · [Gallery](https://umlstudio.tahmid.space/gallery)
 
 [![CI](https://github.com/tahmidbintaslim/umlstudio/actions/workflows/ci.yml/badge.svg)](https://github.com/tahmidbintaslim/umlstudio/actions/workflows/ci.yml)
 [![E2E](https://github.com/tahmidbintaslim/umlstudio/actions/workflows/e2e.yml/badge.svg)](https://github.com/tahmidbintaslim/umlstudio/actions/workflows/e2e.yml)
@@ -47,16 +47,16 @@ UML Studio puts diagrams-as-code, a whiteboard and AI in one place: **free, no d
 - **Command line:** `npx umlstudio docs/*.puml` renders files to SVG/PNG in CI ([`cli/`](cli/README.md)).
 
 ### Use it from AI tools (MCP)
-UML Studio runs a free, public **MCP server** at `https://umlstudio.vercel.app/mcp` (no sign-in, no API key). AI assistants write the diagram code, render it, fix any syntax errors, and give you the image plus an **Edit in UML Studio** link.
+UML Studio runs a free, public **MCP server** at `https://umlstudio.tahmid.space/mcp` (no sign-in, no API key). AI assistants write the diagram code, render it, fix any syntax errors, and give you the image plus an **Edit in UML Studio** link.
 
 | Tool | How to add it |
 |---|---|
-| **Claude** (claude.ai, Desktop) | Settings → Connectors → Add custom connector → URL `https://umlstudio.vercel.app/mcp` |
-| **Claude Code** | `/plugin marketplace add tahmidbintaslim/umlstudio` then `/plugin install umlstudio@umlstudio` (MCP server + diagram skill), or `claude mcp add --transport http umlstudio https://umlstudio.vercel.app/mcp` |
-| **ChatGPT** | Settings → Apps & Connectors → Advanced → Developer mode, then Create → URL `https://umlstudio.vercel.app/mcp`, authentication: none |
-| **Cursor** | Settings → MCP → Add: `{ "mcpServers": { "umlstudio": { "url": "https://umlstudio.vercel.app/mcp" } } }` |
-| **VS Code (Copilot)** | `code --add-mcp '{"name":"umlstudio","type":"http","url":"https://umlstudio.vercel.app/mcp"}'` |
-| **Codex CLI** | `codex mcp add umlstudio --url https://umlstudio.vercel.app/mcp` |
+| **Claude** (claude.ai, Desktop) | Settings → Connectors → Add custom connector → URL `https://umlstudio.tahmid.space/mcp` |
+| **Claude Code** | `/plugin marketplace add tahmidbintaslim/umlstudio` then `/plugin install umlstudio@umlstudio` (MCP server + diagram skill), or `claude mcp add --transport http umlstudio https://umlstudio.tahmid.space/mcp` |
+| **ChatGPT** | Settings → Apps & Connectors → Advanced → Developer mode, then Create → URL `https://umlstudio.tahmid.space/mcp`, authentication: none |
+| **Cursor** | Settings → MCP → Add: `{ "mcpServers": { "umlstudio": { "url": "https://umlstudio.tahmid.space/mcp" } } }` |
+| **VS Code (Copilot)** | `code --add-mcp '{"name":"umlstudio","type":"http","url":"https://umlstudio.tahmid.space/mcp"}'` |
+| **Codex CLI** | `codex mcp add umlstudio --url https://umlstudio.tahmid.space/mcp` |
 | **Gemini CLI, Windsurf, others** | Add a remote (streamable HTTP) MCP server with the URL above |
 
 Tools: `render_diagram` (PlantUML, Mermaid, Graphviz, D2, BPMN → image, image URL and edit link; errors come back with the line to fix) and `get_diagram_examples` (working templates and syntax snippets per language). Try: *"Draw the architecture of this repo as a C4 diagram with UML Studio."*
@@ -142,7 +142,7 @@ Source: `docs/architecture.excalidraw` (open it at [excalidraw.com](https://exca
 npm test                      # unit tests: language detection, styling, SEO pages, CLI
 npm run build && npm start    # then, in another terminal:
 npx playwright test           # E2E + visual tests against http://localhost:3000
-BASE_URL=https://umlstudio.vercel.app npx playwright test   # or against a deploy
+BASE_URL=https://umlstudio.tahmid.space npx playwright test   # or against a deploy
 ```
 
 - `e2e/public.spec.ts`: pages, every template, whiteboard, access control, security headers

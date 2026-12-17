@@ -1,4 +1,4 @@
-// Hosted MCP server (https://umlstudio.vercel.app/mcp): lets ChatGPT, Claude, Cursor and other
+// Hosted MCP server (https://umlstudio.tahmid.space/mcp): lets ChatGPT, Claude, Cursor and other
 // AI tools render diagrams-as-code and hand back an image plus an "edit in UML Studio" link.
 // Public and stateless; rendering goes to the same PlantUML/Kroki servers the CLI uses.
 import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
@@ -17,7 +17,7 @@ const opts = {
 
 function server() {
   const s = new McpServer(
-    { name: "umlstudio", title: "UML Studio", version: "1.0.0", websiteUrl: "https://umlstudio.vercel.app" },
+    { name: "umlstudio", title: "UML Studio", version: "1.0.0", websiteUrl: "https://umlstudio.tahmid.space" },
     { instructions: "Render PlantUML, Mermaid, Graphviz, D2 and BPMN diagrams. Write the diagram source yourself (call get_diagram_examples first if unsure of the syntax), then call render_diagram. Show the user the returned image and the edit link. If rendering fails, fix the source using the error and line number, and render again." },
   );
 

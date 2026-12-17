@@ -6,7 +6,7 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
-      url: { description: "Site URL", default: "https://umlstudio.vercel.app" }
+      url: { description: "Site URL", default: "https://umlstudio.tahmid.space" }
 jobs:
   e2e:
     runs-on: ubuntu-latest
@@ -21,14 +21,14 @@ jobs:
       - if: github.event_name == 'push'
         run: |
           for i in $(seq 1 90); do
-            node -e "fetch('https://umlstudio.vercel.app/',{method:'HEAD'}).then(r=>process.exit(r.headers.get('x-commit')===process.env.GITHUB_SHA?0:1),()=>process.exit(1))" && exit 0
+            node -e "fetch('https://umlstudio.tahmid.space/',{method:'HEAD'}).then(r=>process.exit(r.headers.get('x-commit')===process.env.GITHUB_SHA?0:1),()=>process.exit(1))" && exit 0
             sleep 10
           done
           echo "Deploy of $GITHUB_SHA did not go live in time"; exit 1
       - run: npx playwright test
         env:
           CI: "true"
-          BASE_URL: ${{ github.event.inputs.url || 'https://umlstudio.vercel.app' }}
+          BASE_URL: ${{ github.event.inputs.url || 'https://umlstudio.tahmid.space' }}
       - if: failure()
         uses: actions/upload-artifact@v7
         with: { name: playwright-results, path: test-results, retention-days: 7 }

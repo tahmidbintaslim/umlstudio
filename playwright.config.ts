@@ -1,7 +1,7 @@
 import { defineConfig } from "@playwright/test";
 
 // E2E + visual tests. Run against a local build (npm run build && npm start) or a deploy:
-//   BASE_URL=https://umlstudio.vercel.app npx playwright test
+//   BASE_URL=https://umlstudio.tahmid.space npx playwright test
 export default defineConfig({
   testDir: "e2e",
   timeout: 90_000,

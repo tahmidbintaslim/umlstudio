@@ -14,7 +14,7 @@ const description =
   "Free, open-source diagram studio for students and developers. Write PlantUML, Mermaid, D2 or Graphviz, sketch on a whiteboard, or let AI draw from a sentence, a photo or a SQL schema. UML, ER, architecture, flowcharts and more.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://umlstudio.vercel.app"),
+  metadataBase: new URL("https://umlstudio.tahmid.space"),
   title: { default: "UML Studio · AI diagrams from text, code or a photo", template: "%s" },
   description,
   keywords: ["PlantUML", "Mermaid", "UML", "ER diagram", "architecture diagram", "AI diagram generator", "text to diagram", "image to diagram", "sequence diagram", "open source"],
