@@ -1,7 +1,7 @@
 # Launch kit
 
 Ready-to-post copy for launching UML Studio. Post from your own accounts; adjust the voice to sound like you.
-Links: app <https://umlstudio.vercel.app> · repo <https://github.com/tahmidbintaslim/umlstudio> · demo GIF `docs/demo.gif`.
+Links: app <https://umlstudio.tahmid.space> · repo <https://github.com/tahmidbintaslim/umlstudio> · demo GIF `docs/demo.gif`.
 
 **Suggested order:** Show HN (Tue–Thu, ~8–10am US Eastern) → Reddit the same day → dev.to article the next day → Product Hunt the following week (12:01am Pacific). Reply to every comment in the first few hours; that matters more than the post itself.
 
@@ -87,7 +87,7 @@ Tags: `opensource`, `webdev`, `nextjs`, `ai`
 2. Write code with live preview. 26 templates (PlantUML, Mermaid, Graphviz, D2, BPMN) including AWS, Azure, GCP, K8s and C4 with official icons.
 3. Snap a photo of a whiteboard → AI redraws it as an editable diagram. Paste a SQL schema → ER diagram.
 4. Turn any Mermaid diagram into hand-drawn shapes, and sketches back into code.
-5. MIT licensed, built with Next.js + Clerk + Postgres. Try it: umlstudio.vercel.app · ⭐ github.com/tahmidbintaslim/umlstudio
+5. MIT licensed, built with Next.js + Clerk + Postgres. Try it: umlstudio.tahmid.space · ⭐ github.com/tahmidbintaslim/umlstudio
 
 ---
 
@@ -99,4 +99,4 @@ Tags: `opensource`, `webdev`, `nextjs`, `ai`
 >
 > Built with Next.js, Clerk, Postgres and the AI SDK. I'd love feedback from anyone who draws system designs or UML for a living.
 >
-> 🔗 umlstudio.vercel.app
+> 🔗 umlstudio.tahmid.space

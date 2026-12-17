@@ -12,7 +12,7 @@ const { decode } = createRequire(import.meta.url)("plantuml-encoder");
 for (const s of ["@startuml\nA -> B : héllo ✓\n@enduml", "flowchart TD\n A-->B", "x", "ab", "abc"])
   assert.equal(decode(encode(s)), s);
 for (const ex of EXAMPLES) assert.equal(decode(encode(ex.source)), ex.source, ex.name);
-assert.ok(editLink("a").startsWith("https://umlstudio.vercel.app/app#"));
+assert.ok(editLink("a").startsWith("https://umlstudio.tahmid.space/app#"));
 
 // Detection agrees with the web app for every template.
 for (const ex of EXAMPLES) assert.equal(detect(ex.source), detectLang(ex.source), ex.name);

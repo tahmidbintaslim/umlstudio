@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { DIAGRAM_PAGES } from "@/lib/diagram-pages";
 
-const BASE = "https://umlstudio.vercel.app";
+const BASE = "https://umlstudio.tahmid.space";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
