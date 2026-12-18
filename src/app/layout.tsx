@@ -4,7 +4,6 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "sonner";
 import { Track } from "@/components/track";
-import { Clarity } from "@/components/clarity";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -33,7 +32,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </ThemeProvider>
         </ClerkProvider>
         <Track />
-        <Clarity />
       </body>
     </html>
   );

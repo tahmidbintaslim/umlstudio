@@ -104,8 +104,6 @@ docker run -d -p 8000:8000 yuzutech/kroki                   # NEXT_PUBLIC_KROKI_
 
 Analytics are free and first-party: page views go to your own Postgres with a daily-rotating, cookieless visitor hash. No third-party script, no cookies, no IPs stored.
 
-Optional: set `NEXT_PUBLIC_CLARITY_PROJECT_ID` to also load [Microsoft Clarity](https://clarity.microsoft.com) (heatmaps, session replay) in production. It is a third-party script that sets cookies; leave it empty to keep analytics first-party only.
-
 `/admin` shows visitors, page views, top pages, referrers, countries, sign-ups, saved diagrams, AI usage and the gallery review queue. To get access:
 1. In Clerk → **Sessions → Customize session token**, add `{"metadata": "{{user.public_metadata}}"}`.
 2. In Clerk → **Users**, open your user and set public metadata to `{"role": "admin"}`.
@@ -116,7 +114,7 @@ Optional: set `NEXT_PUBLIC_CLARITY_PROJECT_ID` to also load [Microsoft Clarity](
 - Rendering sends diagram source to the PlantUML/Kroki servers (public ones by default; self-host them for private work). Mermaid renders in your browser.
 - The MCP server and CLI render Mermaid with [mermaid.ink](https://mermaid.ink) unless you point them at your own Kroki server. The MCP server stores nothing.
 - AI requests go to Google Gemini's free tier, which may use them to improve Google's products. Don't put secrets in prompts.
-- When their env vars are set, errors go to Sentry (no default PII) and Microsoft Clarity records sessions in production. Forks send nothing to either by default.
+- When `NEXT_PUBLIC_SENTRY_DSN` is set, errors go to Sentry: errors only, without cookies, headers, request bodies, AI prompts or diagram source. Forks send nothing by default.
 
 ## Project structure
 
@@ -129,12 +127,6 @@ integrations/       Claude Code plugin: MCP server config and the diagram skill
 e2e/                Playwright end-to-end and visual tests
 schema.sql          Postgres tables
 ```
-
-## Architecture
-
-![UML Studio architecture](docs/architecture.svg)
-
-Source: `docs/architecture.excalidraw` (open it at [excalidraw.com](https://excalidraw.com)).
 
 ## Testing
 
