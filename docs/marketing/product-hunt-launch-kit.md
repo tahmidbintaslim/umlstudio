@@ -3,13 +3,13 @@
 > Product Hunt launch kit: plan, social posts and marketing copy. Copied on Dec 15, 2026 from the working doc (https://claude.ai/artifact/YVBEgfnTuXg3JNPKP9vKFP), which may be newer. Drafts only: nothing here has been posted.
 > This repo also has `docs/launch.md` with earlier launch copy; this kit is the Product Hunt plan for December.
 
-Schedule verified Dec 16, 2026 · Product Hunt launch: Sunday, Dec 20 at 3:01 PM Bangkok (8:01 AM UTC / 12:01 AM Pacific). The Product Hunt day ends Monday, Dec 21 at 2:59 PM Bangkok.
+Schedule verified Dec 18, 2026 · Product Hunt launch: Sunday, Dec 20 at 3:01 PM Bangkok (8:01 AM UTC / 12:01 AM Pacific). The Product Hunt day ends Monday, Dec 21 at 2:59 PM Bangkok.
 
 Nothing here has been posted or sent. Every post below is a draft for you to edit.
 
 ## Before launch
 
-- **Launch order:** Cueframe on Friday, Dec 18; UML Studio on Sunday, Dec 20; Sorbet UI on Monday, Dec 21; go-anything on Tuesday, Dec 22; Tapas UI on Wednesday, Dec 23.
+- **Launch order:** Cueframe on Saturday, Dec 19; UML Studio on Sunday, Dec 20; Sorbet UI on Monday, Dec 21; go-anything on Tuesday, Dec 22; Tapas UI on Wednesday, Dec 23.
 - **CLI mention:** the Product Hunt description says npx umlstudio renders diagrams in CI, but the website doesn't mention the CLI. Adding one line on the site helps people who click through. Added in umlstudio pull request 26 (Dec 14), which waits for you to merge.
 - **X handle:** none on the Product Hunt listing.
 
