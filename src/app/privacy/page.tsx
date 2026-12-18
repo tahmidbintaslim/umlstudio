@@ -35,7 +35,7 @@ const SECTIONS: { title: string; body: string[] }[] = [
     title: "Analytics and error reports",
     body: [
       "Page views are counted on our own server without cookies. We store the page, referring site, country, device type (mobile or desktop) and a visitor code. The code is a one-way hash of your IP address, browser and the date, so it changes every day and visits on different days cannot be linked. Your IP address is never stored.",
-      "When something breaks, Sentry receives the error, and the page address without anything after ? or #. It does not receive cookies, request headers or bodies, AI prompts, diagram source or account details.",
+      "When something breaks, Sentry receives the error and the page address without anything after ? or #. It does not receive cookies, request headers or bodies, AI prompts, diagram source or account details.",
     ],
   },
   {
