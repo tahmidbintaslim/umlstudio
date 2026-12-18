@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: "What UML Studio stores, which services it uses, and how to remove your data.",
 };
 
-// Plain-language disclosure; keep it in step with the code (lib/sentry.ts, api/track, api/ai, lib/plantuml.ts, lib/kroki.ts).
+// Plain-language disclosure; keep it in step with the code (lib/sentry.ts, components/clarity.tsx, api/track, api/ai, lib/plantuml.ts, lib/kroki.ts).
 const DELETE_EMAIL = "tahmidbintaslimrafi@gmail.com";
 
 const SECTIONS: { title: string; body: string[] }[] = [
@@ -35,6 +35,7 @@ const SECTIONS: { title: string; body: string[] }[] = [
     title: "Analytics and error reports",
     body: [
       "Page views are counted on our own server without cookies. We store the page, referring site, country, device type (mobile or desktop) and a visitor code. The code is a one-way hash of your IP address, browser and the date, so it changes every day and visits on different days cannot be linked. Your IP address is never stored.",
+      "Microsoft Clarity records how pages are used (clicks, scrolling, page replays) so we can improve the design. All page text, including your diagrams and anything you type, is masked before it leaves your browser. Clarity sets two cookies (_clck, _clsk) to group your visits; in the EEA, UK and Switzerland it runs without cookies. See Microsoft's privacy statement at privacy.microsoft.com.",
       "When something breaks, Sentry receives the error and the page address without anything after ? or #. It does not receive cookies, request headers or bodies, AI prompts, diagram source or account details.",
     ],
   },
