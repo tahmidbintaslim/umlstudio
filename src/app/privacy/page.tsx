@@ -6,13 +6,16 @@ export const metadata: Metadata = {
   description: "What UML Studio stores, which services it uses, and how to remove your data.",
 };
 
-// Plain-language disclosure; keep it in step with the code (track route, AI route, Sentry, Clarity).
+// Plain-language disclosure; keep it in step with the code (lib/sentry.ts, api/track, api/ai, lib/plantuml.ts, lib/kroki.ts).
+const DELETE_EMAIL = "tahmidbintaslimrafi@gmail.com";
+
 const SECTIONS: { title: string; body: string[] }[] = [
   {
-    title: "Without an account",
+    title: "Drafts and rendering",
     body: [
-      "Drafts live in your browser's local storage. They never reach our server unless you sign in and save.",
-      "Shared links carry the diagram source inside the URL itself.",
+      "Drafts you have not saved live in your browser's local storage, not on our server.",
+      "To draw a diagram, its source is sent to a rendering server: PlantUML diagrams to plantuml.com, D2 and BPMN to kroki.io. Mermaid diagrams render in your browser and are not sent anywhere.",
+      "Share links carry the diagram source in the part of the URL after #, which browsers do not send to our server.",
     ],
   },
   {
@@ -25,22 +28,21 @@ const SECTIONS: { title: string; body: string[] }[] = [
   {
     title: "AI features",
     body: [
-      "When you use an AI action, the text, image or SQL you give it is sent to the AI provider (Google Gemini, or an OpenAI model through Vercel AI Gateway) to produce the diagram. We record only that an AI action ran, not its content.",
+      "When you use an AI action, the text, image or SQL you give it is sent to the AI provider (Google Gemini, or an OpenAI model through Vercel AI Gateway) to produce the diagram. Gemini's free tier may use it to improve Google's products, so leave secrets out. We record only that an AI action ran, not its content.",
     ],
   },
   {
     title: "Analytics and error reports",
     body: [
-      "Page views are counted on our own server without cookies. We store the page, referring site, country, device type and a hash that changes daily, never your IP address.",
-      "Microsoft Clarity records how pages are used (clicks, scrolling, session replays) to help us fix the design. It masks text you type. See Microsoft's privacy statement at privacy.microsoft.com.",
-      "Sentry receives error reports so we can fix crashes. Cookies, request bodies, AI prompts and diagram source are excluded.",
+      "Page views are counted on our own server without cookies. We store the page, referring site, country, device type (mobile or desktop) and a visitor code. The code is a one-way hash of your IP address, browser and the date, so it changes every day and visits on different days cannot be linked. Your IP address is never stored.",
+      "When something breaks, Sentry receives the error, and the page address without anything after ? or #. It does not receive cookies, request headers or bodies, AI prompts, diagram source or account details.",
     ],
   },
   {
     title: "Your choices",
     body: [
-      "Use the editor without an account and nothing is stored on our side except anonymous counts.",
-      "To delete your account and saved diagrams, open an issue on GitHub or email the maintainer listed there.",
+      "Use the editor without an account and nothing about you is stored on our side beyond the anonymous counts above.",
+      `To delete your account and saved diagrams, email ${DELETE_EMAIL} from the address you signed in with.`,
     ],
   },
 ];
