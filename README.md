@@ -114,6 +114,7 @@ Analytics are free and first-party: page views go to your own Postgres with a da
 - Rendering sends diagram source to the PlantUML/Kroki servers (public ones by default; self-host them for private work). Mermaid renders in your browser.
 - The MCP server and CLI render Mermaid with [mermaid.ink](https://mermaid.ink) unless you point them at your own Kroki server. The MCP server stores nothing.
 - AI requests go to Google Gemini's free tier, which may use them to improve Google's products. Don't put secrets in prompts.
+- When `NEXT_PUBLIC_SENTRY_DSN` is set, errors go to Sentry: errors only, without cookies, headers, request bodies, AI prompts or diagram source. Forks send nothing by default.
 
 ## Project structure
 
