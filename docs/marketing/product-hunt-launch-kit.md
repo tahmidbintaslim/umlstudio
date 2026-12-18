@@ -9,7 +9,7 @@ Nothing here has been posted or sent. Every post below is a draft for you to edi
 
 ## Before launch
 
-- **Launch order:** Cueframe on Saturday, Dec 19; UML Studio on Sunday, Dec 20; Sorbet UI on Monday, Dec 21; go-anything on Tuesday, Dec 22; Tapas UI on Wednesday, Dec 23.
+- **Launch order:** Cueframe on Friday, Dec 18 (GPT-6.3 Astra Challenge); UML Studio on Sunday, Dec 20; Sorbet UI on Monday, Dec 21; go-anything on Tuesday, Dec 22; Tapas UI on Wednesday, Dec 23.
 - **CLI mention:** the Product Hunt description says npx umlstudio renders diagrams in CI, but the website doesn't mention the CLI. Adding one line on the site helps people who click through. Added in umlstudio pull request 26 (Dec 14), which waits for you to merge.
 - **X handle:** none on the Product Hunt listing.
 
