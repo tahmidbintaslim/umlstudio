@@ -1,0 +1,67 @@
+import type { Metadata } from "next";
+import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+
+export const metadata: Metadata = {
+  title: "Privacy · UML Studio",
+  description: "What UML Studio stores, which services it uses, and how to remove your data.",
+};
+
+// Plain-language disclosure; keep it in step with the code (lib/sentry.ts, api/track, api/ai, lib/plantuml.ts, lib/kroki.ts).
+const DELETE_EMAIL = "tahmidbintaslimrafi@gmail.com";
+
+const SECTIONS: { title: string; body: string[] }[] = [
+  {
+    title: "Drafts and rendering",
+    body: [
+      "Drafts you have not saved live in your browser's local storage, not on our server.",
+      "To draw a diagram, its source is sent to a rendering server: PlantUML diagrams to plantuml.com, D2 and BPMN to kroki.io. Mermaid diagrams render in your browser and are not sent anywhere.",
+      "Share links carry the diagram source in the part of the URL after #, which browsers do not send to our server.",
+    ],
+  },
+  {
+    title: "With an account",
+    body: [
+      "Sign-in is handled by Clerk, which stores your email address and name.",
+      "Diagrams you save (title and source) are stored in our database under your account.",
+    ],
+  },
+  {
+    title: "AI features",
+    body: [
+      "When you use an AI action, the text, image or SQL you give it is sent to the AI provider (Google Gemini, or an OpenAI model through Vercel AI Gateway) to produce the diagram. Gemini's free tier may use it to improve Google's products, so leave secrets out. We record only that an AI action ran, not its content.",
+    ],
+  },
+  {
+    title: "Analytics and error reports",
+    body: [
+      "Page views are counted on our own server without cookies. We store the page, referring site, country, device type (mobile or desktop) and a visitor code. The code is a one-way hash of your IP address, browser and the date, so it changes every day and visits on different days cannot be linked. Your IP address is never stored.",
+      "When something breaks, Sentry receives the error and the page address without anything after ? or #. It does not receive cookies, request headers or bodies, AI prompts, diagram source or account details.",
+    ],
+  },
+  {
+    title: "Your choices",
+    body: [
+      "Use the editor without an account and nothing about you is stored on our side beyond the anonymous counts above.",
+      `To delete your account and saved diagrams, email ${DELETE_EMAIL} from the address you signed in with.`,
+    ],
+  },
+];
+
+export default function Privacy() {
+  return (
+    <div className="flex min-h-dvh flex-col bg-bg text-fg">
+      <SiteHeader />
+      <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-16">
+        <h1 className="text-3xl font-semibold tracking-tight">Privacy</h1>
+        <p className="mt-3 text-fg/70">UML Studio is free and open source. This page says what it collects and why.</p>
+        {SECTIONS.map((s) => (
+          <section key={s.title} className="mt-10">
+            <h2 className="text-lg font-semibold">{s.title}</h2>
+            {s.body.map((p) => <p key={p} className="mt-2 text-fg/80">{p}</p>)}
+          </section>
+        ))}
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}

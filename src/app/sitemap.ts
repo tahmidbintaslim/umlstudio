@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/board`, priority: 0.8 },
     { url: `${BASE}/diagrams`, priority: 0.8 },
     { url: `${BASE}/gallery`, priority: 0.6 },
+    { url: `${BASE}/privacy`, priority: 0.3 },
     ...DIAGRAM_PAGES.map((d) => ({ url: `${BASE}/diagrams/${d.slug}`, priority: 0.7 })),
   ];
 }
