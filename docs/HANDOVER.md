@@ -15,7 +15,7 @@ UML Studio is a free, open-source diagram studio. It does PlantUML, Mermaid, Gra
 | Claude plugin | `.claude-plugin/marketplace.json` → `integrations/claude-plugin` |
 | Docs for AI agents | https://umlstudio.tahmid.space/llms.txt |
 | Launch kit | [`docs/launch.md`](launch.md) |
-| Design system | [`docs/DESIGN-SYSTEM.md`](DESIGN-SYSTEM.md) and the Figma file "UML Studio Design System" |
+| Design system | [`docs/DESIGN-SYSTEM.md`](DESIGN-SYSTEM.md) and the [Figma file](https://www.figma.com/design/gWU1ByGk3eOTcEAAP8tzHv) |
 | Product Hunt draft | https://www.producthunt.com/posts/uml-studio/edit (not scheduled) |
 
 ## Services (all free tier)

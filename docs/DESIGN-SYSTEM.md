@@ -1,6 +1,6 @@
 # UML Studio design system
 
-The code is the source of truth. The tokens live in `src/app/globals.css` and are exposed to Tailwind 4 through `@theme inline`. The Figma file "UML Studio Design System" mirrors this page.
+The code is the source of truth. The tokens live in `src/app/globals.css` and are exposed to Tailwind 4 through `@theme inline`. The [Figma file "UML Studio Design System"](https://www.figma.com/design/gWU1ByGk3eOTcEAAP8tzHv) mirrors this page: color variables in Light and Dark modes, text styles, components and screen captures.
 
 ## Color tokens
 
@@ -18,6 +18,7 @@ Dark mode is the `.dark` class on `<html>` (`@custom-variant dark`). Error: `rgb
 ## Typography
 
 - **Sans:** Geist (`next/font/google`, `--font-geist-sans`)
+- **Wordmark:** Caveat Bold, used only for the logo
 - **Mono:** Geist Mono (`--font-geist-mono`), used for the code editor, snippets and template source
 
 | Role | Classes |
@@ -55,7 +56,7 @@ Icons come from [Lucide](https://lucide.dev) at 13–16px.
 
 ## Logo
 
-Brand mark A (`src/components/logo-mark.tsx`) shows two hand-drawn classes (yellow `#FFEC99`, violet `#D0BFFF`) linked to a use case (blue `#A5D8FF`). It sits on a cream tile `#FFF8E7` with ink `#1E1E1E` strokes, at 96×96 with 22px corners. The favicon uses the ink-tile variant. The wordmark "UML Studio" is set in Geist semibold with tight tracking.
+Brand mark A (`src/components/logo-mark.tsx`) shows two hand-drawn classes (yellow `#FFEC99`, violet `#D0BFFF`) linked to a use case (blue `#A5D8FF`). It sits on a cream tile `#FFF8E7` with ink `#1E1E1E` strokes, at 96×96 with 22px corners. The favicon uses the ink-tile variant. The site header wordmark "UML Studio" is set in Caveat Bold at 24px (`src/components/logo.tsx`), the closest free match to Excalidraw's hand-drawn Virgil. The editor top bar uses Geist SemiBold at 16px instead.
 
 ## Responsive rules
 
