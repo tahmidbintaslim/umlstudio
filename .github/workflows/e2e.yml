@@ -1,6 +1,7 @@
 name: E2E
 # Full browser suite (public, editor, signed-in, visual) against production after each push to main.
-# Signed-in tests use the Clerk dev test user (code 424242), so no secrets are needed.
+# The signed-in test needs the repository secret CLERK_SECRET_KEY (production instance) and a
+# Clerk user with the E2E_EMAIL address; see e2e/account.spec.ts.
 on:
   push:
     branches: [main]
@@ -29,6 +30,11 @@ jobs:
         env:
           CI: "true"
           BASE_URL: ${{ github.event.inputs.url || 'https://umlstudio.tahmid.space' }}
+          # The publishable key is public (it is in every page of the site).
+          # shortcut: fixed to the production instance, make it an input if a preview on the dev instance is tested.
+          CLERK_PUBLISHABLE_KEY: pk_live_Y2xlcmsudW1sc3R1ZGlvLnRhaG1pZC5zcGFjZSQ
+          CLERK_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY }}
+          E2E_EMAIL: ${{ vars.E2E_EMAIL }}
       - if: failure()
         uses: actions/upload-artifact@v7
         with: { name: playwright-results, path: test-results, retention-days: 7 }

@@ -1,22 +1,24 @@
-// Signed-in flows with the dev test user. Clerk development instances accept the fixed code
-// 424242 for "+clerk_test" emails, so this needs no secrets. Uses one AI request per run.
+// Signed-in flows. Production runs on a Clerk production instance, which has no fixed test code,
+// so the test signs in with a server-made token. Needs CLERK_SECRET_KEY, CLERK_PUBLISHABLE_KEY and
+// a user with E2E_EMAIL (no MFA) in that Clerk instance. Uses one AI request per run.
+import { clerk, clerkSetup } from "@clerk/testing/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { expectRendered, freshEditor, pickTemplate } from "./helpers";
 
 const EMAIL = process.env.E2E_EMAIL || "umlstudio-e2e+clerk_test@example.com";
 test.describe.configure({ mode: "serial" });
 
+test.beforeAll(async () => {
+  // Fail with the reason instead of a sign-in timeout: a missing key must not look like a pass.
+  if (!process.env.CLERK_SECRET_KEY) throw new Error("CLERK_SECRET_KEY is not set: the signed-in test cannot run");
+  await clerkSetup();
+});
+
 async function signIn(page: Page) {
-  await page.goto("/sign-in");
-  await page.getByLabel(/Email address/i).fill(EMAIL);
-  await page.getByRole("button", { name: "Continue", exact: true }).click();
-  const code = page.getByRole("textbox", { name: "Enter verification code" });
-  await code.pressSequentially("424242", { delay: 50 });
-  // Clerk usually submits a complete code itself; press Continue if it is still waiting.
-  await page.waitForURL("**/app**", { timeout: 8_000 }).catch(async () => {
-    await page.getByRole("button", { name: "Continue", exact: true }).click();
-    await page.waitForURL("**/app**", { timeout: 30_000 });
-  });
+  await page.goto("/");
+  await clerk.signIn({ page, emailAddress: EMAIL });
+  await page.goto("/app");
+  await page.waitForURL("**/app**", { timeout: 30_000 });
 }
 
 test("save, publish, review with AI, delete", async ({ page }) => {
