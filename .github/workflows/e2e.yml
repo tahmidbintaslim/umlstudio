@@ -46,8 +46,6 @@ jobs:
     env:
       # Development-instance publishable key: public, and never used by the live site.
       NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_bW92ZWQtbWFuLTIzNzAuY2xlcmsuYWNjb3VudHMuZGV2JA
-      CLERK_SECRET_KEY: ${{ secrets.CLERK_DEV_SECRET_KEY }}
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       DATABASE_URL: postgres://postgres:postgres@postgres:5432/postgres?sslmode=disable
       ANALYTICS_SALT: e2e
     steps:
@@ -65,6 +63,9 @@ jobs:
           npx playwright test e2e/account.spec.ts
         env:
           CI: "true"
+          # Only this step sees the secrets: install scripts and the build do not need them.
+          CLERK_SECRET_KEY: ${{ secrets.CLERK_DEV_SECRET_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - if: failure()
         uses: actions/upload-artifact@v7
         with: { name: playwright-results-signed-in, path: test-results, retention-days: 7 }
