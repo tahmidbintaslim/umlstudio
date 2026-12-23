@@ -50,12 +50,12 @@ export default async function DiagramPage({ params }: PageProps<"/diagrams/[slug
         </div>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
-          <section aria-label="Template source">
+          <section aria-label="Template source" className="min-w-0">
             <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-fg/50">{isPlantUml ? "PlantUML" : "Mermaid"} source</h2>
             <pre className="max-h-[480px] overflow-auto rounded-2xl border border-line bg-muted/40 p-4 font-mono text-xs leading-relaxed">{example.source}</pre>
           </section>
           {isPlantUml && (
-            <section aria-label="Rendered diagram">
+            <section aria-label="Rendered diagram" className="min-w-0">
               <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-fg/50">Result</h2>
               <div className="overflow-auto rounded-2xl border border-line bg-white p-4">
                 {/* eslint-disable-next-line @next/next/no-img-element -- external renderer, SVG of unknown size */}
