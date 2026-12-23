@@ -170,6 +170,11 @@ Or any Node host: import the repo, add the environment variables, done.
 
 [Next.js 16](https://nextjs.org) · [React 19](https://react.dev) · [Tailwind CSS 4](https://tailwindcss.com) · [Clerk](https://clerk.com) · [AI SDK](https://ai-sdk.dev) with [Gemini](https://ai.google.dev) and [Vercel AI Gateway](https://vercel.com/ai-gateway) · [CodeMirror 6](https://codemirror.net) · [Mermaid](https://mermaid.js.org) · [PlantUML](https://plantuml.com) · [Kroki](https://kroki.io) · [Excalidraw](https://github.com/excalidraw/excalidraw) · [Postgres](https://neon.tech) via [postgres.js](https://github.com/porsager/postgres) · [Sentry](https://sentry.io) · [Playwright](https://playwright.dev)
 
+## Handover and design
+
+- [Handover](docs/HANDOVER.md): services, commands, QA status and launch checklist
+- [Design system](docs/DESIGN-SYSTEM.md): colors, type, components and logo
+
 ## Contributing
 
 Contributions are very welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -318,7 +318,7 @@ export function EditorApp() {
           ))}
         </Menu>
         {source !== null && SNIPPETS[lang].length > 0 && (
-          <Menu label="Snippets" ariaLabel="Syntax snippets">
+          <div className="hidden sm:block"><Menu label="Snippets" ariaLabel="Syntax snippets">
             <p className="px-3 pb-1 pt-2 text-[11px] font-medium uppercase tracking-wide text-fg/40">{LANG_NAME[lang]} cheat sheet · inserts below the cursor</p>
             {SNIPPETS[lang].map(([label, code]) => (
               <MenuItem key={label} onClick={() => insertSnippet(code)}>
@@ -326,7 +326,7 @@ export function EditorApp() {
                 <code className="block truncate font-mono text-[11px] text-fg/50">{code.trim().split("\n")[0]}</code>
               </MenuItem>
             ))}
-          </Menu>
+          </Menu></div>
         )}
         <button onClick={() => openAi()}
           className="flex h-8 items-center gap-1.5 rounded-md border border-accent/30 bg-accent/10 px-3 text-sm font-medium text-accent hover:bg-accent/20">
@@ -364,7 +364,7 @@ export function EditorApp() {
             <span className="hidden sm:inline">Save</span>
           </button>
           <GithubStar />
-          <IconBtn label="Toggle theme" onClick={() => setTheme(dark ? "light" : "dark")}>
+          <IconBtn label="Toggle theme" className="hidden sm:grid" onClick={() => setTheme(dark ? "light" : "dark")}>
             <Sun size={16} className="hidden dark:block" /><Moon size={16} className="dark:hidden" />
           </IconBtn>
           <Show when="signed-out">
@@ -397,7 +397,7 @@ export function EditorApp() {
         <Panel minSize="20" className="relative min-h-0">
           {/* Preview toolbar */}
           <div className="absolute inset-x-0 top-0 z-10 flex items-center gap-2 p-3">
-            <span className="rounded-md border border-line bg-bg/80 px-2 py-1 text-xs font-medium text-fg/70 backdrop-blur">{LANG_NAME[lang]}</span>
+            <span className="hidden rounded-md border border-line bg-bg/80 px-2 py-1 text-xs font-medium text-fg/70 backdrop-blur sm:inline">{LANG_NAME[lang]}</span>
             {(lang === "plantuml" || lang === "mermaid") && source !== null && !source.startsWith("@startdot") && (
               <div className="rounded-md border border-line bg-bg/80 text-xs backdrop-blur">
                 <Menu label={<span className="flex items-center gap-1 text-xs"><Palette size={12} /> Style</span>} ariaLabel="Diagram style">
@@ -448,11 +448,11 @@ export function EditorApp() {
             )}
             {(format !== "txt" || lang !== "plantuml") && (
               <div className="ml-auto flex items-center rounded-lg border border-line bg-bg/80 backdrop-blur">
-                <IconBtn label="Zoom out" onClick={() => setZoom((z) => Math.max(0.1, z / 1.2))}><ZoomOut size={14} /></IconBtn>
+                <IconBtn label="Zoom out" className="hidden sm:grid" onClick={() => setZoom((z) => Math.max(0.1, z / 1.2))}><ZoomOut size={14} /></IconBtn>
                 <button onClick={() => setZoom(1)} className="w-12 text-xs tabular-nums text-fg/70 hover:text-fg" title="Reset zoom">
                   {Math.round(zoom * 100)}%
                 </button>
-                <IconBtn label="Zoom in" onClick={() => setZoom((z) => Math.min(8, z * 1.2))}><ZoomIn size={14} /></IconBtn>
+                <IconBtn label="Zoom in" className="hidden sm:grid" onClick={() => setZoom((z) => Math.min(8, z * 1.2))}><ZoomIn size={14} /></IconBtn>
                 <IconBtn label="Fit to screen" onClick={fit}><Maximize size={14} /></IconBtn>
               </div>
             )}
@@ -599,9 +599,9 @@ function Library({ onClose, onOpen, activeId, onDeleted }: {
   );
 }
 
-function IconBtn({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
+function IconBtn({ label, onClick, children, className = "grid" }: { label: string; onClick: () => void; children: React.ReactNode; className?: string }) {
   return (
-    <button onClick={onClick} aria-label={label} title={label} className="grid size-8 place-items-center rounded-md text-fg/70 hover:bg-muted hover:text-fg">
+    <button onClick={onClick} aria-label={label} title={label} className={`${className} size-8 place-items-center rounded-md text-fg/70 hover:bg-muted hover:text-fg`}>
       {children}
     </button>
   );

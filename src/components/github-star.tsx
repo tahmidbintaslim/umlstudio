@@ -5,13 +5,13 @@ import { Star } from "lucide-react";
 
 const REPO = process.env.NEXT_PUBLIC_GITHUB_REPO || "tahmidbintaslim/umlstudio";
 
-// "Star on GitHub" pill with live count (unauthenticated GitHub API, 60 req/h per IP is plenty).
+// "Star on GitHub" pill with live count, via our CDN-cached /api/stars.
 export function GithubStar() {
   const [stars, setStars] = useState<number | null>(null);
   useEffect(() => {
-    fetch(`https://api.github.com/repos/${REPO}`)
+    fetch("/api/stars")
       .then((r) => (r.ok ? r.json() : null))
-      .then((d) => typeof d?.stargazers_count === "number" && setStars(d.stargazers_count))
+      .then((d) => typeof d?.stars === "number" && setStars(d.stars))
       .catch(() => {});
   }, []);
   return (

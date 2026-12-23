@@ -21,7 +21,7 @@ export default function DiagramsIndex() {
           {DIAGRAM_PAGES.map((d) => (
             <li key={d.slug}>
               <Link href={`/diagrams/${d.slug}`} className="group flex h-full flex-col rounded-2xl border border-line p-5 hover:border-accent/50">
-                <span className="flex items-center justify-between font-semibold">{d.title}<ArrowRight size={16} className="text-fg/30 group-hover:text-accent" /></span>
+                <span className="flex items-center justify-between gap-3 font-semibold">{d.title}<ArrowRight size={16} className="shrink-0 text-fg/30 group-hover:text-accent" /></span>
                 <span className="mt-2 line-clamp-2 text-sm text-fg/60">{d.intro}</span>
               </Link>
             </li>
