@@ -87,8 +87,8 @@ export default function Landing() {
             <Link href="/app?ai=code" className="mt-2 inline-block text-sm text-accent hover:underline">Have code or a SQL schema? Turn it into a class or ER diagram →</Link>
 
             <div className="mx-auto mt-14 max-w-5xl overflow-hidden rounded-2xl border border-line shadow-2xl shadow-black/10">
-              <Image src="/screenshot-dark.png" alt="UML Studio editor with PlantUML code next to a rendered sequence diagram" width={2880} height={1640} priority className="hidden dark:block" />
-              <Image src="/screenshot-light.png" alt="UML Studio editor with PlantUML code next to a rendered sequence diagram" width={2880} height={1640} priority className="dark:hidden" />
+              <Image src="/screenshot-dark.png" alt="UML Studio editor with PlantUML code next to a rendered sequence diagram" width={2880} height={1640} sizes="(min-width: 1024px) 1024px, 100vw" priority className="hidden dark:block" />
+              <Image src="/screenshot-light.png" alt="UML Studio editor with PlantUML code next to a rendered sequence diagram" width={2880} height={1640} sizes="(min-width: 1024px) 1024px, 100vw" priority className="dark:hidden" />
             </div>
           </div>
         </section>
