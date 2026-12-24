@@ -9,6 +9,9 @@ import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 
 const REPO = "https://github.com/tahmidbintaslim/umlstudio";
 
+// The home page inherits its title and description from the layout; only the canonical URL is its own.
+export const metadata = { alternates: { canonical: "/" } };
+
 const WAYS = [
   { icon: Code2, title: "Write code", body: "PlantUML, Mermaid, Graphviz, D2 or BPMN with live preview and 26 templates. Diagrams live in text, so they diff, review and version like code." },
   { icon: PenTool, title: "Sketch freely", body: "A hand-drawn style whiteboard for brainstorming and system design. Turn any Mermaid diagram into shapes you can drag around." },

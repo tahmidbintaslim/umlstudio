@@ -58,7 +58,7 @@ export function SiteFooter() {
           <a href={`${REPO}/issues/new/choose`} className="hover:text-fg">Feedback</a>
           <Link href="/privacy" className="hover:text-fg">Privacy</Link>
         </div>
-        <p>MIT licensed · © 2026 Tahmid Bin Taslim Rafi</p>
+        <p>MIT licensed · © 2026 Tahmid Rafi</p>
       </div>
     </footer>
   );
