@@ -57,6 +57,7 @@ export function SiteFooter() {
           <a href={REPO} className="hover:text-fg">GitHub</a>
           <a href={`${REPO}/issues/new/choose`} className="hover:text-fg">Feedback</a>
           <Link href="/privacy" className="hover:text-fg">Privacy</Link>
+          <Link href="/terms" className="hover:text-fg">Terms</Link>
         </div>
         <p>MIT licensed · © 2026 Tahmid Rafi</p>
       </div>
