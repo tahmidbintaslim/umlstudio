@@ -19,7 +19,7 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
             <h1 style={{ fontSize: 24, fontWeight: 600 }}>Something went wrong</h1>
             <p style={{ opacity: 0.7, maxWidth: 420 }}>UML Studio hit an unexpected error. Your local drafts are still saved in this browser.</p>
             <p style={{ display: "flex", gap: 12, justifyContent: "center", marginTop: 24 }}>
-              <button type="button" onClick={() => retry()} style={{ height: 44, padding: "0 24px", borderRadius: 8, border: 0, background: "#6366f1", color: "#fff", fontWeight: 500, cursor: "pointer" }}>
+              <button type="button" onClick={() => retry()} style={{ height: 44, padding: "0 24px", borderRadius: 8, border: 0, background: "#5f62f0", color: "#fff", fontWeight: 500, cursor: "pointer" }}>
                 Try again
               </button>
               {/* Full reload on purpose: the app shell is what failed. */}

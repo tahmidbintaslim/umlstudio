@@ -7,7 +7,7 @@
   --fg: #18181b;
   --muted: #f4f4f5;
   --line: #e4e4e7;
-  --accent: #6366f1;
+  --accent: #5f62f0; /* AA: 4.68:1 with white, as button fill and as text on white */
   --dot: #d4d4d8;
 }
 .dark {
