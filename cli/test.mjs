@@ -1,7 +1,7 @@
 // Run: node --experimental-strip-types cli/test.mjs (repo-only; not published)
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { detect, editLink, encode, imageUrl, SVG_ONLY } from "./lib/core.js";
+import { detect, editLink, encode, imageUrl, render, SVG_ONLY } from "./lib/core.js";
 import { inflateSync } from "node:zlib";
 import { detectLang } from "../src/lib/lang.ts";
 import { EXAMPLES } from "../src/lib/examples.ts";
@@ -30,3 +30,24 @@ const m = imageUrl("graph TD\n A-->B", "mermaid", "png");
 assert.equal(JSON.parse(inflateSync(Buffer.from(m.match(/pako:([^?]+)/)[1], "base64url"))).code, "graph TD\n A-->B");
 assert.ok(imageUrl("graph TD", "mermaid", "svg", { server: "http://localhost:8000" }).startsWith("http://localhost:8000/mermaid/svg/"));
 console.log("cli ok");
+
+// Security regressions: no diagram source leaves the process for rejected URLs.
+const originalFetch = globalThis.fetch;
+let calls = 0;
+try {
+  globalThis.fetch = async (_url, options) => {
+    calls++;
+    assert.equal(options.redirect, "error");
+    return new Response("test image");
+  };
+  for (const server of ["http://example.com", "file:///tmp/render", "https://user:pass@example.com", "https://example.com/?x=1", "https://example.com/#fragment"]) {
+    assert.throws(() => imageUrl("private", "graphviz", "svg", { server }));
+    await assert.rejects(render("private", "graphviz", "svg", { server }));
+    await assert.rejects(render("private", "plantuml", "svg", { plantumlServer: server }));
+  }
+  assert.equal(calls, 0);
+  await render("private", "graphviz", "svg", { server: "http://localhost:8000" });
+  await render("private", "plantuml", "svg");
+  assert.equal(calls, 2);
+} finally { globalThis.fetch = originalFetch; }
+console.log("renderer security regressions ok");
