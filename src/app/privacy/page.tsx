@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ClarityChoice } from "@/components/clarity";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 
 export const metadata: Metadata = {
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   description: "What UML Studio stores, which services it uses, and how to remove your data.",
 };
 
-// Plain-language disclosure; keep it in step with the code (lib/sentry.ts, api/track, api/ai, lib/plantuml.ts, lib/kroki.ts).
+// Plain-language disclosure; keep it in step with the code (lib/sentry.ts, components/clarity.tsx, api/track, api/ai, lib/plantuml.ts, lib/kroki.ts).
 const DELETE_EMAIL = "tahmidbintaslimrafi@gmail.com";
 
 const SECTIONS: { title: string; body: string[] }[] = [
@@ -35,6 +36,7 @@ const SECTIONS: { title: string; body: string[] }[] = [
     title: "Analytics and error reports",
     body: [
       "Page views are counted on our own server without cookies. We store the page, referring site, country, device type (mobile or desktop) and a visitor code. The code is a one-way hash of your IP address, browser and the date, so it changes every day and visits on different days cannot be linked. Your IP address is never stored.",
+      "The site asks whether we may use Microsoft Clarity. If you choose Allow, Clarity records how pages are used (clicks, scrolling, page replays) so we can improve the design. All page text, including your diagrams and anything you type, is masked before it leaves your browser. Clarity sets cookies to group your visits, and Microsoft processes the data under its own privacy statement at privacy.microsoft.com. If you choose No thanks, or don't answer, Clarity never loads.",
       "When something breaks, Sentry receives the error and the page address without anything after ? or #. It does not receive cookies, request headers or bodies, AI prompts, diagram source or account details.",
     ],
   },
@@ -58,6 +60,7 @@ export default function Privacy() {
           <section key={s.title} className="mt-10">
             <h2 className="text-lg font-semibold">{s.title}</h2>
             {s.body.map((p) => <p key={p} className="mt-2 text-fg/80">{p}</p>)}
+            {s.title === "Analytics and error reports" && <ClarityChoice />}
           </section>
         ))}
       </main>
