@@ -40,7 +40,7 @@ UML Studio puts diagrams-as-code, a whiteboard and AI in one place: **free, no d
 - **Review my diagram:** teacher-style feedback on UML notation (composition vs aggregation, multiplicities, keys), then one click to apply it.
 
 ### Share and export
-- **Share links** hold the whole diagram in the URL; nothing is stored unless you save.
+- **Share links** carry editable diagram source in the URL, but not the diagram title. Anyone with the link can reopen the source without an account.
 - **Exports:** SVG, PNG at 2× or 4×, transparent PNG, ASCII art, source files, or copy the image to the clipboard.
 - **Embeds:** Markdown/HTML image links for READMEs, Notion and docs that re-render from the code.
 - **Cloud library and community gallery:** sign in (GitHub, Google or email) to save diagrams and publish them as templates.
