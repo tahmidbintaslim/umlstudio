@@ -10,7 +10,7 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 const description =
-  "Free, open-source diagram studio for students and developers. Write PlantUML, Mermaid, D2 or Graphviz, sketch on a whiteboard, or let AI draw from a sentence, a photo or a SQL schema. UML, ER, architecture, flowcharts and more.";
+  "Ask ChatGPT or Claude for a diagram through the hosted MCP server, then edit it in UML Studio. Free and open source. Also write PlantUML, Mermaid, D2 or Graphviz yourself, sketch on a whiteboard, or use the built-in AI.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://umlstudio.tahmid.space"),
