@@ -3,7 +3,10 @@ import { expect, type Page } from "@playwright/test";
 // Open the editor on a clean slate (no draft from a previous test).
 export async function freshEditor(page: Page, path = "/app") {
   await page.goto(path);
-  await page.evaluate(() => localStorage.clear());
+  await page.evaluate(() => {
+    localStorage.clear();
+    localStorage.setItem("umlstudio:analytics", "no"); // keep the analytics question answered
+  });
   await page.reload();
   await expect(page.locator(".cm-content")).toBeVisible();
 }
