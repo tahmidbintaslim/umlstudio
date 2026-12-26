@@ -4,6 +4,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "sonner";
 import { Track } from "@/components/track";
+import { Clarity } from "@/components/clarity";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -24,7 +25,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-      <body>
+      {/* Clarity masks every element in replays: diagram source shows as text in the editor and preview. */}
+      <body data-clarity-mask="true">
         <ClerkProvider signInUrl="/sign-in" signUpUrl="/sign-up" signInFallbackRedirectUrl="/app" signUpFallbackRedirectUrl="/app">
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
             {children}
@@ -32,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </ThemeProvider>
         </ClerkProvider>
         <Track />
+        <Clarity />
       </body>
     </html>
   );
