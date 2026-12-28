@@ -41,9 +41,22 @@ const PLANTUML = "https://www.plantuml.com/plantuml";
 // unless a self-hosted Kroki is configured (keeping private diagrams on the user's own server).
 const viaMermaidInk = (lang, server) => lang === "mermaid" && server.replace(/\/$/, "") === KROKI;
 
+// Reject credentials, fragments and queries in renderer base URLs. Plain HTTP is
+// allowed only for explicit loopback renderers, where no network transit occurs.
+export function rendererBase(value) {
+  const url = new URL(value);
+  const loopback = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+  if (url.protocol !== "https:" && !(url.protocol === "http:" && loopback))
+    throw new Error("Renderer must use HTTPS (HTTP is allowed only on loopback)");
+  if (url.username || url.password || url.search || url.hash)
+    throw new Error("Renderer URL must not contain credentials, query or fragment");
+  return url.href.replace(/\/$/, "");
+}
+
 // Public GET URL of the rendered image, for Markdown embeds.
 export function imageUrl(src, lang, format = "svg", { server = KROKI, plantumlServer = PLANTUML } = {}) {
-  if (lang === "plantuml") return `${plantumlServer.replace(/\/$/, "")}/${format}/${encode(src)}`;
+  if (lang === "plantuml") return `${rendererBase(plantumlServer)}/${format}/${encode(src)}`;
+  server = rendererBase(server);
   if (viaMermaidInk(lang, server)) {
     const code = "pako:" + deflateSync(Buffer.from(JSON.stringify({ code: src }), "utf8"), { level: 9 }).toString("base64url");
     return format === "png" ? `https://mermaid.ink/img/${code}?type=png` : `https://mermaid.ink/svg/${code}`;
@@ -58,9 +71,10 @@ export const SVG_ONLY = new Set(["d2", "bpmn", "excalidraw"]);
 // PlantUML renders on the PlantUML server (same output as the web app), Mermaid on mermaid.ink, everything else on Kroki.
 export async function render(src, lang, format = "svg", { server = KROKI, plantumlServer = PLANTUML } = {}) {
   if (format === "png" && SVG_ONLY.has(lang)) throw new Error(`${lang} can only be rendered as SVG`);
+  if (lang !== "plantuml") server = rendererBase(server);
   const res = lang === "plantuml" || viaMermaidInk(lang, server)
-    ? await fetch(imageUrl(src, lang, format, { server, plantumlServer }), { signal: AbortSignal.timeout(30_000) })
-    : await fetch(`${server.replace(/\/$/, "")}/${lang}/${format}`, { method: "POST", body: src, headers: { "Content-Type": "text/plain" }, signal: AbortSignal.timeout(30_000) });
+    ? await fetch(imageUrl(src, lang, format, { server, plantumlServer }), { redirect: "error", signal: AbortSignal.timeout(30_000) })
+    : await fetch(`${server.replace(/\/$/, "")}/${lang}/${format}`, { method: "POST", body: src, headers: { "Content-Type": "text/plain" }, redirect: "error", signal: AbortSignal.timeout(30_000) });
   // The PlantUML server can answer a broken diagram with an error *image* (even status 200);
   // its headers carry the message and line.
   const pu = res.headers.get("x-plantuml-diagram-error");
