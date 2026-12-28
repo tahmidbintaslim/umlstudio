@@ -2,8 +2,8 @@
 
 # UML Studio
 
-**The free, open-source diagram studio for students and developers.**
-PlantUML, Mermaid, Graphviz, D2 and BPMN with live preview, a hand-drawn whiteboard, and AI that turns a sentence, a photo or a SQL schema into an editable diagram.
+**Diagrams for ChatGPT and Claude users, through a hosted MCP server, editable afterwards.**
+Ask ChatGPT, Claude or Claude Code for a diagram, then open it in UML Studio to edit. Free and open source, with PlantUML, Mermaid, Graphviz, D2 and BPMN, live preview, a hand-drawn whiteboard and built-in AI.
 
 **[▶ Try it live](https://umlstudio.tahmid.space)** · [Diagram types](https://umlstudio.tahmid.space/diagrams) · [Whiteboard](https://umlstudio.tahmid.space/board) · [Gallery](https://umlstudio.tahmid.space/gallery)
 
@@ -18,6 +18,8 @@ PlantUML, Mermaid, Graphviz, D2 and BPMN with live preview, a hand-drawn whitebo
 </div>
 
 ## Why UML Studio?
+
+Your AI assistant can draw the diagram; UML Studio is where you fix it. The hosted MCP server (`/mcp`, no sign-in or API key) renders what ChatGPT or Claude writes and returns an **Edit in UML Studio** link, so the result opens in the editor instead of staying a picture. Setup is [below](#use-it-from-ai-tools-mcp).
 
 Students and developers bounce between PlantText, Mermaid Live, draw.io, Excalidraw and Miro, and the free plans often stop at 3 documents.
 UML Studio puts diagrams-as-code, a whiteboard and AI in one place: **free, no document limits, no watermark, open source.**
