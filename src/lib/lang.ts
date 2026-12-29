@@ -1,4 +1,4 @@
-export type Lang = "plantuml" | "mermaid" | "d2" | "bpmn";
+export type Lang = "plantuml" | "mermaid" | "graphviz" | "d2" | "bpmn";
 export type Kind = Lang | "excalidraw";
 
 // Mermaid sources open with a diagram keyword (optionally after %% comments or a --- config block);
@@ -10,8 +10,11 @@ const MERMAID_START =
 const D2_START = /^\s*(?:#\s*d2\b|direction\s*:)/i;
 const BPMN_START = /^\s*(?:<\?xml[^>]*>\s*)?(?:<!--[\s\S]*?-->\s*)*<(?:[\w-]+:)?definitions\b/;
 
+// Raw DOT, or DOT in PlantUML's @startdot wrapper. Checked before Mermaid, which also has "graph" (never followed by a brace).
+const DOT_START = /^\s*(?:@startdot\b|(?:(?:\/\/|#)[^\n]*\n\s*|\/\*[\s\S]*?\*\/\s*)*(?:strict\s+)?(?:di)?graph(?:[ \t]+(?:"[^"\n]*"|\w+))?\s*\{)/;
+
 export const detectLang = (src: string): Lang =>
-  MERMAID_START.test(src) ? "mermaid" : D2_START.test(src) ? "d2" : BPMN_START.test(src) ? "bpmn" : "plantuml";
+  DOT_START.test(src) ? "graphviz" : MERMAID_START.test(src) ? "mermaid" : D2_START.test(src) ? "d2" : BPMN_START.test(src) ? "bpmn" : "plantuml";
 
 // Whiteboard scenes are stored as Excalidraw JSON in the same diagrams table.
 export const detectKind = (src: string): Kind =>

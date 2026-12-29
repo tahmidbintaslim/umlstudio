@@ -49,7 +49,8 @@ Dark mode is the `.dark` class on `<html>` (`@custom-variant dark`). Error: `rgb
 | Badge / pill | `rounded-full bg-accent/15 px-2 py-0.5 text-xs text-accent` |
 | Icon tile | `size-10 rounded-xl bg-accent/10 text-accent` |
 | Card | `rounded-2xl border border-line p-5 hover:border-accent/40` |
-| Menu | native `<details>` with a `rounded-lg border border-line bg-bg shadow-lg` panel |
+| Menu | `Menu` in `src/components/menu.tsx`, a `rounded-lg border border-line bg-bg shadow-lg` panel |
+| Dialog | `Modal` in `src/components/modal.tsx`: native `<dialog>`, closes on Escape and on the backdrop |
 | Star pill | `h-8 rounded-md border border-line px-2.5 text-sm` with a GitHub mark and an amber star |
 
 Icons come from [Lucide](https://lucide.dev) at 13–16px.
@@ -60,5 +61,5 @@ Brand mark A (`src/components/logo-mark.tsx`) shows two hand-drawn classes (yell
 
 ## Responsive rules
 
-- Below `sm` (640px), the editor shows only Templates, AI, Share, Download, Save and the account button.
+- Below `sm` (640px), the editor keeps Templates, Snippets, AI, My diagrams, Share and Download in a second row under the title and Save.
 - Grid children that hold `<pre>` or images need `min-w-0`, so long lines scroll inside them instead of widening the page.

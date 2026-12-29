@@ -35,15 +35,17 @@ UML Studio puts diagrams-as-code, a whiteboard and AI in one place: **free, no d
 - **Code ⇄ canvas:** turn any diagram into editable shapes, and turn a sketch back into code.
 
 ### Ask AI
+Three free tries a day without an account, 25 with one.
+
 - **Text, photo, SQL, OpenAPI or source code → diagram.** Snap the lecture whiteboard or paste a schema.
 - **Edit by instruction** ("add a Redis cache between the API and the database").
 - **Review my diagram:** teacher-style feedback on UML notation (composition vs aggregation, multiplicities, keys), then one click to apply it.
 
 ### Share and export
-- **Share links** carry editable diagram source in the URL, but not the diagram title. Anyone with the link can reopen the source without an account.
+- **Share links** carry the diagram source and its title in the URL. Anyone with the link can open and edit their own copy without an account.
 - **Exports:** SVG, PNG at 2× or 4×, transparent PNG, ASCII art, source files, or copy the image to the clipboard.
 - **Embeds:** Markdown/HTML image links for READMEs, Notion and docs that re-render from the code.
-- **Cloud library and community gallery:** sign in (GitHub, Google or email) to save diagrams and publish them as templates.
+- **Your diagrams are kept:** everything you edit stays in your browser. Sign in (GitHub, Google or email) to open it on other devices or publish it to the community gallery.
 - **Command line:** `npx umlstudio docs/*.puml` renders files to SVG/PNG in CI ([`cli/`](cli/README.md)).
 
 ### Use it from AI tools (MCP)

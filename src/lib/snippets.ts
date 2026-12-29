@@ -25,6 +25,14 @@ export const SNIPPETS: Record<Lang, [label: string, code: string][]> = {
     ["Note", "  Note right of App: explanation\n"],
     ["Style a node", "  style A fill:#e0e7ff,stroke:#6366f1\n"],
   ],
+  graphviz: [
+    ["Node", "  api [label=\"API\", shape=box]\n"],
+    ["Edge with label", "  api -> db [label=\"reads\"]\n"],
+    ["Group (cluster)", "  subgraph cluster_backend {\n    label=\"Backend\"\n    api; worker\n  }\n"],
+    ["Left to right", "  rankdir=LR\n"],
+    ["Default style", "  node [shape=box, style=\"rounded,filled\", fillcolor=\"#eef2ff\"]\n"],
+    ["Same row", "  { rank=same; api; worker }\n"],
+  ],
   d2: [
     ["Connection with label", "a -> b: calls\n"],
     ["Container", "backend: {\n  api -> db\n}\n"],

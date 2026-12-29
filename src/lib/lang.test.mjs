@@ -18,3 +18,7 @@ assert.equal(detectLang('<?xml version="1.0"?>\n<bpmn:definitions xmlns:bpmn="x"
 assert.equal(detectLang("<definitions></definitions>"), "bpmn");
 assert.equal(detectLang("@startuml\n' # d2\n@enduml"), "plantuml");
 console.log("lang ok");
+
+// Graphviz: raw or wrapped, and never confused with Mermaid's "graph".
+for (const src of ["@startdot\ndigraph { a -> b }\n@enddot", "digraph G { a -> b }", "// deps\nstrict graph \"my graph\" {\n a -- b }", "graph {a--b}"]) assert.equal(detectLang(src), "graphviz", src);
+for (const src of ["graph TD\n A{ok?} --> B", "graph\nA{x}"]) assert.equal(detectLang(src), "mermaid", src);

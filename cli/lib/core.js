@@ -9,6 +9,8 @@ const D2_START = /^\s*(?:#\s*d2\b|direction\s*:)/i;
 const BPMN_START = /^\s*(?:<\?xml[^>]*>\s*)?(?:<!--[\s\S]*?-->\s*)*<(?:[\w-]+:)?definitions\b/;
 const EXCALIDRAW = /^\s*\{\s*"type"\s*:\s*"excalidraw"/;
 
+const DOT_START = /^\s*(?:@startdot\b|(?:(?:\/\/|#)[^\n]*\n\s*|\/\*[\s\S]*?\*\/\s*)*(?:strict\s+)?(?:di)?graph(?:[ \t]+(?:"[^"\n]*"|\w+))?\s*\{)/;
+
 // Extension wins when it is unambiguous; otherwise detect from the text like the web app does.
 export function detect(src, file = "") {
   const ext = file.toLowerCase().split(".").pop();
@@ -17,6 +19,7 @@ export function detect(src, file = "") {
   if (ext === "bpmn") return "bpmn";
   if (ext === "excalidraw" || EXCALIDRAW.test(src)) return "excalidraw";
   if (ext === "dot" || ext === "gv") return "graphviz";
+  if (DOT_START.test(src)) return "graphviz";
   return MERMAID_START.test(src) ? "mermaid" : D2_START.test(src) ? "d2" : BPMN_START.test(src) ? "bpmn" : "plantuml";
 }
 
@@ -53,6 +56,9 @@ export function rendererBase(value) {
   return url.href.replace(/\/$/, "");
 }
 
+// The PlantUML server no longer draws @startdot; Graphviz gets the DOT inside it. The first line stays (empty) to keep error lines right.
+const body = (src, lang) => (lang === "graphviz" ? src.replace(/^\s*@startdot[^\n]*/, "").replace(/@enddot\s*$/, "") : src);
+
 // Public GET URL of the rendered image, for Markdown embeds.
 export function imageUrl(src, lang, format = "svg", { server = KROKI, plantumlServer = PLANTUML } = {}) {
   if (lang === "plantuml") return `${rendererBase(plantumlServer)}/${format}/${encode(src)}`;
@@ -62,7 +68,7 @@ export function imageUrl(src, lang, format = "svg", { server = KROKI, plantumlSe
     return format === "png" ? `https://mermaid.ink/img/${code}?type=png` : `https://mermaid.ink/svg/${code}`;
   }
   // Kroki's GET format: zlib deflate + base64url.
-  return `${server.replace(/\/$/, "")}/${lang}/${format}/${deflateSync(Buffer.from(src, "utf8"), { level: 9 }).toString("base64url")}`;
+  return `${server.replace(/\/$/, "")}/${lang}/${format}/${deflateSync(Buffer.from(body(src, lang), "utf8"), { level: 9 }).toString("base64url")}`;
 }
 
 // D2, BPMN and Excalidraw only render to SVG on Kroki.
@@ -74,7 +80,7 @@ export async function render(src, lang, format = "svg", { server = KROKI, plantu
   if (lang !== "plantuml") server = rendererBase(server);
   const res = lang === "plantuml" || viaMermaidInk(lang, server)
     ? await fetch(imageUrl(src, lang, format, { server, plantumlServer }), { redirect: "error", signal: AbortSignal.timeout(30_000) })
-    : await fetch(`${server.replace(/\/$/, "")}/${lang}/${format}`, { method: "POST", body: src, headers: { "Content-Type": "text/plain" }, redirect: "error", signal: AbortSignal.timeout(30_000) });
+    : await fetch(`${server.replace(/\/$/, "")}/${lang}/${format}`, { method: "POST", body: body(src, lang), headers: { "Content-Type": "text/plain" }, redirect: "error", signal: AbortSignal.timeout(30_000) });
   // The PlantUML server can answer a broken diagram with an error *image* (even status 200);
   // its headers carry the message and line.
   const pu = res.headers.get("x-plantuml-diagram-error");

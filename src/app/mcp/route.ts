@@ -7,8 +7,6 @@ import { detect, editLink, imageUrl, render, SVG_ONLY } from "../../../cli/lib/c
 import { EXAMPLES } from "@/lib/examples";
 import { SNIPPETS } from "@/lib/snippets";
 
-// Raw DOT (not @startdot, which PlantUML renders); requires the opening brace so Mermaid "graph TD" is not matched.
-const DOT = /^\s*(strict\s+)?(di)?graph(\s+("[^"]*"|\w+))?\s*\{/;
 const LANGS = ["plantuml", "mermaid", "graphviz", "d2", "bpmn"] as const;
 const opts = {
   server: process.env.NEXT_PUBLIC_KROKI_SERVER || "https://kroki.io",
@@ -34,11 +32,8 @@ function server() {
       annotations: { readOnlyHint: true, openWorldHint: true },
     },
     async ({ source, language, format }) => {
-      // DOT is served by Kroki's graphviz renderer; @startdot blocks go through PlantUML.
-      const lang = /^\s*@start/.test(source) ? "plantuml" : language ?? (DOT.test(source) ? "graphviz" : detect(source));
+      const lang = /^\s*@start/.test(source) ? detect(source) : language ?? detect(source);
       let fmt = SVG_ONLY.has(lang) ? "svg" : format;
-      // The editor opens raw DOT through PlantUML's @startdot wrapper.
-      const editable = lang === "graphviz" ? `@startdot\n${source.trim()}\n@enddot` : source;
       try {
         let bytes: Buffer;
         try {
@@ -48,7 +43,7 @@ function server() {
           if (fmt !== "png" || lang === "plantuml") throw e;
           bytes = await render(source, lang, (fmt = "svg"), opts);
         }
-        const text = { type: "text" as const, text: `Rendered ${lang} diagram.\nEdit in UML Studio: ${editLink(editable)}\nImage URL: ${imageUrl(source, lang, fmt, opts)}` };
+        const text = { type: "text" as const, text: `Rendered ${lang} diagram.\nEdit in UML Studio: ${editLink(source)}\nImage URL: ${imageUrl(source, lang, fmt, opts)}` };
         // PNG is shown inline; SVG markup only when explicitly asked for (D2/BPMN are SVG-only, so they get the URL).
         if (fmt === "png") return { content: [text, { type: "image" as const, data: bytes.toString("base64"), mimeType: "image/png" }] };
         return { content: format === "svg" ? [text, { type: "text" as const, text: bytes.toString("utf8") }] : [text] };
@@ -67,8 +62,7 @@ function server() {
       annotations: { readOnlyHint: true },
     },
     async ({ language }) => {
-      const kind = (src: string) => (DOT.test(src) || /@startdot/.test(src) ? "graphviz" : detect(src));
-      const examples = EXAMPLES.filter((e) => kind(e.source) === language).map((e) => `## ${e.name}\n\`\`\`\n${e.source.trim()}\n\`\`\``);
+      const examples = EXAMPLES.filter((e) => detect(e.source) === language).map((e) => `## ${e.name}\n\`\`\`\n${e.source.trim()}\n\`\`\``);
       const snippets = (SNIPPETS[language as keyof typeof SNIPPETS] ?? []).map(([label, code]) => `- ${label}:\n\`\`\`\n${code}\`\`\``);
       return { content: [{ type: "text", text: [`# ${language} examples`, ...examples, snippets.length ? `# Snippets\n${snippets.join("\n")}` : ""].join("\n\n") }] };
     },

@@ -86,8 +86,9 @@ test("click a label to find it in code, double-click to rename", async ({ page }
   await page.mouse.click(box.x + pt.fx * box.width, box.y + pt.fy * box.height);
   await expect.poll(() => page.evaluate(() => getSelection()?.toString())).toBe("Authenticated?");
 
-  page.once("dialog", (d) => d.accept("Signed in?"));
   await page.mouse.dblclick(box.x + pt.fx * box.width, box.y + pt.fy * box.height);
+  await page.getByLabel(/^New name for/).fill("Signed in?");
+  await page.keyboard.press("Enter");
   await expect.poll(() => source(page)).toContain("Signed in?");
   expect(await source(page)).not.toContain("Authenticated?");
 });

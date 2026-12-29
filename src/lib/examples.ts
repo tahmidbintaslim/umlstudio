@@ -1,4 +1,5 @@
-// Starter templates shown in the Examples menu.
+// Starter templates: the editor's picker, the gallery and the diagram-type pages.
+// Each has a preview in public/templates/<slug>.svg; run scripts/template-thumbs.mjs after changing one.
 export const EXAMPLES: { name: string; source: string }[] = [
   {
     name: "Sequence",
@@ -440,4 +441,14 @@ orders.user_id -> users.id`,
   </bpmndi:BPMNDiagram>
 </bpmn:definitions>`,
   },
+];
+
+export const templateSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+// Smallest source of each language that still draws something.
+export const BLANKS: { name: string; source: string }[] = [
+  { name: "PlantUML", source: "@startuml\nAlice -> Bob : Hello\n@enduml" },
+  { name: "Mermaid", source: "flowchart LR\n  A[Start] --> B[Next step]" },
+  { name: "Graphviz", source: "digraph {\n  a -> b\n}" },
+  { name: "D2", source: "# d2\nstart -> next step: go" },
 ];

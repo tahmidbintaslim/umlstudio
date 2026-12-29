@@ -9,7 +9,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types src/lib/lang.test.mjs && node --experimental-strip-types src/lib/diagram-pages.test.mjs && node --experimental-strip-types src/lib/style.test.mjs && node --experimental-strip-types cli/test.mjs",
+    "test": "node --experimental-strip-types src/lib/lang.test.mjs && node --experimental-strip-types src/lib/diagram-pages.test.mjs && node --experimental-strip-types src/lib/style.test.mjs && node --experimental-strip-types src/lib/share.test.mjs && node --experimental-strip-types src/lib/docs.test.mjs && node --experimental-strip-types cli/test.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {

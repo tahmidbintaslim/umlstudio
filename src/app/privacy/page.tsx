@@ -14,8 +14,8 @@ const SECTIONS: { title: string; body: string[] }[] = [
   {
     title: "Drafts and rendering",
     body: [
-      "Drafts you have not saved live in your browser's local storage, not on our server.",
-      "To draw a diagram, its source is sent to a rendering server: PlantUML diagrams to plantuml.com, D2 and BPMN to kroki.io. Mermaid diagrams render in your browser and are not sent anywhere.",
+      "Diagrams you have not saved to an account live in your browser's local storage, not on our server.",
+      "To draw a diagram, its source is sent to a rendering server: PlantUML diagrams to plantuml.com, Graphviz, D2 and BPMN to kroki.io. Mermaid diagrams render in your browser and are not sent anywhere.",
       "Share links carry the diagram source in the part of the URL after #, which browsers do not send to our server.",
     ],
   },
@@ -30,6 +30,7 @@ const SECTIONS: { title: string; body: string[] }[] = [
     title: "AI features",
     body: [
       "When you use an AI action, the text, image or SQL you give it is sent to the AI provider (Google Gemini, or an OpenAI model through Vercel AI Gateway) to produce the diagram. Gemini's free tier may use it to improve Google's products, so leave secrets out. We record only that an AI action ran, not its content.",
+      "Without an account you get a few AI tries a day. To count them we store a one-way code made from your IP address and the date. It changes every day, and your IP address is never stored.",
     ],
   },
   {
@@ -43,7 +44,7 @@ const SECTIONS: { title: string; body: string[] }[] = [
   {
     title: "Your choices",
     body: [
-      "Use the editor without an account and nothing about you is stored on our side beyond the anonymous counts above.",
+      "Use the editor without an account and nothing about you is stored on our side beyond the page-view and AI counts described above.",
       `To delete your account and saved diagrams, email ${DELETE_EMAIL} from the address you signed in with.`,
     ],
   },

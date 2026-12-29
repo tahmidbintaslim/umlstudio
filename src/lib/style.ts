@@ -44,14 +44,16 @@ export function toggleDirection(src: string, lang: Lang): string | null {
   }
   if (lang === "plantuml") {
     if (/@start(?:mindmap|gantt|json|yaml|wbs|salt)/.test(src)) return null;
-    const dot = /rankdir\s*=\s*"?(LR|TB)"?/.exec(src);
-    if (dot) return src.replace(dot[0], `rankdir=${dot[1] === "LR" ? "TB" : "LR"}`);
-    if (/^@startdot/.test(src)) return src.replace(/(digraph[^{]*\{)/, "$1\n  rankdir=LR");
     // Sequence and activity diagrams ignore (or reject) "left to right direction".
     if (/^\s*(?:participant|boundary|control|collections|queue|activate|deactivate|autonumber)\b|^\s*(?:start|stop)\s*$|^\s*:[^\n]*;\s*$/m.test(src)
       || (/^\s*\S+\s*-+>>?\s*\S+\s*:/m.test(src) && !/^\s*(?:class|interface|abstract|enum|entity|usecase|component|package|node|rectangle|state|object)\b/m.test(src))) return null;
     const ltr = /^[ \t]*left to right direction[ \t]*\n?/m;
     return ltr.test(src) ? src.replace(ltr, "") : src.replace(PU_START, "$1left to right direction\n");
+  }
+  if (lang === "graphviz") {
+    const dot = /rankdir\s*=\s*"?(LR|TB)"?/.exec(src);
+    if (dot) return src.replace(dot[0], `rankdir=${dot[1] === "LR" ? "TB" : "LR"}`);
+    return src.replace(/(graph[^{]*\{)/, "$1\n  rankdir=LR");
   }
   if (lang === "d2") {
     const d = /^direction\s*:\s*(\w+)/m.exec(src);

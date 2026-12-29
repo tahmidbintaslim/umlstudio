@@ -39,7 +39,7 @@ test("save, publish, review with AI, delete", async ({ page }) => {
 
   // Library: publish to the gallery queue, then withdraw.
   await page.getByLabel("My diagrams").click();
-  const row = page.getByRole("dialog", { name: "My diagrams" }).locator("li", { hasText: title });
+  const row = page.getByRole("region", { name: "In your account" }).locator("li", { hasText: title });
   await row.hover();
   await row.getByRole("button", { name: "Publish" }).click();
   await expect(row.getByRole("button", { name: "In review" })).toBeVisible();
