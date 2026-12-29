@@ -1,7 +1,7 @@
 // Signed-out flows: pages, every template, whiteboard, access control and headers.
 import { expect, test } from "@playwright/test";
 import { EXAMPLES } from "../src/lib/examples";
-import { collectErrors, expectNewRender, expectRendered, freshEditor, pickTemplate } from "./helpers";
+import { collectErrors, expectNewRender, expectRendered, freshEditor, pickTemplate, source } from "./helpers";
 
 test("public pages respond", async ({ request }) => {
   for (const path of ["/", "/app", "/board", "/diagrams", "/diagrams/er-diagram", "/gallery", "/sign-in", "/sign-up", "/robots.txt", "/sitemap.xml"])
@@ -43,7 +43,8 @@ test("admin and private APIs are closed to signed-out users", async ({ request }
   expect((await request.post("/api/admin", { data: { id: "x", action: "approve" } })).status()).toBe(404);
   expect((await request.get("/api/diagrams")).status()).toBe(401);
   expect((await request.patch("/api/diagrams/00000000-0000-0000-0000-000000000000", { data: { publish: true } })).status()).toBe(401);
-  expect((await request.post("/api/ai", { data: { mode: "create", prompt: "x" } })).status()).toBe(401);
+  // Guests get a few AI tries, so check the refusal of a bad request instead of spending one.
+  expect([400, 401]).toContain((await request.post("/api/ai", { data: { mode: "nope" } })).status());
 });
 
 test("every template renders", async ({ page }) => {
@@ -60,14 +61,14 @@ test("every template renders", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("signed-out landing page keeps GitHub links and explains that AI requires an account", async ({ page }) => {
+test("signed-out landing page keeps GitHub links and opens AI without an account", async ({ page }) => {
   await page.goto("/");
   const repo = "https://github.com/tahmidbintaslim/umlstudio";
   await expect(page.getByRole("link", { name: "Star on GitHub" })).toHaveAttribute("href", repo);
   await expect(page.getByRole("link", { name: "Feedback" })).toHaveAttribute("href", `${repo}/issues/new/choose`);
-  await page.getByRole("link", { name: "Try AI (sign-in required)" }).click();
-  await expect(page).toHaveURL(/\/app\?ai=1$/);
-  await expect(page.getByRole("button", { name: "Sign in to use AI" })).toBeVisible();
+  await page.getByRole("link", { name: "Draw with AI" }).click();
+  await expect(page.getByRole("dialog", { name: "AI diagram assistant" })).toBeVisible();
+  await expect(page.getByText(/3 free tries a day/)).toBeVisible();
 });
 
 test("Mermaid diagram converts to whiteboard shapes", async ({ page }) => {
@@ -82,7 +83,7 @@ test("Mermaid diagram converts to whiteboard shapes", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("share link restores the diagram", async ({ page, context }) => {
+test("share link restores the diagram, its name, and keeps edits after a reload", async ({ page, context, browser }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await freshEditor(page);
   await pickTemplate(page, "Class");
@@ -90,9 +91,29 @@ test("share link restores the diagram", async ({ page, context }) => {
   await page.getByRole("button", { name: "Copy share link" }).click();
   const url = await page.evaluate(() => navigator.clipboard.readText());
   expect(url).toContain("/app#");
-  const other = await context.newPage();
+  const other = await (await browser.newContext()).newPage(); // someone else, with an empty browser
   await other.goto(url);
   await expect(other.locator(".cm-content")).toContainText("class");
+  await expect(other.getByLabel("Diagram title")).toHaveValue("Class");
+  await other.locator(".cm-line").nth(1).click();
+  await other.keyboard.press("Home");
+  await other.keyboard.type("' my edit\n");
+  await expect.poll(() => source(other)).toContain("my edit");
+  await other.reload();
+  await expect(other.locator(".cm-content")).toContainText("my edit");
+});
+
+test("opening a template keeps the diagram you were writing", async ({ page }) => {
+  await freshEditor(page);
+  await page.locator(".cm-content").click();
+  await page.keyboard.press("ControlOrMeta+A");
+  await page.keyboard.type("flowchart LR\n Mine --> Yours");
+  await expect.poll(() => source(page)).toContain("Mine");
+  await pickTemplate(page, "Class");
+  await expect.poll(() => source(page)).toContain("@startuml");
+  await page.getByLabel("My diagrams").click();
+  await page.getByRole("dialog", { name: "My diagrams" }).locator("li button").first().click();
+  await expect.poll(() => source(page)).toContain("Mine");
 });
 
 test("MCP server renders a diagram for AI tools", async ({ request }) => {
@@ -105,6 +126,8 @@ test("MCP server renders a diagram for AI tools", async ({ request }) => {
   const ok = await call(2, "tools/call", { name: "render_diagram", arguments: { source: "@startuml\nA -> B : hi\n@enduml" } });
   expect(ok.result.content[0].text).toContain("https://umlstudio.tahmid.space/app#");
   expect(ok.result.content[1]).toMatchObject({ type: "image", mimeType: "image/png" });
+  const dot = await call(4, "tools/call", { name: "render_diagram", arguments: { source: "@startdot\ndigraph { a -> b }\n@enddot", format: "svg" } });
+  expect(dot.result.content[0].text).toContain("Rendered graphviz diagram");
   const bad = await call(3, "tools/call", { name: "render_diagram", arguments: { source: "sequenceDiagram\n A->>" } });
   expect(bad.result.isError).toBe(true);
 });

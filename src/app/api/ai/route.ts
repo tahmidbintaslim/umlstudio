@@ -1,6 +1,7 @@
 import { auth } from "@clerk/nextjs/server";
 import { generateText } from "ai";
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
+import { createHmac } from "node:crypto";
 import { sql } from "@/lib/db";
 
 // Gemini (free API tier) when GEMINI_API_KEY is set, then the AI Gateway model as fallback
@@ -24,6 +25,9 @@ const MODELS = [
   process.env.AI_MODEL || "openai/gpt-5-mini",
 ];
 const DAILY_LIMIT = 25; // per user, rolling 24h — caps the AI bill
+// Without an account: a few tries per visitor and a ceiling for all of them, on Gemini's free tier only.
+const GUEST_LIMIT = 3;
+const GUEST_TOTAL = 150;
 const MAX_IMAGE = 5 * 1024 * 1024;
 const MAX_AI_SOURCE = 100_000; // chars of diagram code sent to the model
 const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif"];
@@ -34,6 +38,7 @@ You write diagram source code. Rules:
 - PlantUML: start with @startuml (or @startmindmap/@startgantt/@startjson etc.) and end with the matching @end tag. Use only syntax the official PlantUML server renders.
 - Mermaid: start with the diagram keyword (flowchart, sequenceDiagram, classDiagram, erDiagram, stateDiagram-v2, gantt, mindmap, ...). Quote labels containing special characters.
 - Mermaid is not PlantUML: in sequenceDiagram write "participant AuthService as Auth Service" (id first, then the display name, no quotes), never "participant "Auth Service" as AuthService"; use "->>" / "-->>" arrows; no "@startuml", "skin", "skinparam" or "#color" suffixes.
+- Graphviz DOT: start with "digraph Name {" or "graph Name {" and quote labels with spaces. Keep a surrounding @startdot/@enddot if the source has one.
 - D2: the first line must be the comment "# d2". Use D2 syntax (a -> b: label, containers with {}, shape: sql_table/cylinder/person).
 - BPMN 2.0 XML: a complete <bpmn:definitions> document including the bpmndi:BPMNDiagram section with shape bounds and edge waypoints, so it can be drawn.
 - Prefer clear names, logical grouping and a readable layout. Keep it as detailed as the input implies, never invent large unrelated parts.
@@ -46,15 +51,28 @@ Reply in plain text: up to 8 short bullet points starting with "- ", most import
 Look for: wrong UML notation (association vs aggregation vs composition, inheritance vs realization arrows, missing multiplicities, wrong message arrows), missing or redundant elements, unclear names, ER keys and cardinalities, readability and layout.
 If the diagram is good, say so in one bullet and suggest at most two improvements. No code, no headings, no preamble.`;
 
+// One-way code for a visitor without an account. It changes every day and the IP address is never stored.
+// The last x-forwarded-for entry can't be faked by the client; Vercel sets x-real-ip itself.
+function guestId(req: Request): string | null {
+  const salt = process.env.ANALYTICS_SALT || process.env.CLERK_SECRET_KEY;
+  const ip = req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim();
+  if (!salt || !ip) return null;
+  // One home or phone gets a whole IPv6 /64, so count that as one visitor.
+  const net = ip.includes(":") && !ip.includes(".") ? ip.split(":").slice(0, 4).join(":") : ip;
+  return "guest:" + createHmac("sha256", salt).update(`ai ${new Date().toISOString().slice(0, 10)} ${net}`).digest("hex").slice(0, 32);
+}
+
 type Body = { mode?: string; lang?: string; prompt?: string; source?: string; error?: string; image?: string };
 
 export async function POST(req: Request) {
   const { userId } = await auth();
-  if (!userId) return Response.json({ error: "Sign in to use AI" }, { status: 401 });
+  const guest = !userId;
+  const who = userId ?? (sql && gemini ? guestId(req) : null);
+  if (!who) return Response.json({ error: "Sign in to use AI", signIn: true }, { status: 401 });
 
   const b: Body | null = await req.json().catch(() => null);
   const mode = b?.mode;
-  const lang = ({ mermaid: "Mermaid", d2: "D2", bpmn: "BPMN 2.0 XML" } as Record<string, string>)[b?.lang ?? ""] ?? "PlantUML";
+  const lang = ({ mermaid: "Mermaid", graphviz: "Graphviz DOT", d2: "D2", bpmn: "BPMN 2.0 XML" } as Record<string, string>)[b?.lang ?? ""] ?? "PlantUML";
   const prompt = typeof b?.prompt === "string" ? b.prompt.trim().slice(0, 30_000) : "";
   const source = typeof b?.source === "string" ? b.source : "";
   if (!mode || !["create", "edit", "fix", "review"].includes(mode) || source.length > MAX_AI_SOURCE)
@@ -72,9 +90,22 @@ export async function POST(req: Request) {
   if (mode !== "create" && !source.trim()) return Response.json({ error: "Nothing to edit yet" }, { status: 400 });
 
   // shortcut: without DATABASE_URL (self-hosting) there's no limit; add one before exposing such a deploy publicly.
+  // The use is recorded before the model runs, so parallel requests can't slip past the limit; it is removed if nothing came back.
+  let useId: string | null = null;
+  const release = async () => { if (sql && useId) await sql`delete from ai_usage where id = ${useId}`; };
   if (sql) {
-    const [{ n }] = await sql`select count(*)::int as n from ai_usage where user_id = ${userId} and created_at > now() - interval '24 hours'`;
-    if (n >= DAILY_LIMIT) return Response.json({ error: `Daily AI limit reached (${DAILY_LIMIT}). Try again tomorrow.` }, { status: 429 });
+    [{ id: useId }] = await sql`insert into ai_usage (user_id, mode) values (${who}, ${mode}) returning id`;
+    const [{ own, guests }] = await sql`select
+        count(*) filter (where user_id = ${who})::int as own,
+        count(*) filter (where user_id like 'guest:%')::int as guests
+      from ai_usage where created_at > now() - interval '24 hours'`;
+    const limit = guest ? GUEST_LIMIT : DAILY_LIMIT;
+    if (own > limit || (guest && guests > GUEST_TOTAL)) {
+      await release();
+      return Response.json(guest
+        ? { error: own > limit ? `You used today's ${GUEST_LIMIT} free tries. Sign in for ${DAILY_LIMIT} a day.` : "Free tries are used up for today. Sign in to keep using AI.", signIn: true }
+        : { error: `Daily AI limit reached (${DAILY_LIMIT}). Try again tomorrow.` }, { status: 429 });
+    }
   }
 
   const task =
@@ -84,7 +115,7 @@ export async function POST(req: Request) {
     : `This ${lang} diagram fails to render. Fix it with minimal changes and return the full corrected source.${b?.error ? `\n\nRenderer error:\n${String(b.error).slice(0, 1000)}` : ""}\n\nSource:\n${source}`;
 
   // Try each model in order; a rate limit or outage on one falls through to the next.
-  for (const model of MODELS) {
+  for (const model of guest ? MODELS.slice(0, 1) : MODELS) {
     try {
       const { text } = await generateText({
         model,
@@ -99,12 +130,12 @@ export async function POST(req: Request) {
         }],
       });
       if (!text.trim()) throw new Error("empty response");
-      if (sql) await sql`insert into ai_usage (user_id, mode) values (${userId}, ${mode})`;
       return Response.json({ code: mode === "review" ? text.trim() : stripFences(text) });
     } catch (e) {
       console.error(`AI generation failed (${typeof model === "string" ? model : model.modelId})`, e);
     }
   }
+  await release();
   return Response.json({ error: "AI is unavailable right now. Please try again." }, { status: 502 });
 }
 

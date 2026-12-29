@@ -18,6 +18,9 @@ assert.ok(editLink("a").startsWith("https://umlstudio.tahmid.space/app#"));
 for (const ex of EXAMPLES) assert.equal(detect(ex.source), detectLang(ex.source), ex.name);
 assert.equal(detect("A -> B", "x.mmd"), "mermaid");
 assert.equal(detect("digraph { a -> b }", "g.dot"), "graphviz");
+assert.equal(detect("@startdot\ndigraph { a -> b }\n@enddot"), "graphviz");
+assert.equal(detect("graph TD\n A{ok?} --> B"), "mermaid");
+assert.equal(imageUrl("@startdot\ndigraph { a -> b }\n@enddot", "graphviz"), imageUrl("\ndigraph { a -> b }\n", "graphviz"));
 assert.equal(detect('{"type":"excalidraw","elements":[]}', "s.json"), "excalidraw");
 assert.ok(SVG_ONLY.has("d2") && !SVG_ONLY.has("plantuml"));
 // Image URLs round-trip: PlantUML via its encoder, Kroki via zlib + base64url.

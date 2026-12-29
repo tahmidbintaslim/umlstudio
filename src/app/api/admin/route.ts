@@ -26,7 +26,7 @@ export async function GET() {
         (select count(distinct user_id)::int from diagrams) as savers,
         (select count(*)::int from ai_usage where created_at > now() - interval '24 hours') as ai_24h,
         (select count(*)::int from ai_usage where created_at > now() - interval '7 days') as ai_7d,
-        (select count(distinct user_id)::int from ai_usage) as ai_users`,
+        (select count(distinct user_id)::int from ai_usage where user_id not like 'guest:%') as ai_users`,
     // Visitor hashes rotate daily, so per-day uniques are exact; multi-day uniques are an upper bound.
     sql`select to_char(d, 'YYYY-MM-DD') as day,
           (select count(distinct visitor)::int from page_views where created_at >= d and created_at < d + interval '1 day') as visitors,

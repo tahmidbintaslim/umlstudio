@@ -11,8 +11,13 @@ export type AiRequest = { mode: "create" | "edit" | "fix" | "review"; lang: Lang
 export async function askAi(body: AiRequest): Promise<string> {
   const res = await fetch("/api/ai", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data.code) throw new Error(data.error || "AI request failed");
+  if (!res.ok || !data.code) throw new AiError(data.error || "AI request failed", !!data.signIn);
   return data.code;
+}
+
+// signIn: the visitor used the free tries that need no account; signing in gives more.
+export class AiError extends Error {
+  constructor(message: string, readonly signIn = false) { super(message); }
 }
 
 const IDEAS = [
@@ -42,7 +47,7 @@ async function toDataUrl(file: File): Promise<string> {
 // whiteboard: create-only Mermaid output (the only language the canvas converter understands).
 // initialMode/initialPrompt: deep links such as "Diagram from my code" or "Review".
 export function AiPanel({ signedIn, lang, source, onClose, onResult, whiteboard = false, initialMode = "create", initialPrompt = "" }: {
-  signedIn: boolean; lang: Lang; source: string; onClose: () => void; onResult: (code: string) => void; whiteboard?: boolean;
+  signedIn: boolean; lang: Lang; source: string; onClose: () => void; onResult: (code: string, mode: "create" | "edit", prompt: string) => void; whiteboard?: boolean;
   initialMode?: "create" | "edit" | "review"; initialPrompt?: string;
 }) {
   const [mode, setMode] = useState(initialMode);
@@ -52,6 +57,7 @@ export function AiPanel({ signedIn, lang, source, onClose, onResult, whiteboard 
   const [image, setImage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [needSignIn, setNeedSignIn] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -75,16 +81,17 @@ export function AiPanel({ signedIn, lang, source, onClose, onResult, whiteboard 
   };
 
   const submit = async () => {
-    setBusy(true); setError(null);
+    setBusy(true); setError(null); setNeedSignIn(false);
     try {
       if (mode === "review") return setReview(await askAi({ mode, lang, prompt, source }));
       const code = await askAi(mode === "create"
         ? { mode, lang: target, prompt, image: image ?? undefined }
         : { mode, lang, prompt, source, image: image ?? undefined });
-      onResult(code);
+      onResult(code, mode, prompt);
       onClose();
     } catch (e) {
       setError((e as Error).message);
+      setNeedSignIn(e instanceof AiError && e.signIn);
     } finally {
       setBusy(false);
     }
@@ -108,15 +115,6 @@ export function AiPanel({ signedIn, lang, source, onClose, onResult, whiteboard 
           <button onClick={onClose} aria-label="Close" className="rounded p-1 text-fg/60 hover:bg-muted hover:text-fg"><X size={16} /></button>
         </div>
 
-        {!signedIn ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
-            <Sparkles size={32} className="text-accent" />
-            <p className="text-sm text-fg/70">Turn a sentence, a whiteboard photo or a screenshot into an editable diagram. Free with an account.</p>
-            <SignInButton mode="modal">
-              <button className="h-9 rounded-md bg-accent px-4 text-sm font-medium text-white hover:bg-accent/90">Sign in to use AI</button>
-            </SignInButton>
-          </div>
-        ) : (
           <div className="flex flex-1 flex-col gap-4 overflow-y-auto p-4">
             {!whiteboard && <div role="tablist" className="grid grid-cols-3 rounded-lg border border-line p-0.5 text-sm">
               {(["create", "edit", "review"] as const).map((m) => (
@@ -132,6 +130,7 @@ export function AiPanel({ signedIn, lang, source, onClose, onResult, whiteboard 
                 <span className="text-fg/70">Output language</span>
                 <select value={target} onChange={(e) => setTarget(e.target.value as Lang)} className="rounded-md border border-line bg-bg px-2 py-1">
                   <option value="plantuml">PlantUML</option>
+                  <option value="graphviz">Graphviz</option>
                   <option value="mermaid">Mermaid</option>
                   <option value="d2">D2</option>
                   <option value="bpmn">BPMN</option>
@@ -158,7 +157,7 @@ export function AiPanel({ signedIn, lang, source, onClose, onResult, whiteboard 
                 ? "Describe your diagram… e.g. “Sequence diagram of a user paying with Stripe, including webhooks”"
                 : "What should change? e.g. “Add a Redis cache between the API and the database”"}
               aria-label="Describe the diagram"
-              className="w-full resize-none rounded-lg border border-line bg-bg p-3 text-sm outline-none focus:ring-2 focus:ring-accent/40"
+              className="w-full shrink-0 resize-none rounded-lg border border-line bg-bg p-3 text-base outline-none sm:text-sm focus:ring-2 focus:ring-accent/40"
             />}
 
             {/* Image input: click, drop, or paste anywhere in the panel */}
@@ -177,7 +176,7 @@ export function AiPanel({ signedIn, lang, source, onClose, onResult, whiteboard 
                 <button onClick={() => fileInput.current?.click()} className="flex w-full flex-col items-center gap-1 py-3 text-fg/60 hover:text-fg">
                   <ImagePlus size={20} />
                   <span>Add a photo, sketch, screenshot, or a file</span>
-                  <span className="text-xs text-fg/40">Images, SQL schemas, OpenAPI specs or source code · click, drop or paste</span>
+                  <span className="text-xs text-fg/60">Images, SQL schemas, OpenAPI specs or source code · click, drop or paste</span>
                 </button>
               )}
               <input ref={fileInput} type="file" accept="image/*,.sql,.json,.yaml,.yml,.prisma,.graphql,.ts,.tsx,.js,.py,.java,.go,.cs,.rb,.php,.kt,.txt,.md" hidden onChange={(e) => attach(e.target.files?.[0])} />
@@ -191,16 +190,24 @@ export function AiPanel({ signedIn, lang, source, onClose, onResult, whiteboard 
               </div>
             )}
 
-            {error && <p role="alert" className="rounded-md bg-red-500/10 px-3 py-2 text-sm text-red-600 dark:text-red-400">{error}</p>}
+            {error && (
+              <div role="alert" className="flex items-center justify-between gap-3 rounded-md bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-300">
+                <p>{error}</p>
+                {needSignIn && (
+                  <SignInButton mode="modal">
+                    <button type="button" className="h-8 shrink-0 rounded-md bg-accent px-3 font-medium text-white hover:bg-accent/90">Sign in</button>
+                  </SignInButton>
+                )}
+              </div>
+            )}
 
             <button onClick={submit} disabled={!canSubmit}
-              className="mt-auto flex h-10 items-center justify-center gap-2 rounded-lg bg-accent text-sm font-medium text-white hover:bg-accent/90 disabled:opacity-50">
+              className="mt-auto flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-accent text-sm font-medium text-white hover:bg-accent/90 disabled:opacity-50">
               {busy ? <><Loader2 size={16} className="animate-spin" /> {mode === "review" ? "Reviewing…" : "Drawing…"}</> : <><Sparkles size={16} /> {whiteboard ? "Draw on whiteboard" : mode === "create" ? "Generate diagram" : mode === "edit" ? "Apply changes" : review ? "Review again" : "Review my diagram"}</>}
             </button>
-            <p className="text-center text-xs text-fg/40">Ctrl/⌘ + Enter · AI can make mistakes, so review the result</p>
-            <p className="text-center text-[11px] text-fg/40">Requests go to Google Gemini&apos;s free tier, which may use them to improve Google&apos;s products. Don&apos;t include passwords or secrets.</p>
+            <p className="text-center text-xs text-fg/60">{signedIn ? "" : "3 free tries a day without an account, 25 with one. "}AI can make mistakes, so check the result.</p>
+            <p className="text-center text-xs text-fg/60">Requests go to Google Gemini&apos;s free tier, which may use them to improve Google&apos;s products. Don&apos;t include passwords or secrets.</p>
           </div>
-        )}
       </aside>
     </div>
   );

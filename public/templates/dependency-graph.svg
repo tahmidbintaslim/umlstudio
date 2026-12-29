@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+
+
+<svg width="257pt" height="152pt"
+ viewBox="0.00 0.00 257.00 152.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 148)">
+<title>deps</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-148 252.75,-148 252.75,4 -4,4"/>
+
+<g id="node1" class="node">
+<title>web</title>
+<path fill="#eef2ff" stroke="#6366f1" d="M42,-63C42,-63 12,-63 12,-63 6,-63 0,-57 0,-51 0,-51 0,-39 0,-39 0,-33 6,-27 12,-27 12,-27 42,-27 42,-27 48,-27 54,-33 54,-39 54,-39 54,-51 54,-51 54,-57 48,-63 42,-63"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-40.33" font-family="Helvetica,sans-Serif" font-size="14.00">web</text>
+</g>
+
+<g id="node2" class="node">
+<title>api</title>
+<path fill="#eef2ff" stroke="#6366f1" d="M136.62,-36C136.62,-36 106.62,-36 106.62,-36 100.62,-36 94.62,-30 94.62,-24 94.62,-24 94.62,-12 94.62,-12 94.62,-6 100.62,0 106.62,0 106.62,0 136.62,0 136.62,0 142.62,0 148.62,-6 148.62,-12 148.62,-12 148.62,-24 148.62,-24 148.62,-30 142.62,-36 136.62,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="121.62" y="-13.32" font-family="Helvetica,sans-Serif" font-size="14.00">api</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>web&#45;&gt;api</title>
+<path fill="none" stroke="black" d="M54.29,-37.34C63.29,-34.71 73.53,-31.73 83.23,-28.9"/>
+<polygon fill="black" stroke="black" points="84.19,-32.27 92.81,-26.11 82.23,-25.55 84.19,-32.27"/>
+</g>
+
+<g id="node3" class="node">
+<title>auth</title>
+<path fill="#eef2ff" stroke="#6366f1" d="M136.62,-90C136.62,-90 106.62,-90 106.62,-90 100.62,-90 94.62,-84 94.62,-78 94.62,-78 94.62,-66 94.62,-66 94.62,-60 100.62,-54 106.62,-54 106.62,-54 136.62,-54 136.62,-54 142.62,-54 148.62,-60 148.62,-66 148.62,-66 148.62,-78 148.62,-78 148.62,-84 142.62,-90 136.62,-90"/>
+<text xml:space="preserve" text-anchor="middle" x="121.62" y="-67.33" font-family="Helvetica,sans-Serif" font-size="14.00">auth</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>web&#45;&gt;auth</title>
+<path fill="none" stroke="black" d="M54.29,-52.66C63.29,-55.29 73.53,-58.27 83.23,-61.1"/>
+<polygon fill="black" stroke="black" points="82.23,-64.45 92.81,-63.89 84.19,-57.73 82.23,-64.45"/>
+</g>
+
+<g id="node4" class="node">
+<title>db</title>
+<path fill="#eef2ff" stroke="#6366f1" d="M246,-86.73C246,-88.53 233.9,-90 219,-90 204.1,-90 192,-88.53 192,-86.73 192,-86.73 192,-57.27 192,-57.27 192,-55.47 204.1,-54 219,-54 233.9,-54 246,-55.47 246,-57.27 246,-57.27 246,-86.73 246,-86.73"/>
+<path fill="none" stroke="#6366f1" d="M246,-86.73C246,-84.92 233.9,-83.45 219,-83.45 204.1,-83.45 192,-84.92 192,-86.73"/>
+<text xml:space="preserve" text-anchor="middle" x="219" y="-67.33" font-family="Helvetica,sans-Serif" font-size="14.00">db</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>api&#45;&gt;db</title>
+<path fill="none" stroke="black" d="M148.94,-32.9C159.16,-38.68 171.02,-45.4 182.01,-51.62"/>
+<polygon fill="black" stroke="black" points="180.03,-54.52 190.45,-56.4 183.48,-48.43 180.03,-54.52"/>
+</g>
+
+<g id="node5" class="node">
+<title>cache</title>
+<path fill="#eef2ff" stroke="#6366f1" d="M247.25,-32.73C247.25,-34.53 234.59,-36 219,-36 203.41,-36 190.75,-34.53 190.75,-32.73 190.75,-32.73 190.75,-3.27 190.75,-3.27 190.75,-1.47 203.41,0 219,0 234.59,0 247.25,-1.47 247.25,-3.27 247.25,-3.27 247.25,-32.73 247.25,-32.73"/>
+<path fill="none" stroke="#6366f1" d="M247.25,-32.73C247.25,-30.92 234.59,-29.45 219,-29.45 203.41,-29.45 190.75,-30.92 190.75,-32.73"/>
+<text xml:space="preserve" text-anchor="middle" x="219" y="-13.32" font-family="Helvetica,sans-Serif" font-size="14.00">cache</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>api&#45;&gt;cache</title>
+<path fill="none" stroke="black" d="M148.94,-18C158.21,-18 168.85,-18 178.94,-18"/>
+<polygon fill="black" stroke="black" points="178.93,-21.5 188.93,-18 178.93,-14.5 178.93,-21.5"/>
+</g>
+
+<g id="node6" class="node">
+<title>queue</title>
+<path fill="#eef2ff" stroke="#6366f1" d="M236.75,-144C236.75,-144 201.25,-144 201.25,-144 195.25,-144 189.25,-138 189.25,-132 189.25,-132 189.25,-120 189.25,-120 189.25,-114 195.25,-108 201.25,-108 201.25,-108 236.75,-108 236.75,-108 242.75,-108 248.75,-114 248.75,-120 248.75,-120 248.75,-132 248.75,-132 248.75,-138 242.75,-144 236.75,-144"/>
+<text xml:space="preserve" text-anchor="middle" x="219" y="-121.33" font-family="Helvetica,sans-Serif" font-size="14.00">queue</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>api&#45;&gt;queue</title>
+<path fill="none" stroke="black" d="M144.71,-36.22C147.7,-39.04 150.64,-42.01 153.25,-45 172.23,-66.72 170.62,-76.98 189.25,-99 189.33,-99.09 189.41,-99.18 189.48,-99.27"/>
+<polygon fill="black" stroke="black" points="186.9,-101.64 196.28,-106.56 192.02,-96.86 186.9,-101.64"/>
+</g>
+
+<g id="node7" class="node">
+<title>worker</title>
+<path fill="#eef2ff" stroke="#6366f1" d="M141.25,-144C141.25,-144 102,-144 102,-144 96,-144 90,-138 90,-132 90,-132 90,-120 90,-120 90,-114 96,-108 102,-108 102,-108 141.25,-108 141.25,-108 147.25,-108 153.25,-114 153.25,-120 153.25,-120 153.25,-132 153.25,-132 153.25,-138 147.25,-144 141.25,-144"/>
+<text xml:space="preserve" text-anchor="middle" x="121.62" y="-121.33" font-family="Helvetica,sans-Serif" font-size="14.00">worker</text>
+</g>
+
+<g id="edge7" class="edge">
+<title>worker&#45;&gt;db</title>
+<path fill="none" stroke="black" d="M153.59,-108.47C162.62,-103.36 172.56,-97.73 181.88,-92.45"/>
+<polygon fill="black" stroke="black" points="183.37,-95.63 190.35,-87.66 179.92,-89.54 183.37,-95.63"/>
+</g>
+
+<g id="edge6" class="edge">
+<title>worker&#45;&gt;queue</title>
+<path fill="none" stroke="black" d="M153.59,-126C161.19,-126 169.44,-126 177.42,-126"/>
+<polygon fill="black" stroke="black" points="177.3,-129.5 187.3,-126 177.3,-122.5 177.3,-129.5"/>
+</g>
+</g>
+</svg>
