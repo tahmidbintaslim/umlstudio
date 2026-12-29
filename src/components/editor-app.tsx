@@ -1,5 +1,6 @@
 "use client";
 
+import { ASK_KEY } from "@/lib/ask";
 import { useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -136,7 +137,11 @@ export function EditorApp() {
     if (badLink) toast.error("That share link is not valid");
     // Deep links from the landing page: ?ai=1 (describe) or ?ai=code (diagram from source code/SQL).
     const ai = new URLSearchParams(location.search).get("ai");
-    if (ai) openAi(ai === "code" ? { prompt: CODE_PROMPT } : {});
+    if (ai) {
+      let asked = ""; // typed on the home page
+      try { asked = sessionStorage.getItem(ASK_KEY) ?? ""; sessionStorage.removeItem(ASK_KEY); } catch {}
+      openAi({ prompt: ai === "code" ? CODE_PROMPT : asked });
+    }
     if (location.hash || ai) history.replaceState(null, "", "/app");
     setDoc(first);
   });
@@ -368,7 +373,7 @@ export function EditorApp() {
           <button
             type="button"
             onClick={save}
-            className="flex h-8 items-center gap-1.5 rounded-md bg-accent px-3 text-sm font-medium text-white hover:bg-accent/90 disabled:opacity-60"
+            className="flex h-8 items-center gap-1.5 rounded-md bg-accent px-3 text-sm font-medium text-on-accent hover:bg-accent/90 disabled:opacity-60"
             disabled={saving}
             title="Save (Ctrl/⌘+S)"
           >
@@ -460,7 +465,7 @@ export function EditorApp() {
                 <p className="mt-1 text-sm text-fg/70">Type on the left, or start from something.</p>
                 <div className="mt-4 flex justify-center gap-2">
                   <button type="button" onClick={() => setPanel("templates")} className="h-9 rounded-md border border-line bg-bg px-3 text-sm hover:bg-muted">Pick a template</button>
-                  <button type="button" onClick={() => openAi()} className="h-9 rounded-md bg-accent px-3 text-sm font-medium text-white hover:bg-accent/90">Describe it to AI</button>
+                  <button type="button" onClick={() => openAi()} className="h-9 rounded-md bg-accent px-3 text-sm font-medium text-on-accent hover:bg-accent/90">Describe it to AI</button>
                 </div>
               </div>
             </div>
@@ -475,12 +480,12 @@ export function EditorApp() {
                     <p className="mt-1 max-h-24 overflow-y-auto whitespace-pre-wrap break-words text-xs text-fg/70">{diagram.error.replace(/^Line \d+: /, "").slice(0, 400)}</p>
                   </div>
                   {diagram.offline ? (
-                    <button type="button" onClick={diagram.retry} className="h-8 rounded-md bg-accent px-3 text-sm font-medium text-white hover:bg-accent/90">Try again</button>
+                    <button type="button" onClick={diagram.retry} className="h-8 rounded-md bg-accent px-3 text-sm font-medium text-on-accent hover:bg-accent/90">Try again</button>
                   ) : <span className="flex gap-2">
                     {errLine && <button type="button" className="h-8 rounded-md border border-line px-3 hover:bg-muted"
                       onClick={() => { const v = editor.current; if (v && errLine <= v.state.doc.lines) select(v.state.doc.line(errLine).to); }}>Go to line</button>}
                     <button type="button" onClick={fixWithAi} disabled={busy === "fix"}
-                      className="flex h-8 items-center gap-1.5 rounded-md bg-accent px-3 font-medium text-white hover:bg-accent/90 disabled:opacity-60">
+                      className="flex h-8 items-center gap-1.5 rounded-md bg-accent px-3 font-medium text-on-accent hover:bg-accent/90 disabled:opacity-60">
                       {busy === "fix" ? <Loader2 size={14} className="animate-spin" /> : <Wand2 size={14} />} Fix with AI
                     </button>
                   </span>}
@@ -549,7 +554,7 @@ function RenameLabel({ label, x, y, onRename, onClose }: { label: string; x: num
     >
       <input autoFocus onFocus={(e) => e.target.select()} value={next} onChange={(e) => setNext(e.target.value)} aria-label={`New name for ${label}`}
         className="h-8 min-w-0 flex-1 rounded-md bg-transparent px-2 text-base outline-none focus:bg-muted sm:text-sm" />
-      <button type="submit" className="h-8 rounded-md bg-accent px-3 text-sm font-medium text-white hover:bg-accent/90">Rename</button>
+      <button type="submit" className="h-8 rounded-md bg-accent px-3 text-sm font-medium text-on-accent hover:bg-accent/90">Rename</button>
     </form>
   );
 }

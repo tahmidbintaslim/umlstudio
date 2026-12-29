@@ -213,7 +213,7 @@ export default function Whiteboard() {
             <Sun size={16} className="hidden dark:block" /><Moon size={16} className="dark:hidden" />
           </IconBtn>
           <button onClick={save} disabled={saving} title="Save (Ctrl/⌘+S)"
-            className="flex h-8 items-center gap-1.5 rounded-md bg-accent px-3 text-sm font-medium text-white hover:bg-accent/90 disabled:opacity-60">
+            className="flex h-8 items-center gap-1.5 rounded-md bg-accent px-3 text-sm font-medium text-on-accent hover:bg-accent/90 disabled:opacity-60">
             {saving ? <Loader2 size={14} className="animate-spin" /> : <Cloud size={14} />}
             <span className="hidden sm:inline">Save</span>
           </button>
@@ -309,7 +309,7 @@ function FromCode({ onInsert, onClose }: { onInsert: (code: string) => void; onC
         <label htmlFor="mermaid-code" className="text-sm text-fg/70">Flowcharts, sequence and class diagrams become shapes you can edit. Other types arrive as a picture.</label>
         <textarea id="mermaid-code" autoFocus rows={10} value={code} onChange={(e) => setCode(e.target.value)} spellCheck={false} placeholder={"flowchart LR\n  A[Start] --> B[Next step]"}
           className="w-full resize-y rounded-lg border border-line bg-bg p-3 font-mono text-base outline-none focus:ring-2 focus:ring-accent/40 sm:text-sm" />
-        <button type="submit" disabled={!code.trim()} className="h-9 self-end rounded-md bg-accent px-4 text-sm font-medium text-white hover:bg-accent/90 disabled:opacity-50">Add to whiteboard</button>
+        <button type="submit" disabled={!code.trim()} className="h-9 self-end rounded-md bg-accent px-4 text-sm font-medium text-on-accent hover:bg-accent/90 disabled:opacity-50">Add to whiteboard</button>
       </form>
     </Modal>
   );

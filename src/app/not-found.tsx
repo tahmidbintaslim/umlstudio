@@ -17,7 +17,7 @@ export default function NotFound() {
           The link may be old or mistyped. Your local drafts are safe; they live in your browser, not at this address.
         </p>
         <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
-          <Link href="/app" className="flex h-11 items-center gap-2 rounded-lg bg-accent px-6 font-medium text-white hover:bg-accent/90">
+          <Link href="/app" className="flex h-11 items-center gap-2 rounded-lg bg-accent px-6 font-medium text-on-accent hover:bg-accent/90">
             Open the editor <ArrowRight size={16} />
           </Link>
           <Link href="/diagrams" className="flex h-11 items-center rounded-lg border border-line px-6 font-medium hover:bg-muted">

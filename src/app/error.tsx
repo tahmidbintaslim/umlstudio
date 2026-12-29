@@ -23,7 +23,7 @@ export default function ErrorPage({ error, retry }: { error: unknown; retry: () 
       </p>
       {digest && <p className="mt-2 font-mono text-xs text-fg/50">Error ID: {digest}</p>}
       <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
-        <button type="button" onClick={() => retry()} className="flex h-11 items-center rounded-lg bg-accent px-6 font-medium text-white hover:bg-accent/90">
+        <button type="button" onClick={() => retry()} className="flex h-11 items-center rounded-lg bg-accent px-6 font-medium text-on-accent hover:bg-accent/90">
           Try again
         </button>
         <Link href="/" className="flex h-11 items-center rounded-lg border border-line px-6 font-medium hover:bg-muted">

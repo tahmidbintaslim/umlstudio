@@ -51,11 +51,13 @@ Three free tries a day without an account, 25 with one.
 ### Use it from AI tools (MCP)
 UML Studio runs a free, public **MCP server** at `https://umlstudio.tahmid.space/mcp` (no sign-in, no API key). AI assistants write the diagram code, render it, fix any syntax errors, and give you the image plus an **Edit in UML Studio** link.
 
+One-click buttons for Claude, Cursor and VS Code are on the [developers page](https://umlstudio.tahmid.space/developers).
+
 | Tool | How to add it |
 |---|---|
 | **Claude** (claude.ai, Desktop) | Settings → Connectors → Add custom connector → URL `https://umlstudio.tahmid.space/mcp` |
 | **Claude Code** | `/plugin marketplace add tahmidbintaslim/umlstudio` then `/plugin install umlstudio@umlstudio` (MCP server + diagram skill), or `claude mcp add --transport http umlstudio https://umlstudio.tahmid.space/mcp` |
-| **ChatGPT** | Settings → Apps & Connectors → Advanced → Developer mode, then Create → URL `https://umlstudio.tahmid.space/mcp`, authentication: none |
+| **ChatGPT** | [ChatGPT Plugins](https://chatgpt.com/plugins) → plus button → **Add custom MCP server** → URL `https://umlstudio.tahmid.space/mcp`, authentication: none |
 | **Cursor** | Settings → MCP → Add: `{ "mcpServers": { "umlstudio": { "url": "https://umlstudio.tahmid.space/mcp" } } }` |
 | **VS Code (Copilot)** | `code --add-mcp '{"name":"umlstudio","type":"http","url":"https://umlstudio.tahmid.space/mcp"}'` |
 | **Codex CLI** | `codex mcp add umlstudio --url https://umlstudio.tahmid.space/mcp` |

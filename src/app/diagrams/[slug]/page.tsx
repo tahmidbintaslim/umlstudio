@@ -41,7 +41,7 @@ export default async function DiagramPage({ params }: PageProps<"/diagrams/[slug
         <h1 className="mt-3 text-4xl font-semibold tracking-tight">Free {page.title}</h1>
         <p className="mt-4 max-w-2xl text-lg text-fg/70">{page.intro}</p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Link href={editorUrl} className="flex h-11 items-center justify-center gap-2 rounded-lg bg-accent px-6 font-medium text-white hover:bg-accent/90">
+          <Link href={editorUrl} className="flex h-11 items-center justify-center gap-2 rounded-lg bg-accent px-6 font-medium text-on-accent hover:bg-accent/90">
             Open this template <ArrowRight size={16} />
           </Link>
           <Link href="/app?ai=1" className="flex h-11 items-center justify-center gap-2 rounded-lg border border-line px-6 font-medium hover:bg-muted">

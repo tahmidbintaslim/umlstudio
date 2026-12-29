@@ -195,14 +195,14 @@ export function AiPanel({ signedIn, lang, source, onClose, onResult, whiteboard 
                 <p>{error}</p>
                 {needSignIn && (
                   <SignInButton mode="modal">
-                    <button type="button" className="h-8 shrink-0 rounded-md bg-accent px-3 font-medium text-white hover:bg-accent/90">Sign in</button>
+                    <button type="button" className="h-8 shrink-0 rounded-md bg-accent px-3 font-medium text-on-accent hover:bg-accent/90">Sign in</button>
                   </SignInButton>
                 )}
               </div>
             )}
 
             <button onClick={submit} disabled={!canSubmit}
-              className="mt-auto flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-accent text-sm font-medium text-white hover:bg-accent/90 disabled:opacity-50">
+              className="mt-auto flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-accent text-sm font-medium text-on-accent hover:bg-accent/90 disabled:opacity-50">
               {busy ? <><Loader2 size={16} className="animate-spin" /> {mode === "review" ? "Reviewing…" : "Drawing…"}</> : <><Sparkles size={16} /> {whiteboard ? "Draw on whiteboard" : mode === "create" ? "Generate diagram" : mode === "edit" ? "Apply changes" : review ? "Review again" : "Review my diagram"}</>}
             </button>
             <p className="text-center text-xs text-fg/60">{signedIn ? "" : "3 free tries a day without an account, 25 with one. "}AI can make mistakes, so check the result.</p>

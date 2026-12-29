@@ -4,7 +4,7 @@ import { EXAMPLES } from "../src/lib/examples";
 import { collectErrors, expectNewRender, expectRendered, freshEditor, pickTemplate, source } from "./helpers";
 
 test("public pages respond", async ({ request }) => {
-  for (const path of ["/", "/app", "/board", "/diagrams", "/diagrams/er-diagram", "/gallery", "/sign-in", "/sign-up", "/robots.txt", "/sitemap.xml"])
+  for (const path of ["/", "/app", "/board", "/diagrams", "/diagrams/er-diagram", "/gallery", "/developers", "/sign-in", "/sign-up", "/robots.txt", "/sitemap.xml"])
     expect((await request.get(path)).status(), path).toBe(200);
 });
 
@@ -67,8 +67,30 @@ test("signed-out landing page keeps GitHub links and opens AI without an account
   await expect(page.getByRole("link", { name: "Star on GitHub" })).toHaveAttribute("href", repo);
   await expect(page.getByRole("link", { name: "Feedback" })).toHaveAttribute("href", `${repo}/issues/new/choose`);
   await page.getByRole("link", { name: "Draw with AI" }).click();
-  await expect(page.getByRole("dialog", { name: "AI diagram assistant" })).toBeVisible();
-  await expect(page.getByText(/3 free tries a day/)).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "AI diagram assistant" }).getByText(/3 free tries a day/)).toBeVisible();
+});
+
+test("home page demo and sentence carry over to the editor", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" }); // no auto-typed line
+  await page.goto("/");
+  await page.locator("#live-sketch").fill("Cat -> Dog: hello");
+  await expect(page.getByRole("img", { name: "Sequence diagram: Cat to Dog, hello" })).toBeVisible();
+  await page.getByRole("link", { name: "Open this in the editor" }).click();
+  await expect(page.locator(".cm-content")).toContainText("Cat -> Dog: hello");
+
+  await page.goto("/");
+  await page.getByLabel("Describe your diagram").fill("Library loans");
+  await page.getByRole("button", { name: "Draw it" }).click();
+  const ai = page.getByRole("dialog", { name: "AI diagram assistant" });
+  await expect(ai.getByRole("textbox").first()).toHaveValue("Library loans");
+});
+
+test("phone comparison switches brand without widening the page", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Miro", exact: true }).click();
+  await expect(page.getByText("3 editable boards").filter({ visible: true })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
 
 test("Mermaid diagram converts to whiteboard shapes", async ({ page }) => {

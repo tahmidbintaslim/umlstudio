@@ -13,6 +13,7 @@ const NAV = [
   { href: "/board", label: "Whiteboard" },
   { href: "/gallery", label: "Gallery" },
   { href: "/#compare", label: "Compare" },
+  { href: "/developers", label: "Developers" },
   { href: REPO, label: "GitHub", external: true },
 ];
 
@@ -35,7 +36,7 @@ export function SiteHeader() {
           <MobileNav links={NAV} />
           <GithubStar />
           <NavAuth />
-          <Link href="/app" className="flex h-9 items-center gap-1.5 rounded-md bg-accent px-4 text-sm font-medium text-white hover:bg-accent/90">
+          <Link href="/app" className="flex h-9 items-center gap-1.5 rounded-md bg-accent px-4 text-sm font-medium text-on-accent hover:bg-accent/90">
             Open editor <ArrowRight size={14} />
           </Link>
         </div>
@@ -54,6 +55,7 @@ export function SiteFooter() {
           <Link href="/board" className="hover:text-fg">Whiteboard</Link>
           <Link href="/diagrams" className="hover:text-fg">Diagram types</Link>
           <Link href="/gallery" className="hover:text-fg">Gallery</Link>
+          <Link href="/developers" className="hover:text-fg">Developers</Link>
           <a href={REPO} className="hover:text-fg">GitHub</a>
           <a href={`${REPO}/issues/new/choose`} className="hover:text-fg">Feedback</a>
           <Link href="/privacy" className="hover:text-fg">Privacy</Link>
