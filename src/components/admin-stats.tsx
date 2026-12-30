@@ -41,7 +41,7 @@ export function AdminStats() {
                 <div className="flex items-center gap-2 border-t border-line p-3 text-sm">
                   <span className="min-w-0 flex-1 truncate font-medium">{p.title}</span>
                   <button onClick={() => moderate(p.id, "reject")} className="rounded-md px-2 py-1 text-fg/60 hover:bg-muted">Reject</button>
-                  <button onClick={() => moderate(p.id, "approve")} className="rounded-md bg-accent px-2 py-1 text-white">Approve</button>
+                  <button onClick={() => moderate(p.id, "approve")} className="rounded-md bg-accent px-2 py-1 text-on-accent">Approve</button>
                 </div>
               </li>
             ))}

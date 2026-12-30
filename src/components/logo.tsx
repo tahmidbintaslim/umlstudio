@@ -2,7 +2,7 @@ import { Caveat } from "next/font/google";
 import { MarkPaths } from "./logo-mark";
 
 // Wordmark face: Caveat Bold, the closest free match to Excalidraw's hand-drawn Virgil.
-const caveat = Caveat({ subsets: ["latin"], weight: "700", display: "swap" });
+export const caveat = Caveat({ subsets: ["latin"], weight: "700", display: "swap", variable: "--font-caveat" });
 
 export function LogoMark({ size = 28 }: { size?: number }) {
   return (

@@ -8,7 +8,10 @@
   --muted: #f4f4f5;
   --line: #e4e4e7;
   --accent: #5f62f0; /* AA: 4.68:1 with white, as button fill and as text on white */
+  --on-accent: #ffffff;
   --dot: #d4d4d8;
+  --paper: #fff8e7; /* the logo's cream tile and ink */
+  --ink: #1e1e1e;
 }
 .dark {
   --bg: #0b0b0f;
@@ -16,7 +19,10 @@
   --muted: #1c1c22;
   --line: #27272a;
   --accent: #818cf8;
+  --on-accent: #0b0b0f; /* white is only 3:1 on this lighter accent */
   --dot: #2a2a31;
+  --paper: #17171d;
+  --ink: #fff8e7;
 }
 
 @theme inline {
@@ -25,6 +31,10 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --font-hand: var(--font-caveat);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -55,3 +65,26 @@ body {
     @starting-style { opacity: 0; transform: scale(0.97); }
   }
 }
+
+/* Hand-drawn figures on the home page: pen strokes on the logo's paper. */
+.paper { background: var(--paper); color: var(--ink); }
+.pen, .pen-dash { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Everything is visible without motion or scripts; these only animate the way in. */
+@media (prefers-reduced-motion: no-preference) {
+  .pen { stroke-dasharray: 1; animation: pen 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .pen-dash { animation: wipe 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .ink-in { animation: ink-in 260ms ease-out backwards; }
+
+  /* Photo card: the sketch turns into the clean diagram as you scroll past it. */
+  @supports (animation-timeline: view()) {
+    .scan { animation: scan linear both; animation-timeline: view(); animation-range: cover 25% cover 60%; }
+    .scan-line { animation: scan-line linear both; animation-timeline: view(); animation-range: cover 25% cover 60%; }
+    .on-scroll .pen { animation: pen linear both; animation-timeline: view(); animation-range: entry 40% cover 45%; }
+  }
+}
+@keyframes pen { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ink-in { from { opacity: 0; } }
+@keyframes wipe { from { opacity: 0; } }
+@keyframes scan { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 100% 0 0); } }
+@keyframes scan-line { from { left: 100%; } to { left: 0; } }

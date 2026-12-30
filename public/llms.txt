@@ -15,4 +15,5 @@
 - [Diagram types and syntax guides](https://umlstudio.tahmid.space/diagrams)
 - [Whiteboard](https://umlstudio.tahmid.space/board)
 - [Community gallery](https://umlstudio.tahmid.space/gallery)
+- [Setup for developers: MCP, CLI, self-hosting](https://umlstudio.tahmid.space/developers)
 - [Source code](https://github.com/tahmidbintaslim/umlstudio)

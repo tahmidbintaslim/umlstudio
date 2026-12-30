@@ -62,7 +62,7 @@ export function Clarity() {
       </p>
       <div className="flex gap-2">
         <button type="button" onClick={() => choose("no")} className="h-9 rounded-md border border-line px-4 font-medium hover:bg-muted">No thanks</button>
-        <button type="button" onClick={() => choose("yes")} className="h-9 rounded-md bg-accent px-4 font-medium text-white hover:bg-accent/90">Allow</button>
+        <button type="button" onClick={() => choose("yes")} className="h-9 rounded-md bg-accent px-4 font-medium text-on-accent hover:bg-accent/90">Allow</button>
       </div>
     </section>
   );
