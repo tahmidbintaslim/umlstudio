@@ -9,6 +9,8 @@ import { expectRendered, freshEditor, pickTemplate } from "./helpers";
 const masks = (page: import("@playwright/test").Page) => [page.locator('a[href*="github.com"]')];
 
 test("landing page", async ({ page }) => {
+  // The hero demo types a fourth line after load; reduced motion keeps it still.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
   await expect(page).toHaveScreenshot("landing.png", { mask: masks(page) });
