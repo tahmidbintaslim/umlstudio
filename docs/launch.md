@@ -3,7 +3,7 @@
 Ready-to-post copy for launching UML Studio. Post from your own accounts; adjust the voice to sound like you.
 Links: app <https://umlstudio.tahmid.space> · repo <https://github.com/tahmidbintaslim/umlstudio> · demo GIF `docs/demo.gif`.
 
-**Suggested order:** Show HN (Tue–Thu, ~8–10am US Eastern) → Reddit the same day → dev.to article the next day → Product Hunt the following week (12:01am Pacific). Reply to every comment in the first few hours; that matters more than the post itself.
+**Product Hunt is scheduled for Sunday, Dec 20 at 3:01 PM Bangkok (8:01 AM UTC / 12:01 AM Pacific).** Use the [current Product Hunt launch kit](marketing/product-hunt-launch-kit.md) for timing and live-link checks. Treat the Show HN, Reddit and DEV copy below as optional drafts, not prerequisites for the booked launch.
 
 ---
 
