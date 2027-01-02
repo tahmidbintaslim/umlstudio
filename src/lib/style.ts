@@ -85,3 +85,13 @@ export function findLabel(src: string, text: string): { from: number; to: number
 // Rename every whole-word occurrence, keeping ids and references consistent.
 export const renameLabel = (src: string, from: string, to: string) =>
   src.replace(new RegExp(`(^|[^\\w])${esc(from)}(?![\\w])`, "g"), (_, pre) => pre + to);
+
+/** Removes the skinparam lines that a PlantUML render (`svg`) reports as ignored; it draws a warning box for each. */
+export function dropIgnoredSkinparams(code: string, svg: string): string {
+  const ignored = new Set([...svg.matchAll(/'skinparam (\w+)' is ignored/g)].map((m) => m[1].toLowerCase()));
+  if (!ignored.size) return code;
+  return code
+    .split("\n")
+    .filter((line) => !ignored.has(line.match(/^\s*skinparam\s+(\w+)/i)?.[1].toLowerCase() ?? ""))
+    .join("\n");
+}

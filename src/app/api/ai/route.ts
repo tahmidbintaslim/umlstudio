@@ -3,6 +3,8 @@ import { generateText } from "ai";
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { createHmac } from "node:crypto";
 import { sql } from "@/lib/db";
+import { renderUrl } from "@/lib/plantuml";
+import { dropIgnoredSkinparams } from "@/lib/style";
 
 // Gemini (free API tier) when GEMINI_API_KEY is set, then the AI Gateway model as fallback
 // (gpt-5-mini: on the gateway free tier, reads images). Override with GEMINI_MODEL / AI_MODEL.
@@ -130,13 +132,27 @@ export async function POST(req: Request) {
         }],
       });
       if (!text.trim()) throw new Error("empty response");
-      return Response.json({ code: mode === "review" ? text.trim() : stripFences(text) });
+      if (mode === "review") return Response.json({ code: text.trim() });
+      const code = stripFences(text);
+      return Response.json({ code: lang === "PlantUML" ? await withoutIgnoredSkinparams(code) : code });
     } catch (e) {
       console.error(`AI generation failed (${typeof model === "string" ? model : model.modelId})`, e);
     }
   }
   await release();
   return Response.json({ error: "AI is unavailable right now. Please try again." }, { status: 502 });
+}
+
+// Models add skinparams PlantUML has dropped, and the server then draws a warning box above the diagram.
+// The render names them, so they are removed by what it says. A slow or failed render leaves the code as it is.
+async function withoutIgnoredSkinparams(code: string): Promise<string> {
+  if (!/^\s*skinparam\s/im.test(code)) return code;
+  try {
+    const res = await fetch(renderUrl(code, "svg"), { signal: AbortSignal.timeout(4000) });
+    return dropIgnoredSkinparams(code, await res.text());
+  } catch {
+    return code;
+  }
 }
 
 // Models sometimes wrap code in ``` fences despite instructions.
