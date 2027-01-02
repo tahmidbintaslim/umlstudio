@@ -48,3 +48,13 @@ assert.equal(findLabel(code, "User request\nsecond line").from, code.indexOf("Us
 assert.equal(renameLabel(code, "Auth?", "Signed in?"), code.replace("Auth?", "Signed in?"));
 assert.equal(renameLabel("A -> B : A\nAB -> A", "A", "Alice"), "Alice -> B : Alice\nAB -> Alice");
 console.log("style ok");
+
+// PlantUML draws a yellow warning box for skinparams it no longer supports; AI output must not carry them.
+{
+  const { dropIgnoredSkinparams } = await import("./style.ts");
+  const code = "@startuml\nautonumber\nskinparam BoxPadding 10\n  skinparam ParticipantPadding 10\nA -> B\n@enduml";
+  const svg = `<text>'skinparam ParticipantPadding' is ignored: use a style instead</text>`;
+  assert.equal(dropIgnoredSkinparams(code, svg), "@startuml\nautonumber\nskinparam BoxPadding 10\nA -> B\n@enduml");
+  assert.equal(dropIgnoredSkinparams(code, "<svg/>"), code);
+  assert.equal(dropIgnoredSkinparams("skinparam participantpadding 5\nA -> B", svg), "A -> B");
+}
